@@ -197,7 +197,8 @@ def update_commodities_bonds(settings: dict, status: dict) -> dict:
         series = {**rupee, **etfs}
         prof = compare.profile_many(series, rf)
         prof.index.name = "asset"
-        prof.insert(0, "kind", ["Commodity in ₹" if k in rupee else "ETF on NSE" for k in prof.index])
+        prof.insert(0, "kind", ["Currency" if k == "USD/INR" else "Commodity in ₹" if k in rupee else "ETF on NSE"
+                                for k in prof.index])
         prof.to_csv(float_format="%.6f", path_or_buf=cdir / "metrics.csv")
         status["commodities"] = "ok"
         out["commodities"] = prof

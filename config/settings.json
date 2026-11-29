@@ -79,10 +79,9 @@
     "fx": "INR=X",
     "etfs": {
       "GOLDBEES.NS": "Nippon India Gold BeES (gold ETF)",
-      "SETFGOLD.NS": "SBI Gold ETF",
-      "EBBETF0430.NS": "Bharat Bond ETF April 2030",
-      "LIQUIDBEES.NS": "Nippon India Liquid BeES"
-    }
+      "EBBETF0430.NS": "Bharat Bond ETF April 2030"
+    },
+    "_etf_note": "Excluded: SBI Gold ETF (incomplete Yahoo history) and Liquid BeES (price fixed near ₹1,000 because returns are paid as extra units, so price returns look like 0%)."
   },
   "bonds": {
     "_comment": "Monthly India interest rates (OECD data via FRED, St. Louis Fed).",

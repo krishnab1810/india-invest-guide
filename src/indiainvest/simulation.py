@@ -294,8 +294,9 @@ def gold_and_bonds(s: Sim) -> None:
     gold = c.get("Gold (₹ per 10 g)", {})
     s.check("gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000)",
             gold.get("last_value") and 30_000 < gold["last_value"] < 300_000, f"₹{gold.get('last_value')}")
-    etf = c.get("SBI Gold ETF") or c.get("Nippon India Gold BeES (gold ETF)") or {}
-    if gold.get("cagr_3y") is not None and etf.get("cagr_3y") is not None:
+    etf = c.get("Nippon India Gold BeES (gold ETF)") or {}
+    s.check("gold ETF has 3 years of history", _num(etf.get("cagr_3y")) is not None, "")
+    if _num(gold.get("cagr_3y")) is not None and _num(etf.get("cagr_3y")) is not None:
         diff = abs(gold["cagr_3y"] - etf["cagr_3y"])
         s.check("gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year)", diff < 0.04,
                 f"{diff * 100:.1f} pts")
