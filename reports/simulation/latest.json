@@ -10,7 +10,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.67,
+        "seconds": 0.87,
         "sources": 1,
         "error": ""
       },
@@ -20,7 +20,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.19,
+        "seconds": 0.16,
         "sources": 1,
         "error": ""
       },
@@ -40,59 +40,15 @@
           "query": "Reliance Industries Limited share",
           "days": 30
         },
-        "ok": true,
-        "seconds": 0.38,
-        "sources": 12,
-        "error": ""
+        "ok": false,
+        "seconds": 7.55,
+        "sources": 0,
+        "error": "news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Reliance+Industries+Limited+share+when%3A30d&hl=en-IN&gl=IN&ceid=IN:en"
       }
     ],
-    "checks": [
-      {
-        "name": "price is positive",
-        "passed": true,
-        "detail": "₹1382.5999755859375",
-        "level": "error"
-      },
-      {
-        "name": "quote and profile prices agree (±5%)",
-        "passed": true,
-        "detail": "quote ₹1382.6 vs profile ₹1382.6",
-        "level": "error"
-      },
-      {
-        "name": "market cap ≈ price × shares (±10%)",
-        "passed": false,
-        "detail": "missing",
-        "level": "error"
-      },
-      {
-        "name": "P/E is blank or positive",
-        "passed": true,
-        "detail": "P/E 22.7851",
-        "level": "error"
-      },
-      {
-        "name": "peer table includes the company",
-        "passed": true,
-        "detail": "4 rows",
-        "level": "error"
-      },
-      {
-        "name": "news found",
-        "passed": true,
-        "detail": "12 headlines",
-        "level": "warn"
-      }
-    ],
-    "highlights": {
-      "price": 1382.599976,
-      "pe": 22.7851,
-      "market_cap_crore": null,
-      "sector": "Energy",
-      "peers": 4,
-      "pe_vs_peers": "more expensive than peers"
-    },
-    "aborted": "",
+    "checks": [],
+    "highlights": {},
+    "aborted": "news_search: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Reliance+Industries+Limited+share+when%3A30d&hl=en-IN&gl=IN&ceid=IN:en",
     "passed": false
   },
   {
@@ -106,7 +62,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.17,
+        "seconds": 0.19,
         "sources": 1,
         "error": ""
       },
@@ -116,7 +72,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.24,
+        "seconds": 0.27,
         "sources": 1,
         "error": ""
       },
@@ -127,7 +83,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.12,
+        "seconds": 0.16,
         "sources": 1,
         "error": ""
       },
@@ -139,7 +95,7 @@
           "period": "quarterly"
         },
         "ok": true,
-        "seconds": 0.12,
+        "seconds": 0.16,
         "sources": 1,
         "error": ""
       },
@@ -150,7 +106,7 @@
           "statement": "balance"
         },
         "ok": true,
-        "seconds": 0.12,
+        "seconds": 0.21,
         "sources": 1,
         "error": ""
       },
@@ -160,7 +116,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.31,
+        "seconds": 0.28,
         "sources": 2,
         "error": ""
       },
@@ -170,7 +126,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.12,
+        "seconds": 0.1,
         "sources": 1,
         "error": ""
       },
@@ -186,7 +142,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.3,
+        "seconds": 0.31,
         "sources": 1,
         "error": ""
       }
@@ -225,7 +181,7 @@
       {
         "name": "beta in a plausible range (0–3)",
         "passed": true,
-        "detail": "1.0793386997158272",
+        "detail": "1.0793384981809673",
         "level": "error"
       },
       {
@@ -257,7 +213,7 @@
       "net_income_latest": 70479.34,
       "units": "₹ crore (EPS in ₹, shares as count)",
       "cagr_3y": 0.053332,
-      "beta_3y": 1.079339,
+      "beta_3y": 1.079338,
       "max_drawdown_5y": -0.317356,
       "rsi_14": 70.985878,
       "roe": 0.11005,
@@ -277,7 +233,7 @@
           "symbol": "ASIANPAINT"
         },
         "ok": true,
-        "seconds": 0.29,
+        "seconds": 0.28,
         "sources": 1,
         "error": ""
       },
@@ -288,7 +244,7 @@
           "statement": "cashflow"
         },
         "ok": true,
-        "seconds": 0.15,
+        "seconds": 0.22,
         "sources": 1,
         "error": ""
       },
@@ -299,7 +255,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.18,
+        "seconds": 0.15,
         "sources": 1,
         "error": ""
       },
@@ -398,7 +354,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.24,
+        "seconds": 0.33,
         "sources": 1,
         "error": ""
       },
@@ -406,7 +362,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.22,
+        "seconds": 0.15,
         "sources": 1,
         "error": ""
       },
@@ -416,7 +372,7 @@
           "symbol": "INFY"
         },
         "ok": true,
-        "seconds": 0.24,
+        "seconds": 0.15,
         "sources": 1,
         "error": ""
       }
@@ -469,7 +425,7 @@
           "query": "parag parikh flexi"
         },
         "ok": true,
-        "seconds": 4.77,
+        "seconds": 4.47,
         "sources": 1,
         "error": ""
       },
@@ -479,7 +435,7 @@
           "scheme_code": 122639
         },
         "ok": true,
-        "seconds": 2.08,
+        "seconds": 2.0,
         "sources": 3,
         "error": ""
       },
@@ -489,7 +445,7 @@
           "query": "hdfc flexi cap"
         },
         "ok": true,
-        "seconds": 0.02,
+        "seconds": 0.01,
         "sources": 1,
         "error": ""
       },
@@ -499,7 +455,7 @@
           "scheme_code": 118955
         },
         "ok": true,
-        "seconds": 1.79,
+        "seconds": 1.73,
         "sources": 3,
         "error": ""
       },
@@ -525,7 +481,7 @@
       {
         "name": "parag parikh flexi: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.6423251760573772",
+        "detail": "0.6423251760573768",
         "level": "error"
       },
       {
@@ -537,7 +493,7 @@
       {
         "name": "hdfc flexi cap: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.8619173178272821",
+        "detail": "0.8619173178272829",
         "level": "error"
       },
       {
@@ -605,7 +561,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.22,
+        "seconds": 0.18,
         "sources": 1,
         "error": ""
       },
@@ -615,7 +571,7 @@
           "indicator": "gdp_growth"
         },
         "ok": true,
-        "seconds": 0.24,
+        "seconds": 0.04,
         "sources": 1,
         "error": ""
       },
@@ -625,7 +581,7 @@
           "indicator": "cpi_inflation"
         },
         "ok": true,
-        "seconds": 0.04,
+        "seconds": 0.03,
         "sources": 1,
         "error": ""
       },
@@ -635,77 +591,16 @@
           "query": "RBI monetary policy",
           "days": 14
         },
-        "ok": true,
-        "seconds": 0.33,
-        "sources": 12,
-        "error": ""
+        "ok": false,
+        "seconds": 8.07,
+        "sources": 0,
+        "error": "news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=RBI+monetary+policy+when%3A14d&hl=en-IN&gl=IN&ceid=IN:en"
       }
     ],
-    "checks": [
-      {
-        "name": "RBI policy file is current (next meeting not yet passed)",
-        "passed": true,
-        "detail": "2026-12-02 to 2026-12-04",
-        "level": "warn"
-      },
-      {
-        "name": "at least 5 years of GDP data",
-        "passed": true,
-        "detail": "12",
-        "level": "error"
-      },
-      {
-        "name": "at least 5 years of CPI data",
-        "passed": true,
-        "detail": "12",
-        "level": "error"
-      },
-      {
-        "name": "market gauge present: Nifty 50",
-        "passed": true,
-        "detail": "",
-        "level": "error"
-      },
-      {
-        "name": "market gauge present: India VIX (expected volatility)",
-        "passed": true,
-        "detail": "",
-        "level": "error"
-      },
-      {
-        "name": "market gauge present: USD/INR",
-        "passed": true,
-        "detail": "",
-        "level": "error"
-      },
-      {
-        "name": "market gauge present: Brent crude (USD/bbl)",
-        "passed": true,
-        "detail": "",
-        "level": "error"
-      },
-      {
-        "name": "RBI news found",
-        "passed": true,
-        "detail": "12",
-        "level": "warn"
-      }
-    ],
-    "highlights": {
-      "repo_rate": 0.055,
-      "stance": "calibrated tightening",
-      "next_meeting": "2026-12-02 to 2026-12-04",
-      "cpi_latest": 0.048,
-      "gdp_latest_year": [
-        "2025",
-        7.566662
-      ],
-      "india_vix": 16.549999,
-      "brent": 90.839996,
-      "top_headline": "RBI MPC meeting begins; inflation, growth outlook in focus"
-    },
-    "aborted": "",
-    "passed": true
+    "checks": [],
+    "highlights": {},
+    "aborted": "news_search: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=RBI+monetary+policy+when%3A14d&hl=en-IN&gl=IN&ceid=IN:en",
+    "passed": false
   },
   {
     "name": "Sector review: banks",
@@ -724,7 +619,7 @@
           ]
         },
         "ok": true,
-        "seconds": 1.82,
+        "seconds": 1.8,
         "sources": 2,
         "error": ""
       }

@@ -1,43 +1,26 @@
 # Research simulation
 
-_Run 29 Nov 2026, 16:31 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 29 Nov 2026, 16:35 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
-**6 of 7 scenarios passed.**
+**5 of 7 scenarios passed.**
 
 | Scenario | Skill | Result | Tool calls | Checks passed | Warnings |
 |---|---|---|---|---|---|
-| Company snapshot: Reliance | company-snapshot | FAIL | 4 | 4/5 | 0 |
+| Company snapshot: Reliance | company-snapshot | FAIL | 4 | 0/0 | 0 |
 | Full analysis data: HDFC Bank | full-analysis | pass | 9 | 10/10 | 0 |
 | DCF valuation: Asian Paints | dcf-valuation | pass | 5 | 5/5 | 0 |
 | USD reporter: Infosys | full-analysis | pass | 3 | 4/4 | 0 |
 | Fund comparison: Parag Parikh vs HDFC Flexi Cap | fund-comparison | pass | 5 | 8/8 | 0 |
-| India macro outlook | india-macro-outlook | pass | 5 | 6/6 | 0 |
+| India macro outlook | india-macro-outlook | FAIL | 5 | 0/0 | 0 |
 | Sector review: banks | sector-review | pass | 1 | 3/3 | 0 |
 
 ## Company snapshot: Reliance
 
 Quote, profile, peers and news for one company.
 
-- ✅ price is positive: ₹1382.5999755859375
-- ✅ quote and profile prices agree (±5%): quote ₹1382.6 vs profile ₹1382.6
-- ❌ market cap ≈ price × shares (±10%): missing
-- ✅ P/E is blank or positive: P/E 22.7851
-- ✅ peer table includes the company: 4 rows
-- ✅ news found: 12 headlines
+**Stopped:** news_search: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Reliance+Industries+Limited+share+when%3A30d&hl=en-IN&gl=IN&ceid=IN:en
 
-<details><summary>Key numbers</summary>
-
-```json
-{
-  "price": 1382.599976,
-  "pe": 22.7851,
-  "market_cap_crore": null,
-  "sector": "Energy",
-  "peers": 4,
-  "pe_vs_peers": "more expensive than peers"
-}
-```
-</details>
+- tool error in `news_search`: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Reliance+Industries+Limited+share+when%3A30d&hl=en-IN&gl=IN&ceid=IN:en
 
 ## Full analysis data: HDFC Bank
 
@@ -48,7 +31,7 @@ Statements, performance, technicals and macro for a bank.
 - ✅ balance sheet available: 4
 - ✅ latest net income present: 70479.34
 - ✅ statement currency stated: INR
-- ✅ beta in a plausible range (0–3): 1.0793386997158272
+- ✅ beta in a plausible range (0–3): 1.0793384981809673
 - ✅ 5-year history available
 - ✅ RSI between 0 and 100: 70.98587828675849
 - ✅ USD/INR plausible (60–130): 92.98999786376953
@@ -61,7 +44,7 @@ Statements, performance, technicals and macro for a bank.
   "net_income_latest": 70479.34,
   "units": "₹ crore (EPS in ₹, shares as count)",
   "cagr_3y": 0.053332,
-  "beta_3y": 1.079339,
+  "beta_3y": 1.079338,
   "max_drawdown_5y": -0.317356,
   "rsi_14": 70.985878,
   "roe": 0.11005,
@@ -130,9 +113,9 @@ Statements reported in USD, converted to rupees.
 Search, profile and rank two funds.
 
 - ✅ fund found: parag parikh flexi: 1 matches
-- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6423251760573772
+- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6423251760573768
 - ✅ fund found: hdfc flexi cap: 1 matches
-- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8619173178272821
+- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8619173178272829
 - ✅ ranking returns funds
 - ✅ both funds in the same category: Flexi Cap Fund / Flexi Cap Fund
 - ✅ live profile matches nightly ranking: Parag Parikh Flexi Cap Fund (3Y CAGR within 1 pt): difference 0.00 pts
@@ -168,33 +151,9 @@ Search, profile and rank two funds.
 
 RBI, inflation, growth, market gauges and news.
 
-- ✅ RBI policy file is current (next meeting not yet passed): 2026-12-02 to 2026-12-04
-- ✅ at least 5 years of GDP data: 12
-- ✅ at least 5 years of CPI data: 12
-- ✅ market gauge present: Nifty 50
-- ✅ market gauge present: India VIX (expected volatility)
-- ✅ market gauge present: USD/INR
-- ✅ market gauge present: Brent crude (USD/bbl)
-- ✅ RBI news found: 12
+**Stopped:** news_search: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=RBI+monetary+policy+when%3A14d&hl=en-IN&gl=IN&ceid=IN:en
 
-<details><summary>Key numbers</summary>
-
-```json
-{
-  "repo_rate": 0.055,
-  "stance": "calibrated tightening",
-  "next_meeting": "2026-12-02 to 2026-12-04",
-  "cpi_latest": 0.048,
-  "gdp_latest_year": [
-    "2025",
-    7.566662
-  ],
-  "india_vix": 16.549999,
-  "brent": 90.839996,
-  "top_headline": "RBI MPC meeting begins; inflation, growth outlook in focus"
-}
-```
-</details>
+- tool error in `news_search`: news_search failed: HTTPError: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=RBI+monetary+policy+when%3A14d&hl=en-IN&gl=IN&ceid=IN:en
 
 ## Sector review: banks
 
