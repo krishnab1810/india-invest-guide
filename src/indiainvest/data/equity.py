@@ -50,6 +50,8 @@ FUNDAMENTAL_FIELDS = {
     "bookValue": "book_value",
     "trailingEps": "eps",
     "sharesOutstanding": "shares_outstanding",
+    "heldPercentInsiders": "held_by_promoters_insiders",
+    "heldPercentInstitutions": "held_by_institutions",
 }
 
 

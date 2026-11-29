@@ -17,6 +17,8 @@ Cover, as the brief requires:
 - Balance sheet: debt vs equity, cash, and for non-financial companies whether operating cash flow
   covers capital spending. For banks and NBFCs, debt/equity is not meaningful; say so.
 - Valuation: P/E and P/B vs sector peers (peers tool); a DCF when free cash flow is positive and stable.
+- Ownership: promoter/insider and institutional holding (from the company profile). A high, stable
+  promoter stake is usually read as confidence; note it is a snapshot, not a trend.
 - News: the most relevant recent headlines, described as headlines.
 
 Some companies (e.g. Infosys, Wipro) report statements in USD: always state the currency, and

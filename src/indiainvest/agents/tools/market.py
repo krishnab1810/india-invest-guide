@@ -77,7 +77,8 @@ def _info(symbol: str) -> dict:
 
 
 @tool("fundamentals", "Company profile and key ratios for an NSE stock: sector, market cap, P/E, P/B, ROE, "
-      "margins, growth, debt/equity, dividend yield, shares outstanding, total debt and cash.",
+      "margins, growth, debt/equity, dividend yield, shares outstanding, total debt and cash, and ownership "
+      "(share held by promoters/insiders and by institutions, as reported by Yahoo Finance).",
       {"symbol": {"type": "string"}}, ["symbol"])
 def fundamentals(symbol: str) -> ToolResult:
     info = _info(symbol)

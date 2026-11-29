@@ -271,6 +271,10 @@ def funds_page(ctx) -> str:
     cat = ctx["cat"].set_index("category") if not ctx["cat"].empty else pd.DataFrame()
     if f.empty:
         return "<h1>Mutual funds</h1><div class='empty'><p>Fund data is not available yet.</p></div>"
+    order = {"Equity": 0, "Hybrid": 1, "Debt": 2}
+    if len(cat) and "asset_group" in cat:
+        cat = cat.assign(_o=cat["asset_group"].map(order).fillna(9)).sort_values(
+            ["_o", "median_cagr_3y"], ascending=[True, False])
     cats = list(cat.index) if len(cat) else sorted(f["category"].unique())
     group_notes = {
         "Equity": "Invest mainly in shares. Highest long-run growth, biggest falls.",

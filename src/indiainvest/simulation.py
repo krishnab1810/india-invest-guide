@@ -132,7 +132,10 @@ def company_snapshot(s: Sim, symbol: str = "RELIANCE") -> None:
     s.check("peer table includes the company", any(r.get("symbol") == symbol for r in rows),
             f"{len(rows)} rows")
     s.check("news found", len(n["headlines"]) > 0, f"{len(n['headlines'])} headlines", level="warn")
+    promo = _num(f.get("held_by_promoters_insiders"))
+    s.check("ownership data present", promo is not None and 0 <= promo <= 1, f"{promo}", level="warn")
     s.note(price=price, pe=pe, market_cap_crore=mcap, sector=f.get("sector"), peers=len(rows),
+           held_by_promoters_insiders=promo, held_by_institutions=f.get("held_by_institutions"),
            pe_vs_peers=next((r.get("pe_label") for r in rows if r.get("symbol") == symbol), None))
 
 
