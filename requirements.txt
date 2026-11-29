@@ -2,4 +2,6 @@ pandas>=2.2
 numpy>=1.26
 requests>=2.31
 yfinance>=0.2.54
+anthropic>=0.40
+openai>=1.50
 pytest>=8.0

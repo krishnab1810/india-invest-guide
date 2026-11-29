@@ -1,0 +1,28 @@
+{
+  "_comment": "Hand-maintained policy facts that have no free API. Update after every RBI MPC meeting.",
+  "as_of": "2026-10-07",
+  "rbi": {
+    "repo_rate": 0.055,
+    "standing_deposit_facility_rate": 0.0525,
+    "marginal_standing_facility_rate": 0.0575,
+    "stance": "calibrated tightening",
+    "last_decision": "Repo rate raised 25 bps to 5.50% on 7 Oct 2026 (first hike since Feb 2023), citing West Asia conflict, crude oil volatility and broadening inflation.",
+    "next_meeting": "2026-12-02 to 2026-12-04",
+    "source": "RBI, Resolution of the Monetary Policy Committee, October 5 to 7, 2026",
+    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+  },
+  "inflation": {
+    "cpi_latest": 0.048,
+    "cpi_latest_month": "2026-08",
+    "rbi_cpi_projection_fy27": 0.052,
+    "rbi_core_projection_fy27": 0.044,
+    "inflation_target": 0.04,
+    "source": "RBI MPC Resolution, October 2026",
+    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+  },
+  "growth": {
+    "rbi_real_gdp_projection_fy27": 0.071,
+    "source": "RBI MPC Resolution, October 2026 (projection raised from 6.7%)",
+    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+  }
+}
