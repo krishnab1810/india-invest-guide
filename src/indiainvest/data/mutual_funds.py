@@ -48,25 +48,101 @@ def classify_plan(name: str) -> tuple[str, str]:
     return plan, option
 
 
+def normalise_category(category: str) -> str:
+    """AMFI spells some categories two ways (e.g. 'ELSS' and 'ELSS- Tax Saver Fund')."""
+    c = re.sub(r"\s+", " ", category).strip()
+    if c.upper().startswith("ELSS"):
+        return "ELSS"
+    return c
+
+
+def normalise_asset_class(asset_class: str) -> str:
+    a = re.sub(r"\s+", " ", asset_class).strip()
+    return re.sub(r"Schemes$", "Scheme", a)
+
+
+def _plan_from_text(text: str) -> str | None:
+    low = text.lower()
+    if "direct" in low:
+        return "Direct"
+    if "regular" in low:
+        return "Regular"
+    return None
+
+
+def _option_from_text(text: str) -> str | None:
+    low = text.lower()
+    if any(k in low for k in ("idcw", "dividend", "payout", "reinvest", "bonus")):
+        return "IDCW"
+    if "growth" in low:
+        return "Growth"
+    return None
+
+
+def _column_map(header: str) -> dict[str, int]:
+    """Locate columns by name so the parser survives AMFI adding or reordering columns."""
+    cols = [c.strip().lower() for c in header.split(";")]
+    found: dict[str, int] = {}
+    for i, c in enumerate(cols):
+        if "scheme code" in c:
+            found.setdefault("code", i)
+        elif "scheme name" in c:
+            found.setdefault("name", i)
+        elif "net asset value" in c or c == "nav":
+            found.setdefault("nav", i)
+        elif c == "date" or c.endswith(" date") or c.startswith("date"):
+            found.setdefault("date", i)
+        elif "isin" in c and ("growth" in c or "payout" in c):
+            found.setdefault("isin_growth", i)
+        elif "isin" in c and "reinvest" in c:
+            found.setdefault("isin_reinvest", i)
+        elif "plan" in c:
+            found.setdefault("plan", i)
+        elif "option" in c:
+            found.setdefault("option", i)
+    return found
+
+
+LEGACY_COLUMNS = {"code": 0, "isin_growth": 1, "isin_reinvest": 2, "name": 3, "nav": 4, "date": 5}
+
+
 def parse_amfi_nav_text(text: str) -> pd.DataFrame:
     """Parse the AMFI NAVAll.txt format into one row per scheme."""
     rows = []
+    cmap = dict(LEGACY_COLUMNS)
     structure = asset_class = category = fund_house = ""
+
+    def field(parts: list[str], key: str) -> str:
+        i = cmap.get(key)
+        return parts[i].strip() if i is not None and i < len(parts) else ""
+
     for raw in text.splitlines():
         line = raw.strip()
-        if not line or line.startswith("Scheme Code"):
+        if not line:
+            continue
+        if line.lower().startswith("scheme code"):
+            found = _column_map(line)
+            if {"code", "name", "nav"} <= found.keys():
+                cmap = found
             continue
         parts = line.split(";")
-        if len(parts) >= 6 and parts[0].strip().isdigit():
-            code, isin_growth, isin_reinv, name, nav, date = (p.strip() for p in parts[:6])
-            plan, option = classify_plan(name)
+        if len(parts) >= 5 and parts[0].strip().isdigit():
+            name = field(parts, "name")
+            name_plan, name_option = classify_plan(name)
+            plan = _plan_from_text(field(parts, "plan")) or name_plan
+            option = _option_from_text(field(parts, "option")) or name_option
+            date_txt = field(parts, "date")
+            date = pd.to_datetime(date_txt, format="%d-%b-%Y", errors="coerce")
+            if pd.isna(date):
+                date = pd.to_datetime(date_txt, dayfirst=True, errors="coerce")
+            isin_g, isin_r = field(parts, "isin_growth"), field(parts, "isin_reinvest")
             rows.append({
-                "scheme_code": int(code),
-                "isin_growth": isin_growth if isin_growth not in ("", "-") else None,
-                "isin_reinvest": isin_reinv if isin_reinv not in ("", "-") else None,
+                "scheme_code": int(parts[cmap["code"]].strip()),
+                "isin_growth": isin_g if isin_g not in ("", "-") else None,
+                "isin_reinvest": isin_r if isin_r not in ("", "-") else None,
                 "scheme_name": name,
-                "nav": pd.to_numeric(nav, errors="coerce"),
-                "nav_date": pd.to_datetime(date, format="%d-%b-%Y", errors="coerce"),
+                "nav": pd.to_numeric(field(parts, "nav"), errors="coerce"),
+                "nav_date": date,
                 "fund_house": fund_house,
                 "structure": structure,
                 "asset_class": asset_class,
@@ -76,14 +152,32 @@ def parse_amfi_nav_text(text: str) -> pd.DataFrame:
             })
         elif "Schemes" in line and "(" in line:
             structure, asset_class, category = _split_category(line)
+            asset_class = normalise_asset_class(asset_class)
+            category = normalise_category(category)
         elif ";" not in line:
             fund_house = line
     return pd.DataFrame(rows)
 
 
+def describe_raw_format(text: str, n_records: int = 3) -> str:
+    """Header line plus a few record lines, for logs when the format needs checking."""
+    out, records = [], 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.lower().startswith("scheme code"):
+            out.append(f"HEADER: {line}")
+        elif line.split(";")[0].strip().isdigit() and records < n_records:
+            out.append(f"RECORD: {line}")
+            records += 1
+        if records >= n_records and out and out[0].startswith("HEADER"):
+            break
+    return "\n".join(out)
+
+
 def fetch_amfi_nav_master(timeout: int = 60) -> pd.DataFrame:
     resp = requests.get(AMFI_NAV_URL, headers=HEADERS, timeout=timeout)
     resp.raise_for_status()
+    print(describe_raw_format(resp.text), flush=True)
     return parse_amfi_nav_text(resp.text)
 
 

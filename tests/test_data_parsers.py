@@ -91,3 +91,28 @@ def test_normalise_fundamentals_units():
     assert row["dividend_yield"] == 0.012
     assert row["pe"] == 25.0
     assert row["pb"] is None
+
+
+NEW_FORMAT_SAMPLE = """Scheme Code;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+
+Open Ended Schemes(Equity Schemes - ELSS- Tax Saver Fund)
+
+Axis Mutual Fund
+
+120503;INF846K01EW2;-;Axis ELSS Tax Saver Fund;Direct;Growth;95.12;27-Nov-2026
+112323;INF846K01164;-;Axis ELSS Tax Saver Fund;Regular;Growth;88.00;27-Nov-2026
+120504;INF846K01EX0;INF846K01EY8;Axis ELSS Tax Saver Fund;Direct;IDCW;40.00;27-Nov-2026
+"""
+
+
+def test_parse_new_format_with_plan_and_option_columns():
+    df = mf.parse_amfi_nav_text(NEW_FORMAT_SAMPLE).set_index("scheme_code")
+    assert df.loc[120503, "plan"] == "Direct" and df.loc[120503, "option"] == "Growth"
+    assert df.loc[112323, "plan"] == "Regular"
+    assert df.loc[120504, "option"] == "IDCW"
+    assert df.loc[120503, "nav"] == 95.12
+    assert df.loc[120503, "nav_date"] == pd.Timestamp("2026-11-27")
+    assert df.loc[120503, "category"] == "ELSS"
+    assert df.loc[120503, "asset_class"] == "Equity Scheme"
+    sel = mf.select_funds(df.reset_index(), ["ELSS"])
+    assert list(sel["scheme_code"]) == [120503]
