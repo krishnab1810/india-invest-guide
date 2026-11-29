@@ -1,0 +1,856 @@
+[
+  {
+    "name": "Company snapshot: Reliance",
+    "skill": "company-snapshot",
+    "description": "Quote, profile, peers and news for one company.",
+    "steps": [
+      {
+        "tool": "quote",
+        "args": {
+          "symbol": "RELIANCE"
+        },
+        "ok": true,
+        "seconds": 0.67,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "fundamentals",
+        "args": {
+          "symbol": "RELIANCE"
+        },
+        "ok": true,
+        "seconds": 0.19,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "peers",
+        "args": {
+          "symbol": "RELIANCE"
+        },
+        "ok": true,
+        "seconds": 0.22,
+        "sources": 2,
+        "error": ""
+      },
+      {
+        "tool": "news_search",
+        "args": {
+          "query": "Reliance Industries Limited share",
+          "days": 30
+        },
+        "ok": true,
+        "seconds": 0.38,
+        "sources": 12,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "price is positive",
+        "passed": true,
+        "detail": "₹1382.5999755859375",
+        "level": "error"
+      },
+      {
+        "name": "quote and profile prices agree (±5%)",
+        "passed": true,
+        "detail": "quote ₹1382.6 vs profile ₹1382.6",
+        "level": "error"
+      },
+      {
+        "name": "market cap ≈ price × shares (±10%)",
+        "passed": false,
+        "detail": "missing",
+        "level": "error"
+      },
+      {
+        "name": "P/E is blank or positive",
+        "passed": true,
+        "detail": "P/E 22.7851",
+        "level": "error"
+      },
+      {
+        "name": "peer table includes the company",
+        "passed": true,
+        "detail": "4 rows",
+        "level": "error"
+      },
+      {
+        "name": "news found",
+        "passed": true,
+        "detail": "12 headlines",
+        "level": "warn"
+      }
+    ],
+    "highlights": {
+      "price": 1382.599976,
+      "pe": 22.7851,
+      "market_cap_crore": null,
+      "sector": "Energy",
+      "peers": 4,
+      "pe_vs_peers": "more expensive than peers"
+    },
+    "aborted": "",
+    "passed": false
+  },
+  {
+    "name": "Full analysis data: HDFC Bank",
+    "skill": "full-analysis",
+    "description": "Statements, performance, technicals and macro for a bank.",
+    "steps": [
+      {
+        "tool": "quote",
+        "args": {
+          "symbol": "HDFCBANK"
+        },
+        "ok": true,
+        "seconds": 0.17,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "fundamentals",
+        "args": {
+          "symbol": "HDFCBANK"
+        },
+        "ok": true,
+        "seconds": 0.24,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "HDFCBANK",
+          "statement": "income"
+        },
+        "ok": true,
+        "seconds": 0.12,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "HDFCBANK",
+          "statement": "income",
+          "period": "quarterly"
+        },
+        "ok": true,
+        "seconds": 0.12,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "HDFCBANK",
+          "statement": "balance"
+        },
+        "ok": true,
+        "seconds": 0.12,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "performance",
+        "args": {
+          "symbol": "HDFCBANK"
+        },
+        "ok": true,
+        "seconds": 0.31,
+        "sources": 2,
+        "error": ""
+      },
+      {
+        "tool": "technicals",
+        "args": {
+          "symbol": "HDFCBANK"
+        },
+        "ok": true,
+        "seconds": 0.12,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "india_policy",
+        "args": {},
+        "ok": true,
+        "seconds": 0.0,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "market_indicators",
+        "args": {},
+        "ok": true,
+        "seconds": 0.3,
+        "sources": 1,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "at least 3 annual income statements",
+        "passed": true,
+        "detail": "4",
+        "level": "error"
+      },
+      {
+        "name": "quarterly results available",
+        "passed": true,
+        "detail": "2",
+        "level": "error"
+      },
+      {
+        "name": "balance sheet available",
+        "passed": true,
+        "detail": "4",
+        "level": "error"
+      },
+      {
+        "name": "latest net income present",
+        "passed": true,
+        "detail": "70479.34",
+        "level": "error"
+      },
+      {
+        "name": "statement currency stated",
+        "passed": true,
+        "detail": "INR",
+        "level": "error"
+      },
+      {
+        "name": "beta in a plausible range (0–3)",
+        "passed": true,
+        "detail": "1.0793386997158272",
+        "level": "error"
+      },
+      {
+        "name": "5-year history available",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "RSI between 0 and 100",
+        "passed": true,
+        "detail": "70.98587828675849",
+        "level": "error"
+      },
+      {
+        "name": "USD/INR plausible (60–130)",
+        "passed": true,
+        "detail": "92.98999786376953",
+        "level": "error"
+      },
+      {
+        "name": "RBI repo rate plausible (2–10%)",
+        "passed": true,
+        "detail": "0.055",
+        "level": "error"
+      }
+    ],
+    "highlights": {
+      "net_income_latest": 70479.34,
+      "units": "₹ crore (EPS in ₹, shares as count)",
+      "cagr_3y": 0.053332,
+      "beta_3y": 1.079339,
+      "max_drawdown_5y": -0.317356,
+      "rsi_14": 70.985878,
+      "roe": 0.11005,
+      "pb": 2.171138
+    },
+    "aborted": "",
+    "passed": true
+  },
+  {
+    "name": "DCF valuation: Asian Paints",
+    "skill": "dcf-valuation",
+    "description": "Free cash flow → growth → cost of equity → DCF with sensitivity.",
+    "steps": [
+      {
+        "tool": "fundamentals",
+        "args": {
+          "symbol": "ASIANPAINT"
+        },
+        "ok": true,
+        "seconds": 0.29,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "ASIANPAINT",
+          "statement": "cashflow"
+        },
+        "ok": true,
+        "seconds": 0.15,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "ASIANPAINT",
+          "statement": "income"
+        },
+        "ok": true,
+        "seconds": 0.18,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "calculate",
+        "args": {
+          "expression": "(35540.9/34388.71)**(1/3)-1"
+        },
+        "ok": true,
+        "seconds": 0.0,
+        "sources": 0,
+        "error": ""
+      },
+      {
+        "tool": "dcf",
+        "args": {
+          "fcf": 3934.09,
+          "growth": 0.04,
+          "terminal_growth": 0.05,
+          "discount_rate": 0.090215,
+          "net_debt": -1528.8799232000001,
+          "shares": 95.8464572,
+          "current_price": 2532.6
+        },
+        "ok": true,
+        "seconds": 0.0,
+        "sources": 0,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "reports in INR",
+        "passed": true,
+        "detail": "INR",
+        "level": "error"
+      },
+      {
+        "name": "free cash flow history (≥3 years)",
+        "passed": true,
+        "detail": "[2747.82, 3607.52, 2593.89, 5600.86]",
+        "level": "error"
+      },
+      {
+        "name": "average free cash flow positive",
+        "passed": true,
+        "detail": "₹3,934 cr",
+        "level": "error"
+      },
+      {
+        "name": "DCF value per share positive",
+        "passed": true,
+        "detail": "₹1,041",
+        "level": "error"
+      },
+      {
+        "name": "sensitivity range brackets the base case",
+        "passed": true,
+        "detail": "₹725–₹1,980",
+        "level": "error"
+      },
+      {
+        "name": "terminal value under 90% of total",
+        "passed": true,
+        "detail": "83%",
+        "level": "warn"
+      }
+    ],
+    "highlights": {
+      "avg_fcf_3y_crore": 3934.09,
+      "revenue_cagr": 0.011046,
+      "growth_used": 0.04,
+      "beta": 0.311,
+      "cost_of_equity": 0.090215,
+      "net_debt_crore": -1528.879923,
+      "value_per_share": 1041.098662,
+      "range": [
+        724.870768,
+        1979.758979
+      ],
+      "price": 2532.6,
+      "price_vs_value": 1.432622
+    },
+    "aborted": "",
+    "passed": true
+  },
+  {
+    "name": "USD reporter: Infosys",
+    "skill": "full-analysis",
+    "description": "Statements reported in USD, converted to rupees.",
+    "steps": [
+      {
+        "tool": "financial_statements",
+        "args": {
+          "symbol": "INFY",
+          "statement": "income"
+        },
+        "ok": true,
+        "seconds": 0.24,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "market_indicators",
+        "args": {},
+        "ok": true,
+        "seconds": 0.22,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "fundamentals",
+        "args": {
+          "symbol": "INFY"
+        },
+        "ok": true,
+        "seconds": 0.24,
+        "sources": 1,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "reporting currency detected",
+        "passed": true,
+        "detail": "USD",
+        "level": "error"
+      },
+      {
+        "name": "warning given when not INR",
+        "passed": true,
+        "detail": "This company reports in USD, not rupees. Convert with USD/IN",
+        "level": "error"
+      },
+      {
+        "name": "converted revenue is large-cap scale (> ₹10,000 cr)",
+        "passed": true,
+        "detail": "₹187,449 cr",
+        "level": "error"
+      },
+      {
+        "name": "price-to-sales plausible (0.2–30)",
+        "passed": true,
+        "detail": "2.4877126248855217",
+        "level": "error"
+      }
+    ],
+    "highlights": {
+      "reporting_currency": "USD",
+      "revenue_reported": 20158.0,
+      "usd_inr": 92.989998,
+      "revenue_inr_crore": 187449.237694,
+      "market_cap_crore": 466319.835136,
+      "price_to_sales": 2.487713
+    },
+    "aborted": "",
+    "passed": true
+  },
+  {
+    "name": "Fund comparison: Parag Parikh vs HDFC Flexi Cap",
+    "skill": "fund-comparison",
+    "description": "Search, profile and rank two funds.",
+    "steps": [
+      {
+        "tool": "fund_search",
+        "args": {
+          "query": "parag parikh flexi"
+        },
+        "ok": true,
+        "seconds": 4.77,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "fund_profile",
+        "args": {
+          "scheme_code": 122639
+        },
+        "ok": true,
+        "seconds": 2.08,
+        "sources": 3,
+        "error": ""
+      },
+      {
+        "tool": "fund_search",
+        "args": {
+          "query": "hdfc flexi cap"
+        },
+        "ok": true,
+        "seconds": 0.02,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "fund_profile",
+        "args": {
+          "scheme_code": 118955
+        },
+        "ok": true,
+        "seconds": 1.79,
+        "sources": 3,
+        "error": ""
+      },
+      {
+        "tool": "category_ranking",
+        "args": {
+          "category": "Flexi Cap Fund",
+          "top_n": 5
+        },
+        "ok": true,
+        "seconds": 0.0,
+        "sources": 1,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "fund found: parag parikh flexi",
+        "passed": true,
+        "detail": "1 matches",
+        "level": "error"
+      },
+      {
+        "name": "parag parikh flexi: beta plausible (0.3–1.5)",
+        "passed": true,
+        "detail": "0.6423251760573772",
+        "level": "error"
+      },
+      {
+        "name": "fund found: hdfc flexi cap",
+        "passed": true,
+        "detail": "1 matches",
+        "level": "error"
+      },
+      {
+        "name": "hdfc flexi cap: beta plausible (0.3–1.5)",
+        "passed": true,
+        "detail": "0.8619173178272821",
+        "level": "error"
+      },
+      {
+        "name": "ranking returns funds",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "both funds in the same category",
+        "passed": true,
+        "detail": "Flexi Cap Fund / Flexi Cap Fund",
+        "level": "error"
+      },
+      {
+        "name": "live profile matches nightly ranking: Parag Parikh Flexi Cap Fund (3Y CAGR within 1 pt)",
+        "passed": true,
+        "detail": "difference 0.00 pts",
+        "level": "error"
+      },
+      {
+        "name": "live profile matches nightly ranking: HDFC Flexi Cap Fund (3Y CAGR within 1 pt)",
+        "passed": true,
+        "detail": "difference 0.00 pts",
+        "level": "error"
+      }
+    ],
+    "highlights": {
+      "funds": [
+        {
+          "name": "Parag Parikh Flexi Cap Fund",
+          "cagr_3y": 0.130461,
+          "cagr_5y": 0.124355,
+          "sharpe_3y": 0.657315,
+          "max_drawdown_5y": -0.175669,
+          "category_rank": 9.0
+        },
+        {
+          "name": "HDFC Flexi Cap Fund",
+          "cagr_3y": 0.176293,
+          "cagr_5y": 0.186225,
+          "sharpe_3y": 0.904331,
+          "max_drawdown_5y": -0.13321,
+          "category_rank": 2.0
+        }
+      ]
+    },
+    "aborted": "",
+    "passed": true
+  },
+  {
+    "name": "India macro outlook",
+    "skill": "india-macro-outlook",
+    "description": "RBI, inflation, growth, market gauges and news.",
+    "steps": [
+      {
+        "tool": "india_policy",
+        "args": {},
+        "ok": true,
+        "seconds": 0.0,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "market_indicators",
+        "args": {},
+        "ok": true,
+        "seconds": 0.22,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "economic_data",
+        "args": {
+          "indicator": "gdp_growth"
+        },
+        "ok": true,
+        "seconds": 0.24,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "economic_data",
+        "args": {
+          "indicator": "cpi_inflation"
+        },
+        "ok": true,
+        "seconds": 0.04,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "news_search",
+        "args": {
+          "query": "RBI monetary policy",
+          "days": 14
+        },
+        "ok": true,
+        "seconds": 0.33,
+        "sources": 12,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "RBI policy file is current (next meeting not yet passed)",
+        "passed": true,
+        "detail": "2026-12-02 to 2026-12-04",
+        "level": "warn"
+      },
+      {
+        "name": "at least 5 years of GDP data",
+        "passed": true,
+        "detail": "12",
+        "level": "error"
+      },
+      {
+        "name": "at least 5 years of CPI data",
+        "passed": true,
+        "detail": "12",
+        "level": "error"
+      },
+      {
+        "name": "market gauge present: Nifty 50",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "market gauge present: India VIX (expected volatility)",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "market gauge present: USD/INR",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "market gauge present: Brent crude (USD/bbl)",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
+        "name": "RBI news found",
+        "passed": true,
+        "detail": "12",
+        "level": "warn"
+      }
+    ],
+    "highlights": {
+      "repo_rate": 0.055,
+      "stance": "calibrated tightening",
+      "next_meeting": "2026-12-02 to 2026-12-04",
+      "cpi_latest": 0.048,
+      "gdp_latest_year": [
+        "2025",
+        7.566662
+      ],
+      "india_vix": 16.549999,
+      "brent": 90.839996,
+      "top_headline": "RBI MPC meeting begins; inflation, growth outlook in focus"
+    },
+    "aborted": "",
+    "passed": true
+  },
+  {
+    "name": "Sector review: banks",
+    "skill": "sector-review",
+    "description": "Valuation and quality across Nifty and mid-cap banks.",
+    "steps": [
+      {
+        "tool": "peers",
+        "args": {
+          "symbol": "HDFCBANK",
+          "extra_symbols": [
+            "BANKBARODA",
+            "PNB",
+            "FEDERALBNK",
+            "IDFCFIRSTB"
+          ]
+        },
+        "ok": true,
+        "seconds": 1.82,
+        "sources": 2,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "at least 6 banks compared",
+        "passed": true,
+        "detail": "16",
+        "level": "error"
+      },
+      {
+        "name": "P/B available for most banks",
+        "passed": true,
+        "detail": "16/16",
+        "level": "error"
+      },
+      {
+        "name": "sector identified",
+        "passed": true,
+        "detail": "Financial Services",
+        "level": "error"
+      }
+    ],
+    "highlights": {
+      "sector": "Financial Services",
+      "banks": [
+        {
+          "symbol": "HDFCBANK",
+          "pb": 2.171138,
+          "roe": 0.11005,
+          "pb_label": "in line with peers"
+        },
+        {
+          "symbol": "BANKBARODA",
+          "pb": 0.813244,
+          "roe": 0.11885,
+          "pb_label": "cheaper than peers"
+        },
+        {
+          "symbol": "PNB",
+          "pb": 1.046346,
+          "roe": 0.15059,
+          "pb_label": "cheaper than peers"
+        },
+        {
+          "symbol": "FEDERALBNK",
+          "pb": 2.078918,
+          "roe": 0.13272,
+          "pb_label": "in line with peers"
+        },
+        {
+          "symbol": "IDFCFIRSTB",
+          "pb": 1.505716,
+          "roe": 0.06255,
+          "pb_label": "cheaper than peers"
+        },
+        {
+          "symbol": "AXISBANK",
+          "pb": 1.8577,
+          "roe": 0.13885,
+          "pb_label": "in line with peers"
+        },
+        {
+          "symbol": "BSE",
+          "pb": 17.598173,
+          "roe": 0.38667,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "BAJFINANCE",
+          "pb": 5.455813,
+          "roe": 0.19026,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "pb": 3.526123,
+          "roe": 0.15216,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "HDFCLIFE",
+          "pb": 6.737849,
+          "roe": 0.11256,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "ICICIBANK",
+          "pb": 2.928027,
+          "roe": 0.1649,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "JIOFIN",
+          "pb": 1.146583,
+          "roe": 0.01295,
+          "pb_label": "cheaper than peers"
+        },
+        {
+          "symbol": "KOTAKBANK",
+          "pb": 2.5505,
+          "roe": 0.11835,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "SBILIFE",
+          "pb": 9.073265,
+          "roe": 0.13676,
+          "pb_label": "more expensive than peers"
+        },
+        {
+          "symbol": "SHRIRAMFIN",
+          "pb": 1.949501,
+          "roe": 0.1475,
+          "pb_label": "in line with peers"
+        },
+        {
+          "symbol": "SBIN",
+          "pb": 1.544757,
+          "roe": 0.14672,
+          "pb_label": "cheaper than peers"
+        }
+      ]
+    },
+    "aborted": "",
+    "passed": true
+  }
+]
