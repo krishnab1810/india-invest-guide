@@ -31,6 +31,15 @@ jobs:
       - name: Download data and compute metrics
         run: python scripts/update_data.py
 
+      - name: Keep raw data for the website build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-data
+          path: data/raw
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"

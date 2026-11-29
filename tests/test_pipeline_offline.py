@@ -42,6 +42,10 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
         **{c: [0.2, 0.1, 0.15] for c in ["roe", "net_margin", "debt_to_equity", "low_52w"]},
         "market_cap": [1e12, 2e12, 3e12]}))
 
+    monkeypatch.setattr(equity, "statement_summary", lambda sym: {
+        "symbol": sym, "currency": "INR", "quarterly": {},
+        "annual": {"2026-03-31": {"revenue": 1000.0, "net_income": 100.0}, "2025-03-31": {"revenue": 900.0}}})
+
     master = pd.DataFrame({
         "scheme_code": [1, 2, 3, 4, 99],
         "scheme_name": ["Fund One Direct Growth", "Fund Two Direct Growth", "Fund Three Direct Growth",
@@ -77,6 +81,8 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
     assert (tmp_path / "data/commodities/metrics.csv").exists()
     assert (tmp_path / "data/bonds/india_yields.csv").exists()
     assert "Gold" in report and "Interest rates" in report
+    assert json.loads((tmp_path / "data/raw/statements.json").read_text())["AAA"]["annual"]
+    assert (tmp_path / "data/raw/commodity_prices.csv").exists()
     assert (tmp_path / "data/comparison/asset_types.csv").exists()
     status = json.loads((tmp_path / "data/last_updated.json").read_text())["status"]
     assert status["equity_prices"] == "ok" and status["amfi_master"] == "ok"

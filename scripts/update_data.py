@@ -102,6 +102,18 @@ def update_equities(settings: dict, status: dict) -> dict:
     except Exception as err:
         status["fundamentals"] = f"failed ({type(err).__name__})"
         traceback.print_exc()
+
+    # Income statement summaries for the website's company pages (kept out of git, see data/raw).
+    stmts, missing = {}, 0
+    for sym in symbols:
+        try:
+            stmts[sym] = equity.statement_summary(sym)
+        except Exception:
+            missing += 1
+        time.sleep(0.2)
+    (config.RAW_DIR / "statements.json").write_text(json.dumps(stmts), encoding="utf-8")
+    status["statements"] = "ok" if not missing else f"{missing} companies missing"
+    log(f"Statements: {len(stmts)} companies")
     return out
 
 
@@ -195,6 +207,7 @@ def update_commodities_bonds(settings: dict, status: dict) -> dict:
     try:
         rupee, etfs = commodities.fetch(settings, settings["history_years"])
         series = {**rupee, **etfs}
+        pd.DataFrame(series).to_csv(config.RAW_DIR / "commodity_prices.csv", float_format="%.4f")
         prof = compare.profile_many(series, rf)
         prof.index.name = "asset"
         prof.insert(0, "kind", ["Currency" if k == "USD/INR" else "Commodity in ₹" if k in rupee else "ETF on NSE"

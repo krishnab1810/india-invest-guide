@@ -181,3 +181,39 @@ def fetch_fundamentals(symbols: list[str], pause: float = 0.3) -> pd.DataFrame:
         time.sleep(pause)
     cols = ["symbol"] + list(FUNDAMENTAL_FIELDS.values()) + ["market_cap_estimated"]
     return pd.DataFrame(rows)[cols]
+
+
+STATEMENT_LINES = {"Total Revenue": "revenue", "Operating Income": "operating_income",
+                   "Net Income": "net_income", "Diluted EPS": "eps"}
+
+
+def statement_summary(symbol: str) -> dict:
+    """Revenue, operating income, net income and EPS by year and by quarter, with reporting currency.
+
+    Money is in crore of the reporting currency (₹ crore for most companies; USD crore for USD reporters).
+    """
+    import yfinance as yf
+
+    t = yf.Ticker(to_yahoo(symbol))
+    try:
+        currency = (t.info or {}).get("financialCurrency") or "INR"
+    except Exception:
+        currency = "INR"
+    out = {"symbol": symbol, "currency": currency, "annual": {}, "quarterly": {}}
+    for key, attr in (("annual", "income_stmt"), ("quarterly", "quarterly_income_stmt")):
+        try:
+            df = getattr(t, attr)
+        except Exception:
+            continue
+        if df is None or df.empty:
+            continue
+        for col in list(df.columns)[:5]:
+            period = pd.Timestamp(col).strftime("%Y-%m-%d")
+            row = {}
+            for src, name in STATEMENT_LINES.items():
+                if src in df.index and pd.notna(df.at[src, col]):
+                    v = float(df.at[src, col])
+                    row[name] = v if name == "eps" else v / 1e7
+            if row:
+                out[key][period] = row
+    return out
