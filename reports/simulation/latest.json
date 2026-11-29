@@ -10,7 +10,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.61,
+        "seconds": 0.62,
         "sources": 1,
         "error": ""
       },
@@ -20,7 +20,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.29,
+        "seconds": 0.11,
         "sources": 1,
         "error": ""
       },
@@ -30,7 +30,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.26,
+        "seconds": 0.23,
         "sources": 2,
         "error": ""
       },
@@ -41,7 +41,7 @@
           "days": 30
         },
         "ok": true,
-        "seconds": 0.29,
+        "seconds": 0.39,
         "sources": 12,
         "error": ""
       }
@@ -62,7 +62,13 @@
       {
         "name": "market cap available",
         "passed": true,
-        "detail": "₹1,871,000 cr (computed from price × shares)",
+        "detail": "₹1,871,000 cr",
+        "level": "error"
+      },
+      {
+        "name": "market cap ≈ price × shares (±10%)",
+        "passed": true,
+        "detail": "₹1,871,000 cr vs ₹1,871,000 cr",
         "level": "error"
       },
       {
@@ -87,7 +93,7 @@
     "highlights": {
       "price": 1382.599976,
       "pe": 22.7851,
-      "market_cap_crore": 1870999.67,
+      "market_cap_crore": 1870999.53,
       "sector": "Energy",
       "peers": 4,
       "pe_vs_peers": "more expensive than peers"
@@ -106,7 +112,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.17,
+        "seconds": 0.16,
         "sources": 1,
         "error": ""
       },
@@ -116,7 +122,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.2,
         "sources": 1,
         "error": ""
       },
@@ -127,7 +133,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.18,
+        "seconds": 0.17,
         "sources": 1,
         "error": ""
       },
@@ -139,7 +145,7 @@
           "period": "quarterly"
         },
         "ok": true,
-        "seconds": 0.17,
+        "seconds": 0.16,
         "sources": 1,
         "error": ""
       },
@@ -150,7 +156,7 @@
           "statement": "balance"
         },
         "ok": true,
-        "seconds": 0.22,
+        "seconds": 0.13,
         "sources": 1,
         "error": ""
       },
@@ -160,7 +166,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.3,
+        "seconds": 0.27,
         "sources": 2,
         "error": ""
       },
@@ -170,7 +176,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.12,
+        "seconds": 0.11,
         "sources": 1,
         "error": ""
       },
@@ -186,7 +192,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.93,
+        "seconds": 0.67,
         "sources": 1,
         "error": ""
       }
@@ -225,7 +231,7 @@
       {
         "name": "beta in a plausible range (0–3)",
         "passed": true,
-        "detail": "1.0793384384283153",
+        "detail": "1.0793383386658586",
         "level": "error"
       },
       {
@@ -277,7 +283,7 @@
           "symbol": "ASIANPAINT"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.2,
         "sources": 1,
         "error": ""
       },
@@ -288,7 +294,7 @@
           "statement": "cashflow"
         },
         "ok": true,
-        "seconds": 0.21,
+        "seconds": 0.17,
         "sources": 1,
         "error": ""
       },
@@ -299,7 +305,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.1,
+        "seconds": 0.19,
         "sources": 1,
         "error": ""
       },
@@ -398,7 +404,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.31,
+        "seconds": 0.21,
         "sources": 1,
         "error": ""
       },
@@ -406,7 +412,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.58,
+        "seconds": 0.41,
         "sources": 1,
         "error": ""
       },
@@ -416,7 +422,7 @@
           "symbol": "INFY"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.15,
         "sources": 1,
         "error": ""
       }
@@ -469,7 +475,7 @@
           "query": "parag parikh flexi"
         },
         "ok": true,
-        "seconds": 4.89,
+        "seconds": 4.66,
         "sources": 1,
         "error": ""
       },
@@ -479,7 +485,7 @@
           "scheme_code": 122639
         },
         "ok": true,
-        "seconds": 1.85,
+        "seconds": 2.02,
         "sources": 3,
         "error": ""
       },
@@ -489,7 +495,7 @@
           "query": "hdfc flexi cap"
         },
         "ok": true,
-        "seconds": 0.02,
+        "seconds": 0.01,
         "sources": 1,
         "error": ""
       },
@@ -499,7 +505,7 @@
           "scheme_code": 118955
         },
         "ok": true,
-        "seconds": 1.91,
+        "seconds": 1.96,
         "sources": 3,
         "error": ""
       },
@@ -510,7 +516,7 @@
           "top_n": 5
         },
         "ok": true,
-        "seconds": 0.01,
+        "seconds": 0.0,
         "sources": 1,
         "error": ""
       }
@@ -525,7 +531,7 @@
       {
         "name": "parag parikh flexi: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.6423251760573772",
+        "detail": "0.6423251760573768",
         "level": "error"
       },
       {
@@ -537,7 +543,7 @@
       {
         "name": "hdfc flexi cap: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.8619173178272821",
+        "detail": "0.8619173178272829",
         "level": "error"
       },
       {
@@ -605,7 +611,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.52,
+        "seconds": 0.4,
         "sources": 1,
         "error": ""
       },
@@ -615,7 +621,7 @@
           "indicator": "gdp_growth"
         },
         "ok": true,
-        "seconds": 0.07,
+        "seconds": 0.11,
         "sources": 1,
         "error": ""
       },
@@ -625,7 +631,7 @@
           "indicator": "cpi_inflation"
         },
         "ok": true,
-        "seconds": 0.09,
+        "seconds": 0.05,
         "sources": 1,
         "error": ""
       },
@@ -636,7 +642,7 @@
           "days": 14
         },
         "ok": true,
-        "seconds": 0.37,
+        "seconds": 0.4,
         "sources": 12,
         "error": ""
       }
@@ -716,7 +722,7 @@
         "tool": "commodities",
         "args": {},
         "ok": true,
-        "seconds": 1.04,
+        "seconds": 0.55,
         "sources": 1,
         "error": ""
       },
@@ -724,7 +730,7 @@
         "tool": "bond_yields",
         "args": {},
         "ok": true,
-        "seconds": 0.32,
+        "seconds": 0.28,
         "sources": 2,
         "error": ""
       },
@@ -735,7 +741,7 @@
           "top_n": 3
         },
         "ok": true,
-        "seconds": 0.01,
+        "seconds": 0.0,
         "sources": 1,
         "error": ""
       }
@@ -748,9 +754,15 @@
         "level": "error"
       },
       {
+        "name": "gold ETF has 3 years of history",
+        "passed": true,
+        "detail": "",
+        "level": "error"
+      },
+      {
         "name": "gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year)",
-        "passed": false,
-        "detail": "nan pts",
+        "passed": true,
+        "detail": "0.2 pts",
         "level": "error"
       },
       {
@@ -775,14 +787,14 @@
     "highlights": {
       "gold_per_10g": 109676.983993,
       "gold_cagr_3y": 0.259433,
-      "etf_cagr_3y": null,
+      "etf_cagr_3y": 0.257824,
       "gsec_10y": 0.0738,
       "gsec_month": "2026-10",
       "term_spread": 0.0177,
       "liquid_median_cagr_1y": 0.065308
     },
     "aborted": "",
-    "passed": false
+    "passed": true
   },
   {
     "name": "Sector review: banks",
@@ -801,7 +813,7 @@
           ]
         },
         "ok": true,
-        "seconds": 1.77,
+        "seconds": 1.6,
         "sources": 2,
         "error": ""
       }
