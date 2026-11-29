@@ -1,0 +1,93 @@
+import pandas as pd
+
+from indiainvest.data import equity, mutual_funds as mf
+
+AMFI_SAMPLE = """Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Net Asset Value;Date
+
+Open Ended Schemes(Equity Scheme - Large Cap Fund)
+
+Alpha Mutual Fund
+
+100001;INF000A01011;-;Alpha Bluechip Fund - Direct Plan - Growth;85.1234;27-Nov-2026
+100002;INF000A01029;INF000A01037;Alpha Bluechip Fund - Direct Plan - IDCW;25.5000;27-Nov-2026
+100003;INF000A01045;-;Alpha Bluechip Fund - Regular Plan - Growth;78.0000;27-Nov-2026
+
+Beta Mutual Fund
+
+100010;INF000B01010;-;Beta Large Cap Fund - Direct Growth;140.50;27-Nov-2026
+
+Open Ended Schemes(Equity Scheme - ELSS)
+
+Alpha Mutual Fund
+
+100020;INF000A02019;-;Alpha Tax Saver Fund - Direct Plan - Growth;60.00;27-Nov-2026
+
+Close Ended Schemes(Equity Scheme - ELSS)
+
+Gamma Mutual Fund
+
+100030;INF000C01018;-;Gamma Tax Plan Series 1 - Direct - Growth;30.00;27-Nov-2026
+
+Open Ended Schemes(Other Scheme - Index Funds)
+
+UTI Mutual Fund
+
+120716;INF789F1AUX6;-;UTI Nifty 50 Index Fund - Growth Option- Direct;170.00;27-Nov-2026
+"""
+
+
+def test_parse_amfi_structure_and_categories():
+    df = mf.parse_amfi_nav_text(AMFI_SAMPLE)
+    assert len(df) == 7
+    row = df.set_index("scheme_code").loc[100001]
+    assert row["category"] == "Large Cap Fund"
+    assert row["asset_class"] == "Equity Scheme"
+    assert row["structure"] == "Open Ended"
+    assert row["fund_house"] == "Alpha Mutual Fund"
+    assert row["nav"] == 85.1234
+    assert row["nav_date"] == pd.Timestamp("2026-11-27")
+    assert df.set_index("scheme_code").loc[100010, "fund_house"] == "Beta Mutual Fund"
+
+
+def test_plan_and_option_classification():
+    assert mf.classify_plan("X Fund - Direct Plan - Growth") == ("Direct", "Growth")
+    assert mf.classify_plan("X Fund - Direct Plan - IDCW") == ("Direct", "IDCW")
+    assert mf.classify_plan("X Fund - Regular Plan - Growth") == ("Regular", "Growth")
+
+
+def test_select_funds_keeps_open_ended_direct_growth_only():
+    df = mf.parse_amfi_nav_text(AMFI_SAMPLE)
+    sel = mf.select_funds(df, ["Large Cap Fund", "ELSS"])
+    assert sorted(sel["scheme_code"]) == [100001, 100010, 100020]
+
+
+def test_find_fund_by_words():
+    df = mf.parse_amfi_nav_text(AMFI_SAMPLE)
+    hit = mf.find_fund(df, "UTI Nifty 50 Index Fund")
+    assert hit is not None and hit["scheme_code"] == 120716
+    assert mf.find_fund(df, "nonexistent fund") is None
+
+
+def test_parse_mfapi_json_sorts_and_cleans():
+    payload = {"meta": {"scheme_code": 100001},
+               "data": [{"date": "27-11-2026", "nav": "85.12"},
+                        {"date": "26-11-2026", "nav": "84.90"},
+                        {"date": "25-11-2026", "nav": "0.0"}]}
+    s = mf.parse_mfapi_json(payload)
+    assert list(s.index) == [pd.Timestamp("2026-11-26"), pd.Timestamp("2026-11-27")]
+    assert s.iloc[-1] == 85.12
+
+
+def test_yahoo_symbol_mapping():
+    assert equity.to_yahoo("reliance") == "RELIANCE.NS"
+    assert equity.to_yahoo("^NSEI") == "^NSEI"
+    assert equity.to_yahoo("TCS.NS") == "TCS.NS"
+
+
+def test_normalise_fundamentals_units():
+    row = equity.normalise_fundamentals({"debtToEquity": 45.0, "dividendYield": 1.2,
+                                         "trailingPE": 25.0})
+    assert row["debt_to_equity"] == 0.45
+    assert row["dividend_yield"] == 0.012
+    assert row["pe"] == 25.0
+    assert row["pb"] is None

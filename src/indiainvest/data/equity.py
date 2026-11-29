@@ -1,0 +1,131 @@
+"""Indian equity data: NSE stock lists, prices and company fundamentals.
+
+Sources
+- NSE archives: list of all listed equities and Nifty 50 constituents.
+- Yahoo Finance via the `yfinance` library: daily prices and key ratios.
+  NSE symbols use the '.NS' suffix on Yahoo (RELIANCE -> RELIANCE.NS).
+"""
+
+from __future__ import annotations
+
+import io
+import time
+
+import pandas as pd
+import requests
+
+NSE_EQUITY_LIST_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+NIFTY50_URLS = [
+    "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
+    "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+]
+HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                   "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"),
+    "Accept": "text/csv,*/*",
+}
+
+# Yahoo fields we keep, mapped to readable column names.
+FUNDAMENTAL_FIELDS = {
+    "longName": "company",
+    "sector": "sector",
+    "industry": "industry",
+    "currentPrice": "price",
+    "marketCap": "market_cap",
+    "trailingPE": "pe",
+    "forwardPE": "forward_pe",
+    "priceToBook": "pb",
+    "returnOnEquity": "roe",
+    "returnOnAssets": "roa",
+    "debtToEquity": "debt_to_equity",
+    "profitMargins": "net_margin",
+    "operatingMargins": "operating_margin",
+    "revenueGrowth": "revenue_growth",
+    "earningsGrowth": "earnings_growth",
+    "dividendYield": "dividend_yield",
+    "payoutRatio": "payout_ratio",
+    "beta": "beta_yahoo",
+    "fiftyTwoWeekHigh": "high_52w",
+    "fiftyTwoWeekLow": "low_52w",
+    "bookValue": "book_value",
+    "trailingEps": "eps",
+}
+
+
+def to_yahoo(symbol: str) -> str:
+    s = symbol.strip().upper()
+    return s if s.startswith("^") or s.endswith((".NS", ".BO")) else f"{s}.NS"
+
+
+def _get_csv(url: str, timeout: int = 30) -> pd.DataFrame:
+    resp = requests.get(url, headers=HEADERS, timeout=timeout)
+    resp.raise_for_status()
+    df = pd.read_csv(io.StringIO(resp.text))
+    df.columns = [c.strip() for c in df.columns]
+    return df
+
+
+def fetch_nse_equity_list() -> pd.DataFrame:
+    """Every equity listed on NSE (symbol, company name, listing date, ISIN...)."""
+    return _get_csv(NSE_EQUITY_LIST_URL)
+
+
+def fetch_nifty50_constituents() -> pd.DataFrame:
+    """Nifty 50 members with their industry. Tries NSE, then niftyindices.com."""
+    last_err: Exception | None = None
+    for url in NIFTY50_URLS:
+        try:
+            df = _get_csv(url)
+            if "Symbol" in df.columns:
+                return df
+        except Exception as err:
+            last_err = err
+    raise RuntimeError(f"Could not download Nifty 50 list: {last_err}")
+
+
+def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
+    """Adjusted daily closing prices, one column per ticker (Yahoo symbols)."""
+    import yfinance as yf
+
+    data = yf.download(tickers, period=f"{years}y", auto_adjust=True,
+                       progress=False, group_by="column", threads=True)
+    if data.empty:
+        return pd.DataFrame()
+    close = data["Close"] if isinstance(data.columns, pd.MultiIndex) else data[["Close"]]
+    if isinstance(close, pd.Series):
+        close = close.to_frame(tickers[0])
+    if list(close.columns) == ["Close"]:
+        close.columns = tickers[:1]
+    close.index = pd.to_datetime(close.index).tz_localize(None)
+    return close.sort_index().dropna(how="all")
+
+
+def normalise_fundamentals(info: dict) -> dict:
+    row = {new: info.get(old) for old, new in FUNDAMENTAL_FIELDS.items()}
+    # Yahoo reports debt/equity as a percentage (e.g. 45.2 = 0.452x).
+    if row.get("debt_to_equity") is not None:
+        row["debt_to_equity"] = row["debt_to_equity"] / 100.0
+    # Yahoo's dividendYield is sometimes a fraction, sometimes a percent.
+    dy = row.get("dividend_yield")
+    if dy is not None and dy > 1:
+        row["dividend_yield"] = dy / 100.0
+    return row
+
+
+def fetch_fundamentals(symbols: list[str], pause: float = 0.3) -> pd.DataFrame:
+    """Key ratios for each NSE symbol. Missing data is left blank, not guessed."""
+    import yfinance as yf
+
+    rows = []
+    for sym in symbols:
+        ticker = to_yahoo(sym)
+        try:
+            info = yf.Ticker(ticker).info or {}
+        except Exception:
+            info = {}
+        row = normalise_fundamentals(info)
+        row["symbol"] = sym.replace(".NS", "").replace(".BO", "")
+        rows.append(row)
+        time.sleep(pause)
+    cols = ["symbol"] + list(FUNDAMENTAL_FIELDS.values())
+    return pd.DataFrame(rows)[cols]

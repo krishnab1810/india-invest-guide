@@ -1,0 +1,10 @@
+# Raw downloads are large and change daily; only computed results are committed.
+data/raw/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/

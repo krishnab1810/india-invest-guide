@@ -1,0 +1,43 @@
+{
+  "_comment": "Edit this file to change what gets tracked. All data refreshes read from here.",
+
+  "risk_free_rate": 0.065,
+  "_risk_free_rate_note": "Annual rate used for Sharpe/Sortino. Placeholder close to the Indian 91-day T-bill yield; update it to the current yield.",
+
+  "history_years": 6,
+
+  "equity": {
+    "use_nifty50_constituents": true,
+    "_fallback_note": "If the Nifty 50 list can't be downloaded from NSE, the watchlist below is used instead.",
+    "watchlist": [
+      "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK", "INFY", "BHARTIARTL", "ITC",
+      "SBIN", "LT", "HINDUNILVR", "KOTAKBANK", "AXISBANK", "BAJFINANCE",
+      "MARUTI", "SUNPHARMA", "TITAN", "ASIANPAINT", "NTPC", "ULTRACEMCO", "WIPRO"
+    ],
+    "extra_symbols": []
+  },
+
+  "indices": {
+    "^NSEI": "Nifty 50",
+    "^CRSLDX": "Nifty 500",
+    "^NSEBANK": "Nifty Bank"
+  },
+
+  "mutual_funds": {
+    "_comment": "Every Direct-plan Growth-option fund in these SEBI categories is tracked.",
+    "categories": [
+      "Large Cap Fund",
+      "Large & Mid Cap Fund",
+      "Flexi Cap Fund",
+      "Multi Cap Fund",
+      "Mid Cap Fund",
+      "Small Cap Fund",
+      "Focused Fund",
+      "Value Fund",
+      "ELSS"
+    ],
+    "benchmark_fund_query": "UTI Nifty 50 Index Fund",
+    "_benchmark_note": "A Nifty 50 index fund's NAV includes dividends, so it is a fairer yardstick for funds than the ^NSEI price index.",
+    "request_pause_seconds": 0.2
+  }
+}
