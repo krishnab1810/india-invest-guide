@@ -73,7 +73,7 @@ def performance(symbol: str) -> ToolResult:
 
 def _info(symbol: str) -> dict:
     import yfinance as yf
-    return yf.Ticker(equity.to_yahoo(symbol)).info or {}
+    return equity.complete_info(yf.Ticker(equity.to_yahoo(symbol)))
 
 
 @tool("fundamentals", "Company profile and key ratios for an NSE stock: sector, market cap, P/E, P/B, ROE, "
@@ -90,8 +90,9 @@ def fundamentals(symbol: str) -> ToolResult:
         "symbol": symbol.upper(),
         "market_cap_crore_inr": (row.get("market_cap") or np.nan) / CRORE,
         "shares_outstanding_crore": (row.get("shares_outstanding") or np.nan) / CRORE,
-        "market_cap_note": "computed as price × shares (not supplied by the data source)"
-                           if row.get("market_cap_estimated") else "",
+        "market_cap_note": ("computed as price × shares"
+                            + (" (share count from the latest balance sheet)" if info.get("_shares_from_balance_sheet") else "")
+                            if row.get("market_cap_estimated") else ""),
         "financial_currency": fin_ccy,
         "total_debt": (info.get("totalDebt") or np.nan) / fscale,
         "total_cash": (info.get("totalCash") or np.nan) / fscale,

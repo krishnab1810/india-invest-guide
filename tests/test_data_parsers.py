@@ -120,3 +120,13 @@ def test_parse_new_format_with_plan_and_option_columns():
     assert df.loc[120503, "asset_class"] == "Equity Scheme"
     sel = mf.select_funds(df.reset_index(), ["ELSS"])
     assert list(sel["scheme_code"]) == [120503]
+
+
+def test_shares_filled_from_balance_sheet():
+    class FakeTicker:
+        info = {"currentPrice": 100.0}
+        balance_sheet = pd.DataFrame({"2026-03-31": [4e7]}, index=["Ordinary Shares Number"])
+    info = equity.complete_info(FakeTicker())
+    assert info["impliedSharesOutstanding"] == 4e7 and info["_shares_from_balance_sheet"]
+    row = equity.normalise_fundamentals(info)
+    assert row["market_cap"] == 4e9 and row["market_cap_estimated"]

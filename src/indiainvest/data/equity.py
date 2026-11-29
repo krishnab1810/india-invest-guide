@@ -101,6 +101,36 @@ def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
     return close.sort_index().dropna(how="all")
 
 
+def shares_from_balance_sheet(ticker) -> float | None:
+    """Share count from the latest balance sheet, for when the quote data leaves it out."""
+    try:
+        bs = ticker.balance_sheet
+    except Exception:
+        return None
+    if bs is None or bs.empty:
+        return None
+    for row in ("Ordinary Shares Number", "Share Issued"):
+        if row in bs.index:
+            vals = bs.loc[row].dropna()
+            if len(vals):
+                return float(vals.iloc[0])
+    return None
+
+
+def complete_info(ticker) -> dict:
+    """Yahoo quote info, with the share count filled from the balance sheet when missing."""
+    try:
+        info = dict(ticker.info or {})
+    except Exception:
+        info = {}
+    if not (info.get("sharesOutstanding") or info.get("impliedSharesOutstanding")):
+        shares = shares_from_balance_sheet(ticker)
+        if shares:
+            info["impliedSharesOutstanding"] = shares
+            info["_shares_from_balance_sheet"] = True
+    return info
+
+
 def normalise_fundamentals(info: dict) -> dict:
     row = {new: info.get(old) for old, new in FUNDAMENTAL_FIELDS.items()}
     if row.get("shares_outstanding") is None:
@@ -128,10 +158,7 @@ def fetch_fundamentals(symbols: list[str], pause: float = 0.3) -> pd.DataFrame:
     rows = []
     for sym in symbols:
         ticker = to_yahoo(sym)
-        try:
-            info = yf.Ticker(ticker).info or {}
-        except Exception:
-            info = {}
+        info = complete_info(yf.Ticker(ticker))
         row = normalise_fundamentals(info)
         row["symbol"] = sym.replace(".NS", "").replace(".BO", "")
         rows.append(row)
