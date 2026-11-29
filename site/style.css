@@ -1,0 +1,133 @@
+/* India Invest Guide: ledger ink, ₹100-note lavender, one marigold highlight. */
+:root {
+  --ink: #1c2340;
+  --ink-soft: #4a5170;
+  --paper: #ffffff;
+  --wash: #f1eff7;
+  --rule: #dcd8e8;
+  --lavender: #5b4b9a;
+  --lavender-deep: #43357a;
+  --marigold: #e3a21a;
+  --gain: #1f7a4d;
+  --loss: #b0413e;
+  --serif: "Martel", Georgia, serif;
+  --sans: "Mukta", "Segoe UI", system-ui, sans-serif;
+  --measure: 68ch;
+  --wide: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--lavender); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--lavender-deep); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.25; margin: 0 0 0.5em; font-weight: 700; }
+h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.9rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin-top: 2.2em; }
+h3 { font-size: 1.15rem; margin-top: 1.6em; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.9rem; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem; }
+.prose { max-width: var(--measure); }
+
+/* Header */
+.site-head { border-bottom: 1px solid var(--rule); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2rem; padding-top: 1rem; padding-bottom: 0.9rem; }
+.brand { font-family: var(--serif); font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--lavender); }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.nav a { color: var(--ink-soft); text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--marigold); }
+
+main { padding: 2.5rem 0 4rem; }
+
+/* Hero: what ₹1 lakh became */
+.hero { padding-bottom: 1rem; }
+.hero h1 { max-width: 22ch; }
+.hero .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 60ch; }
+.rupee-bars { margin: 2rem 0 0.5rem; padding: 0; list-style: none; position: relative; }
+.rupee-bars li { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; align-items: center; gap: 0.75rem; padding: 0.3rem 0; }
+.rupee-bars .label { font-size: 0.98rem; line-height: 1.25; }
+.rupee-bars .label small { display: block; color: var(--ink-soft); font-size: 0.82rem; }
+.bar-track { position: relative; height: 2.1rem; display: flex; align-items: center; }
+.rupee-bars { --scale: 1%; }
+.bar { width: calc(var(--w) * var(--scale)); height: 100%; background: #e3def2; border-left: 3px solid var(--lavender); flex: none; }
+.bar.index { background: #fbf1dc; border-left-color: var(--marigold); }
+.amt { font-weight: 600; white-space: nowrap; margin-left: 0.6rem; position: relative; }
+.baseline { left: calc(var(--b) * var(--scale)); position: absolute; top: -0.4rem; bottom: -0.4rem; width: 0; border-left: 2px dashed var(--marigold); }
+.rupee-note { font-size: 0.9rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .bar { transform-origin: left; animation: grow 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .rupee-bars li:nth-child(n) .bar { animation-delay: calc(var(--i, 0) * 60ms); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (max-width: 560px) {
+  .rupee-bars { --scale: 0.78%; }
+  .rupee-bars li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* Panels */
+.panel { background: var(--wash); padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
+.panel h2, .panel h3 { margin-top: 0; }
+.cols { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.cols.four { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+@media (min-width: 900px) { .cols.four { grid-template-columns: repeat(4, 1fr); } }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.25rem; margin: 0; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; font-weight: 600; }
+.disclaimer { border-left: 3px solid var(--marigold); padding: 0.6rem 1rem; background: #fdf8ec; font-size: 0.93rem; max-width: none; }
+
+/* Tables */
+.table-tools { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; margin: 1rem 0 0.75rem; }
+.table-tools label { display: grid; gap: 0.2rem; font-size: 0.9rem; color: var(--ink-soft); }
+input[type="search"], select {
+  font: inherit; color: var(--ink); padding: 0.4rem 0.6rem; border: 1px solid var(--rule); background: var(--paper); min-width: 14rem;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; padding: 0; list-style: none; }
+.tabs button {
+  font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 0.3rem 0.8rem; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.scroll { overflow-x: auto; border-top: 2px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { padding: 0.5rem 0.65rem; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child, th.text, td.text { text-align: left; }
+td.name { white-space: normal; min-width: 14rem; }
+thead th { font-weight: 600; color: var(--ink); vertical-align: bottom; position: sticky; top: 0; background: var(--paper); }
+thead th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+thead th button::after { content: ""; display: inline-block; width: 0.8em; color: var(--lavender); }
+thead th[aria-sort="ascending"] button::after { content: "▲"; font-size: 0.7em; margin-left: 0.2em; }
+thead th[aria-sort="descending"] button::after { content: "▼"; font-size: 0.7em; margin-left: 0.2em; }
+tbody tr:hover { background: #faf9fd; }
+.pos { color: var(--gain); }
+.neg { color: var(--loss); }
+.tag { display: inline-block; font-size: 0.82rem; padding: 0 0.45rem; border: 1px solid var(--rule); color: var(--ink-soft); }
+.tag.cheap { border-color: #b9d8c7; color: var(--gain); }
+.tag.dear { border-color: #e2bfbe; color: var(--loss); }
+.count { color: var(--ink-soft); font-size: 0.9rem; margin: 0.4rem 0; }
+
+/* Glossary and reports */
+.glossary dt { font-family: var(--serif); font-weight: 700; margin-top: 1.2rem; }
+.glossary dd { margin: 0.2rem 0 0; max-width: var(--measure); }
+.report-list { list-style: none; padding: 0; margin: 0; }
+.report-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+.report-list a { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.empty { padding: 1.25rem 1.4rem; border: 1px dashed var(--rule); max-width: var(--measure); }
+.report table { width: auto; }
+.report blockquote { border-left: 3px solid var(--marigold); margin: 1rem 0; padding: 0.4rem 1rem; background: #fdf8ec; }
+.report blockquote p { margin: 0; }
+.report details { margin-top: 2rem; color: var(--ink-soft); }
+
+.site-foot { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--ink-soft); font-size: 0.9rem; }
+.site-foot p { max-width: none; }

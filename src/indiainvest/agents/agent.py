@@ -126,7 +126,7 @@ class Research:
         return (f"# {self.question}\n\n_Researched {date.today():%d %b %Y}"
                 f"{' with ' + meta if meta else ''}._\n\n> {DISCLAIMER}\n\n{self.answer}\n\n"
                 f"## Sources\n\n{self.sources or '_No external sources cited._'}\n\n"
-                f"<details><summary>How this was researched</summary>\n\n{steps}\n\n"
+                f"<details markdown='1'><summary>How this was researched</summary>\n\n{steps}\n\n"
                 f"Tokens: {self.input_tokens:,} in / {self.output_tokens:,} out.\n</details>\n")
 
 

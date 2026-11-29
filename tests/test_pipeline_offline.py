@@ -67,3 +67,15 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
     assert (tmp_path / "data/comparison/asset_types.csv").exists()
     status = json.loads((tmp_path / "data/last_updated.json").read_text())["status"]
     assert status["equity_prices"] == "ok" and status["amfi_master"] == "ok"
+
+
+def test_site_builds_from_committed_data():
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main() == 0
+    for page in ("index", "funds", "stocks", "market", "research", "learn", "about"):
+        html = (mod.OUT / f"{page}.html").read_text()
+        assert "<main>" in html and "not a recommendation to buy" in html
+    assert mod.indian(123456789) == "12,34,56,789"
+    assert mod.nice_date("2026-12-02 to 2026-12-04") == "2–4 Dec 2026"

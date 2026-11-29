@@ -1,0 +1,518 @@
+"""Build the static website into _site/ from the data files and research reports.
+
+    python scripts/build_site.py
+    python -m http.server -d _site 8000     # preview at http://localhost:8000
+
+GitHub Pages publishes _site/ automatically (see .github/workflows/pages.yml).
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+import re
+import shutil
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import markdown
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from indiainvest.analytics.explain import DISCLAIMER, GLOSSARY  # noqa: E402
+
+DATA = ROOT / "data"
+OUT = ROOT / "_site"
+REPO = "https://github.com/krishnab1810/india-invest-guide"
+IST = timezone(timedelta(hours=5, minutes=30))
+
+NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
+       ("market.html", "Market"), ("research.html", "Research"), ("learn.html", "Learn"),
+       ("about.html", "About")]
+
+
+# ------------------------------------------------------------------ formatting
+def esc(x) -> str:
+    return html.escape("" if x is None else str(x))
+
+
+def isnan(x) -> bool:
+    return x is None or (isinstance(x, float) and math.isnan(x))
+
+
+def pct(x, digits=1, signed=False) -> str:
+    if isnan(x):
+        return "–"
+    s = f"{x * 100:+.{digits}f}%" if signed else f"{x * 100:.{digits}f}%"
+    return s.replace("-", "−")
+
+
+def num(x, digits=2) -> str:
+    return "–" if isnan(x) else f"{x:,.{digits}f}".replace("-", "−")
+
+
+def indian(n: float) -> str:
+    """12345678 -> 1,23,45,678 (Indian digit grouping)."""
+    s = f"{abs(int(round(n)))}"
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head)
+        s = f"{head},{tail}"
+    return ("−" if n < 0 else "") + s
+
+
+def lakh(rupees: float) -> str:
+    return f"₹{rupees / 1e5:.2f} lakh"
+
+
+def crore(rupees) -> str:
+    return "–" if isnan(rupees) else f"₹{indian(rupees / 1e7)} cr"
+
+
+def nice_date(s: str) -> str:
+    """'2026-10-07' -> '7 Oct 2026'; '2026-08' -> 'Aug 2026'; '2026-12-02 to 2026-12-04' -> '2–4 Dec 2026'."""
+    s = (s or "").strip()
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})", s)
+    if m:
+        a, b = (datetime.strptime(x, "%Y-%m-%d") for x in m.groups())
+        if (a.year, a.month) == (b.year, b.month):
+            return f"{a.day}–{b.day} {b:%b %Y}"
+        return f"{nice_date(m.group(1))} – {nice_date(m.group(2))}"
+    for fmt, out in (("%Y-%m-%d", "{d.day} {d:%b %Y}"), ("%Y-%m", "{d:%b %Y}")):
+        try:
+            d = datetime.strptime(s, fmt)
+            return out.format(d=d)
+        except ValueError:
+            pass
+    return s
+
+
+def signed_class(x) -> str:
+    return "" if isnan(x) else ("pos" if x > 0 else "neg" if x < 0 else "")
+
+
+def td(value, text=None, cls="", raw=None) -> str:
+    v = "" if isnan(raw if raw is not None else value) else (raw if raw is not None else value)
+    shown = text if text is not None else esc(value)
+    return f'<td class="{cls}" data-v="{esc(v)}">{shown}</td>'
+
+
+def td_pct(x, signed_color=True, digits=1) -> str:
+    return td(x, pct(x, digits), signed_class(x) if signed_color else "")
+
+
+def read_csv(path: Path) -> pd.DataFrame:
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+# ------------------------------------------------------------------ layout
+def page(filename: str, title: str, body: str, updated: str, depth: int = 0, description: str = "") -> str:
+    up = "../" * depth
+    nav = "".join(
+        f'<li><a href="{up}{href}"{" aria-current=\"page\"" if href == filename else ""}>{label}</a></li>'
+        for href, label in NAV)
+    desc = esc(description or "Indian stocks and mutual funds, explained from public data for "
+                              "investors starting from zero.")
+    return f"""<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | India Invest Guide</title>
+<meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martel:wght@700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231c2340'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e3a21a' font-family='Georgia'>₹</text></svg>">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="{up}index.html">India Invest <span>Guide</span></a>
+<nav aria-label="Main"><ul class="nav">{nav}</ul></nav>
+</div></header>
+<main><div class="wrap">
+{body}
+</div></main>
+<footer class="site-foot"><div class="wrap">
+<p>{esc(DISCLAIMER)}</p>
+<p>Data last updated {esc(updated)}. Source code and data on <a href="{REPO}">GitHub</a>.</p>
+</div></footer>
+<script src="{up}app.js"></script>
+</body>
+</html>
+"""
+
+
+def disclaimer_box() -> str:
+    return (f'<p class="disclaimer">Educational analysis only. Nothing here tells you to buy or sell; '
+            f'past returns do not predict future returns. <a href="about.html#method">How the numbers '
+            f'are calculated</a>.</p>')
+
+
+# ------------------------------------------------------------------ pages
+def hero(cat: pd.DataFrame, funds: pd.DataFrame, indices: pd.DataFrame) -> str:
+    items = []
+    if not cat.empty:
+        for _, r in cat.dropna(subset=["median_cagr_3y"]).iterrows():
+            items.append((r["category"], f"typical of {int(r['funds'])} funds", r["median_cagr_3y"], False))
+    bench = None
+    if not funds.empty and "excess_cagr_3y" in funds:
+        b = (funds["cagr_3y"] - funds["excess_cagr_3y"]).dropna()
+        if len(b):
+            bench = float(b.median())
+            items.append(("Nifty 50 index fund", "the benchmark, dividends included", bench, True))
+    if not items:
+        return "<section class='hero'><h1>Indian stocks and mutual funds, explained</h1></section>"
+    items.sort(key=lambda t: t[2], reverse=True)
+    vals = [1e5 * (1 + c) ** 3 for _, _, c, _ in items]
+    # Bars show the gain on top of the ₹1 lakh, so differences between categories are visible.
+    top_gain = max(max(v - 1e5 for v in vals), 1.0)
+    span = 82.0  # % of the track the longest bar uses; the rest holds the amount label
+    base_left = ((1e5 * (1 + bench) ** 3 - 1e5) / top_gain * span) if bench is not None else None
+    lis = []
+    for i, ((label, sub, c, is_index), v) in enumerate(zip(items, vals)):
+        w = max(v - 1e5, 0) / top_gain * span
+        cls = "bar index" if is_index else "bar"
+        line = f'<span class="baseline" style="--b:{base_left:.2f}" aria-hidden="true"></span>' \
+            if base_left is not None else ""
+        lis.append(f'<li style="--i:{i}"><span class="label">{esc(label)}<small>{esc(sub)}</small></span>'
+                   f'<span class="bar-track">{line}<span class="{cls}" style="--w:{w:.2f}"></span>'
+                   f'<span class="amt">{lakh(v)}</span></span></li>')
+    beat = int((cat["pct_beating_benchmark_3y"] > 0.5).sum()) if "pct_beating_benchmark_3y" in cat else 0
+    best = items[0]
+    lede = (f"Over the last three years, ₹1 lakh in a Nifty 50 index fund grew to "
+            f"{lakh(1e5 * (1 + bench) ** 3)}. " if bench is not None else "")
+    lede += (f"The typical {best[0].lower()} turned it into {lakh(vals[0])}. "
+             f"In {beat} of {len(cat)} fund categories, most funds beat the index.")
+    return f"""<section class="hero">
+<h1>What ₹1 lakh became in three years</h1>
+<p class="lede">{esc(lede)}</p>
+<ul class="rupee-bars" aria-label="Value of ₹1 lakh after three years">{''.join(lis)}</ul>
+<p class="rupee-note">Bar length shows the gain on top of the ₹1 lakh. Direct-plan, growth-option funds;
+median fund in each SEBI category. The dashed line marks the Nifty 50 index fund. Higher returns came with bigger falls along the way: see
+<a href="funds.html">each fund's worst fall</a>.</p>
+</section>"""
+
+
+def market_strip(indices: pd.DataFrame, policy: dict) -> str:
+    rows = "".join(
+        f"<tr><td>{esc(r['index'])}</td><td>{num(r['last_value'], 0)}</td>{td_pct(r['cagr_1y'])}"
+        f"{td_pct(r['cagr_3y'])}</tr>" for _, r in indices.iterrows())
+    rbi = policy.get("rbi", {})
+    infl = policy.get("inflation", {})
+    rbi_block = ""
+    if rbi:
+        rbi_block = f"""<div><h3>RBI policy</h3><dl class="facts">
+<dt>Repo rate</dt><dd>{pct(rbi.get('repo_rate'), 2)}</dd>
+<dt>Stance</dt><dd>{esc(rbi.get('stance', '').capitalize())}</dd>
+<dt>CPI inflation</dt><dd>{pct(infl.get('cpi_latest'))} ({esc(nice_date(infl.get('cpi_latest_month', '')))})</dd>
+<dt>Next meeting</dt><dd>{esc(nice_date(rbi.get('next_meeting', '')))}</dd>
+</dl><p class="small muted">As of {esc(nice_date(policy.get('as_of', '')))}. <a href="{esc(rbi.get('source_url', ''))}">RBI source</a></p></div>"""
+    return f"""<section class="panel"><div class="cols">
+<div><h3>Market indices</h3><table><thead><tr><th class="text">Index</th><th>Level</th><th>1 year</th>
+<th>3 years a year</th></tr></thead><tbody>{rows}</tbody></table></div>
+{rbi_block}</div></section>"""
+
+
+def research_items(depth: int = 0) -> list[dict]:
+    out = []
+    for p in sorted((ROOT / "reports" / "research").glob("*.md"), reverse=True):
+        text = p.read_text(encoding="utf-8")
+        m = re.search(r"^# (.+)$", text, re.M)
+        title = m.group(1).strip() if m else p.stem
+        d = re.match(r"(\d{4}-\d{2}-\d{2})", p.name)
+        out.append({"path": p, "slug": p.stem, "title": title, "date": d.group(1) if d else "", "text": text})
+    return out
+
+
+def research_list(items: list[dict], limit: int | None = None) -> str:
+    if not items:
+        return ("<div class='empty'><p>No research reports yet. Reports appear here after a question is "
+                f"asked to the AI research team (<a href='{REPO}/actions/workflows/ask.yml'>run it on "
+                "GitHub</a>).</p></div>")
+    lis = "".join(f'<li><a href="research/{esc(i["slug"])}.html">{esc(i["title"])}</a>'
+                  f'<div class="small muted">{esc(i["date"])}</div></li>' for i in items[:limit])
+    return f'<ul class="report-list">{lis}</ul>'
+
+
+def home(ctx) -> str:
+    body = hero(ctx["cat"], ctx["funds"], ctx["indices"])
+    body += market_strip(ctx["indices"], ctx["policy"])
+    body += """<h2>What's on this site</h2><div class="cols four">
+<div><h3><a href="funds.html">Mutual funds</a></h3><p>Every direct-plan equity fund in nine SEBI
+categories, ranked on returns, risk and consistency. Sort and search all of them.</p></div>
+<div><h3><a href="stocks.html">Stocks</a></h3><p>The Nifty 50 companies: how they have performed, how
+bumpy the ride was, and whether they are priced above or below their sector peers.</p></div>
+<div><h3><a href="research.html">Research</a></h3><p>Reports written by an AI research team that
+checks live data, cites every number and lays out the bull and bear case.</p></div>
+<div><h3><a href="learn.html">Learn</a></h3><p>Plain-English explanations of every number on the
+site, from CAGR to P/E to drawdown.</p></div></div>"""
+    body += "<h2>Latest research</h2>" + research_list(ctx["research"], 5)
+    body += disclaimer_box()
+    return body
+
+
+def funds_page(ctx) -> str:
+    f = ctx["funds"]
+    cat = ctx["cat"].set_index("category") if not ctx["cat"].empty else pd.DataFrame()
+    if f.empty:
+        return "<h1>Mutual funds</h1><div class='empty'><p>Fund data is not available yet.</p></div>"
+    cats = list(cat.index) if len(cat) else sorted(f["category"].unique())
+    tabs = []
+    for c in cats:
+        note = ""
+        if c in cat.index:
+            r = cat.loc[c]
+            note = (f"{int(r['funds'])} funds. Median return {pct(r['median_cagr_3y'])} a year over 3 years; "
+                    f"{pct(r.get('pct_beating_benchmark_3y'), 0)} beat the Nifty 50 index fund over 3 years "
+                    f"and {pct(r.get('pct_beating_benchmark_5y'), 0)} over 5 years.")
+        tabs.append(f'<li><button type="button" role="tab" data-value="{esc(c.lower())}" '
+                    f'data-note="{esc(note)}">{esc(c)}</button></li>')
+    rows = []
+    for _, r in f.iterrows():
+        rank = r["category_rank"]
+        rows.append(
+            f'<tr data-cat="{esc(str(r["category"]).lower())}">'
+            f'{td(r["scheme_name"], esc(r["scheme_name"]), "name")}'
+            f'{td(r["fund_house"], esc(str(r["fund_house"]).replace(" Mutual Fund", "")), "text")}'
+            f'{td(rank, "–" if isnan(rank) else str(int(rank)))}'
+            f'{td_pct(r["cagr_1y"])}{td_pct(r["cagr_3y"])}{td_pct(r["cagr_5y"])}'
+            f'{td_pct(r["volatility_3y"], False)}{td(r["sharpe_3y"], num(r["sharpe_3y"]))}'
+            f'{td_pct(r["max_drawdown_5y"], False, 0)}'
+            f'{td_pct(r["roll3y_pct_positive"], False, 0)}'
+            f'{td(r["composite_score"], "–" if isnan(r["composite_score"]) else num(r["composite_score"] * 100, 0))}'
+            "</tr>")
+    return f"""<h1>Mutual funds</h1>
+<p class="lede">Direct-plan, growth-option equity funds, measured the same way so they can be compared fairly.
+Pick a category, then sort any column.</p>
+<ul class="tabs" role="tablist" aria-label="Fund category" data-controls="cat-filter" data-note="cat-note">{''.join(tabs)}</ul>
+<input type="hidden" id="cat-filter" data-filter-for="funds" data-field="cat">
+<p id="cat-note" class="muted"></p>
+<div class="table-tools"><label>Search funds<input type="search" data-filter-for="funds" placeholder="e.g. parag, hdfc, axis"></label>
+<span class="count" data-count-for="funds"></span></div>
+<div class="scroll"><table class="sortable" id="funds"><thead><tr>
+<th class="text">Fund</th><th class="text">Fund house</th><th title="Rank by score within the category">Rank</th>
+<th>1 year</th><th title="Compound annual growth rate">3 years a year</th><th>5 years a year</th>
+<th title="How much it swings in a typical year">Volatility</th><th title="Return per unit of risk">Sharpe</th>
+<th title="Biggest fall from a peak, last 5 years">Worst fall</th>
+<th title="Share of all 3-year holding periods that made money">Consistency</th><th>Score</th>
+</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="small muted">Score is the average percentile within the category across 3- and 5-year returns,
+Sharpe, Sortino, worst fall and consistency. Funds with under 3 years of history are not scored.
+Not shown yet: expense ratio and holdings. <a href="learn.html">What these numbers mean</a>.</p>
+{disclaimer_box()}"""
+
+
+def stocks_page(ctx) -> str:
+    s, fu = ctx["stocks"], ctx["fund_ratios"]
+    if s.empty:
+        return "<h1>Stocks</h1><div class='empty'><p>Stock data is not available yet.</p></div>"
+    df = s.merge(fu, on="symbol", how="left") if not fu.empty else s
+    sectors = sorted(df["sector"].dropna().unique()) if "sector" in df else []
+    opts = "".join(f'<option value="{esc(x.lower())}">{esc(x)}</option>' for x in sectors)
+    rows = []
+    for _, r in df.sort_values("symbol").iterrows():
+        label = str(r.get("pe_label", "") or "")
+        tag_cls = "cheap" if label.startswith("cheaper") else "dear" if label.startswith("more") else ""
+        tag = f'<span class="tag {tag_cls}">{esc(label.replace(" than peers", "").replace(" with peers", ""))}</span>' \
+            if label and label != "nan" and label != "n/a" else "–"
+        company = r.get("company") if isinstance(r.get("company"), str) else ""
+        rows.append(
+            f'<tr data-sector="{esc(str(r.get("sector", "")).lower())}">'
+            f'{td(r["symbol"], f"<strong>{esc(r["symbol"])}</strong><div class=small>{esc(company)}</div>", "name")}'
+            f'{td(r.get("sector"), esc(r.get("sector") if isinstance(r.get("sector"), str) else "–"), "text")}'
+            f'{td(r["last_value"], num(r["last_value"], 1))}'
+            f'{td_pct(r["cagr_1y"])}{td_pct(r["cagr_3y"])}{td_pct(r["cagr_5y"])}'
+            f'{td_pct(r["volatility_3y"], False)}{td(r.get("beta_3y"), num(r.get("beta_3y")))}'
+            f'{td_pct(r["max_drawdown_5y"], False, 0)}'
+            f'{td(r.get("pe"), num(r.get("pe"), 1))}{td(r.get("pe_sector_median"), num(r.get("pe_sector_median"), 1))}'
+            f'{td(label, tag, "text", raw=label if label not in ("nan", "n/a") else None)}'
+            f'{td_pct(r.get("roe"), False)}{td(r.get("debt_to_equity"), num(r.get("debt_to_equity")))}'
+            "</tr>")
+    return f"""<h1>Stocks</h1>
+<p class="lede">The Nifty 50 companies: past returns, how rough the ride was, and how their price compares
+with sector peers. "Cheaper than peers" describes the price; it is not a reason to buy.</p>
+<div class="table-tools"><label>Sector<select data-filter-for="stocks" data-field="sector">
+<option value="">All sectors</option>{opts}</select></label>
+<label>Search<input type="search" data-filter-for="stocks" placeholder="e.g. bank, TCS"></label>
+<span class="count" data-count-for="stocks"></span></div>
+<div class="scroll"><table class="sortable" id="stocks"><thead><tr>
+<th class="text">Company</th><th class="text">Sector</th><th>Price ₹</th><th>1 year</th><th>3 years a year</th>
+<th>5 years a year</th><th title="How much it swings in a typical year">Volatility</th>
+<th title="1 = moves with the Nifty 50">Beta</th><th title="Biggest fall from a peak, last 5 years">Worst fall</th>
+<th title="Price to earnings">P/E</th><th>Sector P/E</th><th class="text">P/E vs peers</th>
+<th title="Return on equity">ROE</th><th>Debt / equity</th>
+</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="small muted">Prices are dividend-adjusted closing prices. Peer comparisons use only the Nifty 50
+members of each sector. Debt/equity is not meaningful for banks. <a href="learn.html">What these numbers mean</a>.</p>
+{disclaimer_box()}"""
+
+
+def market_page(ctx) -> str:
+    idx, policy, asset = ctx["indices"], ctx["policy"], ctx["asset"]
+    rows = "".join(
+        f"<tr><td>{esc(r['index'])}</td>{td(r['last_value'], num(r['last_value'], 0))}{td_pct(r['cagr_1y'])}"
+        f"{td_pct(r['cagr_3y'])}{td_pct(r['cagr_5y'])}{td_pct(r['volatility_3y'], False)}"
+        f"{td_pct(r['max_drawdown_5y'], False, 0)}</tr>" for _, r in idx.iterrows())
+    arows = "".join(
+        f"<tr><td class='name'>{esc(r['group'])}</td>{td(r['count'], int(r['count']))}{td_pct(r['cagr_1y'])}"
+        f"{td_pct(r['cagr_3y'])}{td_pct(r['cagr_5y'])}{td_pct(r['volatility_3y'], False)}"
+        f"{td(r['sharpe_3y'], num(r['sharpe_3y']))}{td_pct(r['max_drawdown_5y'], False, 0)}</tr>"
+        for _, r in asset.iterrows())
+    rbi, infl, growth = policy.get("rbi", {}), policy.get("inflation", {}), policy.get("growth", {})
+    return f"""<h1>Market</h1>
+<p class="lede">The big picture: how the main indices have done, what the Reserve Bank of India is doing,
+and how stocks and mutual funds compare as groups.</p>
+<h2>Indices</h2>
+<div class="scroll"><table class="sortable"><thead><tr><th class="text">Index</th><th>Level</th><th>1 year</th>
+<th>3 years a year</th><th>5 years a year</th><th>Volatility</th><th>Worst fall</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="small muted">Index levels exclude dividends, which add roughly 1–1.5% a year for investors.</p>
+<h2>Interest rates and inflation</h2>
+<div class="panel"><div class="cols"><dl class="facts">
+<dt>Repo rate</dt><dd>{pct(rbi.get('repo_rate'), 2)}</dd>
+<dt>Policy stance</dt><dd>{esc(rbi.get('stance', '').capitalize())}</dd>
+<dt>Next RBI meeting</dt><dd>{esc(nice_date(rbi.get('next_meeting', '')))}</dd>
+</dl><dl class="facts">
+<dt>CPI inflation</dt><dd>{pct(infl.get('cpi_latest'))} ({esc(nice_date(infl.get('cpi_latest_month', '')))})</dd>
+<dt>RBI inflation target</dt><dd>{pct(infl.get('inflation_target'), 0)}</dd>
+<dt>RBI forecast, inflation FY27</dt><dd>{pct(infl.get('rbi_cpi_projection_fy27'))}</dd>
+<dt>RBI forecast, GDP growth FY27</dt><dd>{pct(growth.get('rbi_real_gdp_projection_fy27'))}</dd>
+</dl></div>
+<p>{esc(rbi.get('last_decision', ''))}</p>
+<p class="small muted">As of {esc(nice_date(policy.get('as_of', '')))}. Source: <a href="{esc(rbi.get('source_url', ''))}">{esc(rbi.get('source', ''))}</a>.</p></div>
+<p>The repo rate is the rate at which the RBI lends to banks. When it rises, loans and fixed deposits
+usually get dearer, which tends to cool spending and inflation; when it falls, the reverse.</p>
+<h2>Stocks vs mutual funds vs the index</h2>
+<div class="scroll"><table class="sortable"><thead><tr><th class="text">Group</th><th>Count</th><th>1 year</th>
+<th>3 years a year</th><th>5 years a year</th><th>Volatility</th><th>Sharpe</th><th>Worst fall</th></tr></thead>
+<tbody>{arows}</tbody></table></div>
+<p class="small muted">Medians. Individual stocks swing far more than diversified funds: compare the worst-fall column.</p>
+{disclaimer_box()}"""
+
+
+def learn_page(ctx) -> str:
+    items = "".join(f"<dt id='{k}'>{esc(t)}</dt><dd>{esc(d)}</dd>" for k, (t, d) in GLOSSARY.items())
+    return f"""<div class="prose"><h1>Learn</h1>
+<p class="lede">Every number on this site, explained for someone who has never invested.</p>
+<h2>What you can invest in</h2>
+<dl class="glossary">
+<dt>Shares (equity)</dt><dd>A small piece of a company. If the company grows its profits, the share
+usually becomes worth more, and it may pay dividends. Highest growth potential, highest risk. Traded on NSE and BSE.</dd>
+<dt>Mutual funds</dt><dd>A fund manager pools money from many investors and buys many stocks or bonds.
+One unit's price is the NAV, set once a day. The simplest way to spread your risk.</dd>
+<dt>Bonds</dt><dd>A loan to the government or a company that pays fixed interest and returns your money
+at the end. Steadier than shares, lower growth.</dd>
+<dt>Commodities</dt><dd>Physical goods like gold, silver and crude oil. Indians often hold gold through
+gold ETFs or sovereign gold bonds.</dd>
+</dl>
+<p>The one idea everything else builds on: higher potential return comes with higher risk. SEBI, the
+market regulator, makes the rules that protect investors.</p>
+<h2>The numbers, explained</h2>
+<dl class="glossary">{items}</dl></div>"""
+
+
+def research_page(ctx) -> str:
+    return f"""<div class="prose"><h1>Research</h1>
+<p class="lede">Reports written by an AI research team: a lead researcher who briefs specialists in
+company analysis, the economy, price history, risk and mutual funds. Every figure links to its source,
+and every report ends with the bull case, the bear case and what to watch, never a buy or sell call.</p>
+{research_list(ctx["research"])}</div>"""
+
+
+def about_page(ctx) -> str:
+    return f"""<div class="prose"><h1>About this project</h1>
+<p class="lede">India Invest Guide turns public data about Indian stocks and mutual funds into
+plain-English analysis for people starting from zero.</p>
+<h2>How it works</h2>
+<p>Every night a script downloads fresh data from AMFI, mfapi.in, NSE and Yahoo Finance, computes the
+same set of return and risk measures for every stock, fund and index, and rebuilds this website. The
+code runs on GitHub Actions and is open on <a href="{REPO}">GitHub</a>.</p>
+<p>On top of the data sits an AI research team. A lead agent plans each question, follows a written
+research method, and briefs five specialists (equity, macro, quant, risk and mutual funds), each with
+its own data tools. Every number in a report carries a citation, and an automatic check rewrites any
+answer that slips into buy or sell language.</p>
+<h2 id="method">How the numbers are calculated</h2>
+<ul>
+<li>Returns are compound annual growth rates (CAGR) over 1, 3 and 5 years, from daily prices or NAVs.</li>
+<li>Volatility is the annualised standard deviation of daily returns over 3 years.</li>
+<li>Sharpe ratio uses a risk-free rate of {pct(ctx['rf'], 1)}, close to the 91-day treasury bill yield.</li>
+<li>Worst fall is the largest peak-to-trough decline over 5 years.</li>
+<li>Consistency is the share of all possible 3-year holding periods that made money.</li>
+<li>Funds are compared with a Nifty 50 index fund, which includes dividends, rather than the price
+index, which leaves them out and would flatter active funds.</li>
+<li>Funds with under 3 years of history are not ranked, so a fund that only lived through a rising market cannot top a table.</li>
+<li>Peer valuation compares a stock's P/E with the median of the Nifty 50 members in its sector.</li>
+</ul>
+<h2>What this site will not do</h2>
+<p>It never tells anyone to buy, sell or hold a security, and it gives no target prices or allocation
+amounts. In India, recommendations on specific securities are regulated by SEBI. This site is a
+research and learning tool: the decision always stays with the reader.</p>
+<h2>Data sources</h2>
+<p><a href="https://www.amfiindia.com">AMFI</a> (mutual fund NAVs), <a href="https://www.mfapi.in">mfapi.in</a>
+(NAV history), <a href="https://www.nseindia.com">NSE</a> (index members), Yahoo Finance (prices and company
+ratios), <a href="https://www.rbi.org.in">RBI</a> (policy rates), <a href="https://data.worldbank.org">World Bank</a>
+(long-run economic data) and Google News (headlines).</p>
+<h2>Credits</h2>
+<p>The agent design is inspired by <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>
+by Tauric Research (Xiao et al., 2024). This project is a separate implementation in Python for Indian
+securities only.</p>
+<p>Built by <a href="https://github.com/krishnab1810">krishnab1810</a>.</p></div>"""
+
+
+def report_page(item: dict) -> str:
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "md_in_html", "sane_lists"])
+    body = md.convert(item["text"])
+    return f'<article class="report prose">{body}</article><p><a href="../research.html">All research</a></p>'
+
+
+# ------------------------------------------------------------------ build
+def main() -> int:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "research").mkdir(parents=True)
+    for asset in ("style.css", "app.js"):
+        shutil.copy(ROOT / "site" / asset, OUT / asset)
+
+    status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
+    updated = status.get("updated_at", datetime.now(IST).strftime("%d %b %Y"))
+    policy_path = DATA / "macro" / "india_policy.json"
+    settings = json.loads((ROOT / "config" / "settings.json").read_text())
+    fu = read_csv(DATA / "equity" / "fundamentals.csv")
+    ctx = {
+        "funds": read_csv(DATA / "mutual_funds" / "fund_metrics.csv"),
+        "cat": read_csv(DATA / "mutual_funds" / "category_summary.csv"),
+        "stocks": read_csv(DATA / "equity" / "stock_metrics.csv"),
+        "fund_ratios": fu,
+        "indices": read_csv(DATA / "equity" / "index_metrics.csv"),
+        "asset": read_csv(DATA / "comparison" / "asset_types.csv"),
+        "policy": json.loads(policy_path.read_text()) if policy_path.exists() else {},
+        "research": research_items(),
+        "rf": settings.get("risk_free_rate", 0.065),
+    }
+    pages = {
+        "index.html": ("Indian stocks and mutual funds, explained", home),
+        "funds.html": ("Mutual funds", funds_page),
+        "stocks.html": ("Stocks", stocks_page),
+        "market.html": ("Market", market_page),
+        "research.html": ("Research", research_page),
+        "learn.html": ("Learn", learn_page),
+        "about.html": ("About", about_page),
+    }
+    for name, (title, fn) in pages.items():
+        (OUT / name).write_text(page(name, title, fn(ctx), updated), encoding="utf-8")
+    for item in ctx["research"]:
+        (OUT / "research" / f"{item['slug']}.html").write_text(
+            page("research.html", item["title"], report_page(item), updated, depth=1), encoding="utf-8")
+    (OUT / ".nojekyll").write_text("")
+    print(f"Built {len(pages) + len(ctx['research'])} pages into {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
