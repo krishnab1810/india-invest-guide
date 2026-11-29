@@ -1,8 +1,10 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 29 Nov 2026, 17:03 IST (auto-generated)._
+_Last updated: 29 Nov 2026, 17:08 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
+
+**Data issues in this run:** nav_history: 2 funds failed to download
 
 ## 1. Market indices
 
@@ -20,7 +22,7 @@ Index levels exclude dividends, so they understate what investors actually earne
 |---|---|---|---|---|---|---|---|
 | Median stock (tracked large caps) | 50 | 0.6% | 11.6% | 15.0% | 25.3% | 0.20 | -33.6% |
 | Median fund: Aggressive Hybrid Fund | 32 | 2.7% | 12.0% | 11.3% | 10.8% | 0.48 | -14.2% |
-| Median fund: Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | 0.64 | -0.4% |
+| Median fund: Arbitrage Fund | 38 | 6.7% | 7.3% | 6.8% | 1.2% | 0.64 | -0.4% |
 | Median fund: Balanced Advantage / Dynamic Asset Allocation | 38 | 3.6% | 10.2% | 10.1% | 8.6% | 0.48 | -9.7% |
 | Median fund: Banking and PSU Fund | 21 | 4.0% | 7.0% | 6.2% | 1.1% | 0.38 | -1.0% |
 | Median fund: Conservative Hybrid Fund | 19 | 3.5% | 8.2% | 8.0% | 3.7% | 0.44 | -4.4% |
@@ -33,7 +35,7 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Median fund: Large & Mid Cap Fund | 37 | 4.0% | 13.8% | 13.5% | 14.9% | 0.48 | -18.5% |
 | Median fund: Large Cap Fund | 34 | 1.7% | 12.4% | 11.2% | 13.5% | 0.41 | -17.4% |
 | Median fund: Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | 2.25 | -0.0% |
-| Median fund: Mid Cap Fund | 33 | 5.2% | 15.6% | 15.4% | 16.3% | 0.56 | -20.9% |
+| Median fund: Mid Cap Fund | 32 | 5.2% | 15.6% | 15.3% | 16.3% | 0.56 | -21.0% |
 | Median fund: Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | 1.85 | -0.2% |
 | Median fund: Multi Asset Allocation | 37 | 4.4% | 14.2% | 13.4% | 10.2% | 0.80 | -10.8% |
 | Median fund: Multi Cap Fund | 32 | 6.4% | 14.3% | 14.6% | 15.0% | 0.52 | -19.4% |
@@ -61,7 +63,7 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Dynamic Bond | 23 | 3.7% | 6.8% | 6.1% | 2.1% | – | – |
 | Gilt Fund | 24 | 2.8% | 6.1% | 5.5% | 3.2% | – | – |
 | Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | – | – |
-| Mid Cap Fund | 33 | 5.2% | 15.6% | 15.4% | 16.3% | 93% | 100% |
+| Mid Cap Fund | 32 | 5.2% | 15.6% | 15.3% | 16.3% | 93% | 100% |
 | Multi Cap Fund | 32 | 6.4% | 14.3% | 14.6% | 15.0% | 96% | 100% |
 | Focused Fund | 28 | 4.3% | 14.1% | 12.7% | 14.8% | 93% | 91% |
 | Large & Mid Cap Fund | 37 | 4.0% | 13.8% | 13.5% | 14.9% | 96% | 96% |
@@ -74,7 +76,7 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Aggressive Hybrid Fund | 32 | 2.7% | 12.0% | 11.3% | 10.8% | – | – |
 | Balanced Advantage / Dynamic Asset Allocation | 38 | 3.6% | 10.2% | 10.1% | 8.6% | – | – |
 | Conservative Hybrid Fund | 19 | 3.5% | 8.2% | 8.0% | 3.7% | – | – |
-| Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | – | – |
+| Arbitrage Fund | 38 | 6.7% | 7.3% | 6.8% | 1.2% | – | – |
 
 Benchmark: **UTI Nifty 50 Index Fund** (an index fund, so its returns include dividends and a small cost, which makes it a fair yardstick).
 
@@ -92,7 +94,7 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | 4 | Navi Aggressive Hybrid Fund | 13.3% | 12.4% | 0.58 | -12.8% | 77 |
 | 5 | Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2) | 31.2% | 17.7% | 0.34 | 0.0% | 70 |
 
-### Arbitrage Fund (39 funds)
+### Arbitrage Fund (38 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
@@ -222,15 +224,15 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | 4 | Aditya Birla Sun Life Liquid Fund | 7.0% | 6.5% | 2.71 | -0.0% | 77 |
 | 5 | Edelweiss Liquid Fund | 7.0% | 6.5% | 3.11 | -0.1% | 75 |
 
-### Mid Cap Fund (33 funds)
+### Mid Cap Fund (32 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | WhiteOak Capital Mid Cap Fund | 20.1% | – | 0.85 | -19.3% | 91 |
 | 2 | Invesco India Mid Cap Fund | 24.0% | 20.8% | 1.00 | -20.1% | 88 |
-| 3 | Edelweiss Mid Cap Fund | 18.6% | 18.3% | 0.72 | -20.1% | 76 |
-| 4 | HSBC Midcap Fund | 21.3% | – | 0.78 | -26.0% | 73 |
-| 5 | Axis Midcap Fund | 16.5% | 13.6% | 0.67 | -19.5% | 73 |
+| 3 | Edelweiss Mid Cap Fund | 18.6% | 18.3% | 0.72 | -20.1% | 77 |
+| 4 | Axis Midcap Fund | 16.5% | 13.6% | 0.67 | -19.5% | 73 |
+| 5 | HSBC Midcap Fund | 21.3% | – | 0.78 | -26.0% | 73 |
 
 ### Money Market Fund (27 funds)
 
@@ -429,9 +431,7 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | Brent crude (₹ per barrel) | 8,447 | 49.6% | 6.8% | 8.9% | 40.0% | -48.4% |
 | USD/INR | 93 | 4.1% | 3.7% | 4.4% | 5.3% | -4.8% |
 | Nippon India Gold BeES (gold ETF) | 104 | -0.3% | 25.8% | 20.0% | 22.6% | -31.7% |
-| SBI Gold ETF | 120 | – | – | – | 16.9% | -13.2% |
 | Bharat Bond ETF April 2030 | 1,611 | 3.1% | 7.1% | 6.3% | 3.0% | -3.5% |
-| Nippon India Liquid BeES | 1,000 | 0.0% | 2.9% | 3.5% | 1.0% | -0.0% |
 
 Gold, silver and crude are international prices converted at each day's USD/INR rate, before Indian import duty and GST. The ETFs trade on NSE in rupees.
 
