@@ -1,0 +1,157 @@
+# Indian Equity & Mutual Fund Snapshot
+
+_Last updated: 29 Nov 2026, 15:01 IST (auto-generated)._
+
+> This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
+
+**Data issues in this run:** mutual_funds: failed (KeyError: "None of ['id'] are in the columns")
+
+## 1. Market indices
+
+| Index | Level | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Worst fall (5Y) |
+|---|---|---|---|---|---|---|
+| Nifty 50 | 25,607 | -2.3% | 9.0% | 8.5% | 13.7% | -16.5% |
+| Nifty 500 | 23,949 | 0.0% | 10.7% | 10.2% | 14.6% | -18.8% |
+| Nifty Bank | 63,041 | 5.5% | 12.9% | 11.8% | 16.6% | -18.3% |
+
+Index levels exclude dividends, so they understate what investors actually earned by roughly 1–1.5% a year.
+
+## 2. Stocks vs mutual funds vs the index
+
+| Group | Count | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Sharpe | Worst fall (5Y) |
+|---|---|---|---|---|---|---|---|
+| Median stock (tracked large caps) | 50 | 0.6% | 11.6% | 15.0% | 25.3% | 0.20 | -33.6% |
+| Index: Nifty 50 | 1 | -2.3% | 9.0% | 8.5% | 13.7% | 0.18 | -16.5% |
+| Index: Nifty 500 | 1 | 0.0% | 10.7% | 10.2% | 14.6% | 0.29 | -18.8% |
+| Index: Nifty Bank | 1 | 5.5% | 12.9% | 11.8% | 16.6% | 0.39 | -18.3% |
+
+**Sharpe ratio:** Extra return earned above a risk-free government bill, per unit of volatility. Above 1 is good; below 0 means a safe bill would have done better.
+
+**Maximum drawdown:** The biggest fall from a peak to a low. -35% means at the worst point an investor who bought at the top was down 35%. Ask yourself: could I sit through that?
+
+## 3. Mutual fund categories (Direct plans, Growth option)
+
+## 4. Highest-scoring funds in each category
+
+Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall and consistency of 3-year rolling returns. Funds with under 3 years of history are not scored. A high score describes the past; it does not predict the future.
+
+## 5. Large-cap stocks: performance
+
+| Stock | Price | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Beta | Worst fall (5Y) |
+|---|---|---|---|---|---|---|---|
+| BSE | 3,945.0 | 35.0% | 76.7% | 89.7% | 50.0% | 1.22 | -58.7% |
+| ETERNAL | 363.0 | 19.9% | 47.4% | 19.6% | 37.1% | 1.13 | -72.7% |
+| BEL | 411.5 | 0.2% | 44.2% | 45.9% | 32.0% | 1.23 | -26.9% |
+| SHRIRAMFIN | 923.5 | 7.9% | 35.4% | 28.5% | 35.9% | 1.68 | -32.1% |
+| ADANIPORTS | 1,880.0 | 25.1% | 33.8% | 21.9% | 34.3% | 1.55 | -52.3% |
+| M&M | 3,450.0 | -5.3% | 31.6% | 33.5% | 29.4% | 1.36 | -26.9% |
+| INDIGO | 5,659.6 | -4.4% | 30.2% | 24.6% | 30.8% | 1.23 | -35.9% |
+| BHARTIARTL | 2,067.9 | -1.0% | 29.7% | 23.7% | 21.9% | 0.81 | -18.8% |
+| EICHERMOT | 8,003.5 | 15.5% | 29.1% | 28.2% | 25.8% | 1.06 | -25.9% |
+| SBIN | 1,123.9 | 17.6% | 28.4% | 21.2% | 24.7% | 1.16 | -23.9% |
+| BAJAJ-AUTO | 10,485.0 | 17.8% | 22.8% | 28.7% | 25.8% | 0.87 | -42.3% |
+| HINDALCO | 923.0 | 14.9% | 22.8% | 18.0% | 29.3% | 1.03 | -49.9% |
+| ICICIBANK | 1,593.4 | 15.4% | 20.7% | 18.1% | 20.0% | 0.96 | -20.7% |
+| MAXHEALTH | 1,071.3 | -7.6% | 20.7% | 23.7% | 34.0% | 0.70 | -37.2% |
+| JSWSTEEL | 1,321.2 | 14.5% | 19.7% | 17.2% | 25.3% | 1.18 | -31.2% |
+| APOLLOHOSP | 9,128.0 | 25.0% | 19.4% | 10.2% | 21.9% | 0.58 | -38.5% |
+| TECHM | 907.0 | 24.3% | 18.3% | 7.1% | 27.0% | 0.80 | -46.6% |
+| SUNPHARMA | 1,899.9 | 5.9% | 17.8% | 21.1% | 19.7% | 0.52 | -19.1% |
+| GRASIM | 3,124.2 | 14.4% | 17.6% | 13.7% | 23.1% | 1.05 | -33.0% |
+| BAJFINANCE | 1,080.0 | 5.1% | 16.1% | 10.2% | 28.3% | 1.26 | -32.7% |
+| ULTRACEMCO | 12,578.0 | 10.5% | 14.9% | 12.2% | 23.2% | 1.13 | -34.2% |
+| KOTAKBANK | 500.0 | 18.7% | 12.9% | 5.1% | 23.0% | 0.92 | -23.3% |
+| COALINDIA | 388.9 | 9.7% | 12.3% | 31.2% | 26.6% | 0.85 | -30.8% |
+| POWERGRID | 268.2 | 0.7% | 12.1% | 18.0% | 25.7% | 0.92 | -29.6% |
+| ONGC | 224.3 | -2.2% | 11.6% | 15.5% | 29.1% | 0.89 | -35.3% |
+| TITAN | 4,675.3 | 20.2% | 11.6% | 15.7% | 23.1% | 0.83 | -28.6% |
+| TATASTEEL | 163.9 | -0.5% | 11.5% | 11.3% | 28.7% | 1.29 | -35.6% |
+| LT | 4,108.5 | 1.6% | 11.4% | 19.4% | 25.6% | 1.31 | -28.9% |
+| AXISBANK | 1,380.1 | 7.3% | 11.1% | 16.0% | 24.3% | 1.14 | -28.0% |
+| NTPC | 319.8 | 0.4% | 10.8% | 24.2% | 25.3% | 1.03 | -32.3% |
+| MARUTI | 13,765.0 | -12.6% | 10.5% | 15.0% | 23.4% | 0.92 | -34.8% |
+| SBILIFE | 1,856.0 | -7.3% | 9.8% | 10.6% | 22.3% | 0.81 | -28.1% |
+| TATACONSUM | 1,155.0 | -1.1% | 8.4% | 9.4% | 23.9% | 0.67 | -29.0% |
+| DRREDDY | 1,381.7 | 11.3% | 7.6% | 8.5% | 22.1% | 0.51 | -24.2% |
+| TRENT | 3,273.0 | -23.2% | 7.4% | 25.8% | 42.1% | 1.19 | -73.3% |
+| CIPLA | 1,439.9 | -4.7% | 7.3% | 9.2% | 22.3% | 0.53 | -28.3% |
+| HCLTECH | 1,424.1 | -8.5% | 7.0% | 9.6% | 27.0% | 0.83 | -44.8% |
+| ADANIENT | 2,640.4 | 17.1% | 5.9% | 9.6% | 39.6% | 1.68 | -71.3% |
+| RELIANCE | 1,382.6 | -11.2% | 5.3% | 4.8% | 22.4% | 1.09 | -27.2% |
+| HDFCBANK | 857.2 | -13.7% | 5.3% | 4.2% | 21.1% | 1.08 | -31.7% |
+| BAJAJFINSV | 1,849.0 | -12.0% | 4.6% | 2.1% | 23.9% | 1.15 | -40.5% |
+| NESTLEIND | 1,317.0 | 5.1% | 3.9% | 7.6% | 21.1% | 0.54 | -24.2% |
+| JIOFIN | 222.6 | -27.2% | -0.4% | – | 32.4% | 1.38 | -48.2% |
+| HINDUNILVR | 2,117.2 | -11.9% | -3.7% | -0.2% | 21.1% | 0.55 | -37.6% |
+| HDFCLIFE | 588.5 | -24.1% | -3.8% | -2.3% | 23.9% | 0.81 | -36.7% |
+| INFY | 1,151.3 | -23.2% | -3.8% | -4.6% | 27.2% | 0.85 | -48.2% |
+| ASIANPAINT | 2,532.6 | -11.1% | -5.8% | -3.3% | 21.8% | 0.76 | -39.0% |
+| TCS | 2,572.5 | -14.4% | -6.5% | -2.9% | 24.7% | 0.75 | -53.4% |
+| ITC | 304.7 | -21.0% | -6.8% | 11.6% | 19.7% | 0.64 | -45.0% |
+| TMPV | 258.0 | -27.3% | -26.8% | -10.5% | 38.5% | 1.27 | -77.9% |
+
+**Beta:** How strongly it moves with the market. 1 = moves with Nifty; 1.3 = tends to move 30% more than Nifty in both directions; 0.7 = calmer than the market.
+
+## 6. Large-cap stocks: valuation vs sector peers
+
+| Stock | Sector | Mkt cap | P/E | Sector median P/E | P/E vs peers | P/B | ROE | Debt/Equity |
+|---|---|---|---|---|---|---|---|---|
+| ASIANPAINT | Basic Materials | ₹242,741 cr | 50.2 | 30.1 | more expensive than peers | 11.2 | 23.0% | 0.21 |
+| GRASIM | Basic Materials | ₹211,911 cr | 43.2 | 30.1 | more expensive than peers | 2.0 | 6.4% | 1.44 |
+| HINDALCO | Basic Materials | ₹204,891 cr | 10.7 | 30.1 | cheaper than peers | 1.3 | 13.0% | 0.74 |
+| JSWSTEEL | Basic Materials | ₹322,621 cr | 11.4 | 30.1 | cheaper than peers | 2.8 | 31.9% | 0.62 |
+| TATASTEEL | Basic Materials | ₹204,463 cr | 17.6 | 30.1 | cheaper than peers | 2.0 | 11.7% | 0.97 |
+| ULTRACEMCO | Basic Materials | ₹369,874 cr | 42.5 | 30.1 | more expensive than peers | 5.0 | 11.5% | 0.38 |
+| BHARTIARTL | Communication Services | ₹1,290,255 cr | 40.7 | – | n/a | 8.2 | 21.4% | 1.00 |
+| BAJAJ-AUTO | Consumer Cyclical | ₹287,895 cr | 22.4 | 37.6 | cheaper than peers | 7.9 | 35.6% | 0.70 |
+| EICHERMOT | Consumer Cyclical | ₹219,734 cr | 37.6 | 37.6 | in line with peers | 8.5 | 24.9% | 0.02 |
+| ETERNAL | Consumer Cyclical | ₹334,424 cr | 684.9 | 37.6 | more expensive than peers | 10.4 | 1.6% | 0.18 |
+| M&M | Consumer Cyclical | ₹414,263 cr | 20.0 | 37.6 | cheaper than peers | 3.9 | 20.1% | 1.33 |
+| MARUTI | Consumer Cyclical | ₹432,775 cr | 32.2 | 37.6 | in line with peers | 4.0 | 12.9% | 0.00 |
+| TITAN | Consumer Cyclical | ₹414,845 cr | 59.0 | 37.6 | more expensive than peers | 22.7 | 45.3% | 2.19 |
+| TMPV | Consumer Cyclical | ₹95,023 cr | – | 37.6 | n/a | 0.9 | -1.9% | 0.78 |
+| TRENT | Consumer Cyclical | ₹174,527 cr | 92.1 | 37.6 | more expensive than peers | 22.5 | 27.1% | 0.29 |
+| HINDUNILVR | Consumer Defensive | ₹497,455 cr | 47.0 | 54.6 | in line with peers | 10.2 | 21.6% | 0.03 |
+| ITC | Consumer Defensive | ₹381,871 cr | 20.2 | 54.6 | cheaper than peers | 5.4 | 26.8% | 0.01 |
+| NESTLEIND | Consumer Defensive | ₹253,959 cr | 62.3 | 54.6 | in line with peers | 43.9 | 79.9% | 0.08 |
+| TATACONSUM | Consumer Defensive | ₹114,312 cr | 67.3 | 54.6 | more expensive than peers | 5.2 | 7.6% | 0.11 |
+| ADANIENT | Energy | ₹357,437 cr | 56.3 | 15.0 | more expensive than peers | 3.6 | 6.4% | 1.14 |
+| COALINDIA | Energy | ₹239,638 cr | 7.2 | 15.0 | cheaper than peers | 1.9 | 28.3% | 0.12 |
+| ONGC | Energy | ₹282,188 cr | 5.7 | 15.0 | cheaper than peers | 0.7 | 12.1% | 0.42 |
+| RELIANCE | Energy | ₹1,871,000 cr | 22.8 | 15.0 | more expensive than peers | 2.0 | 8.8% | 0.44 |
+| AXISBANK | Financial Services | ₹429,915 cr | 14.4 | 25.4 | cheaper than peers | 1.9 | 13.9% | – |
+| BAJAJFINSV | Financial Services | ₹295,885 cr | 27.7 | 25.4 | in line with peers | 3.5 | 15.2% | 2.82 |
+| BAJFINANCE | Financial Services | ₹684,509 cr | 31.1 | 25.4 | more expensive than peers | 5.5 | 19.0% | 3.42 |
+| BSE | Financial Services | ₹160,218 cr | 52.7 | 25.4 | more expensive than peers | 17.6 | 38.7% | 0.00 |
+| HDFCBANK | Financial Services | ₹1,323,054 cr | 18.7 | 25.4 | cheaper than peers | 2.2 | 11.0% | – |
+| HDFCLIFE | Financial Services | ₹127,822 cr | 62.1 | 25.4 | more expensive than peers | 6.7 | 11.3% | 0.16 |
+| ICICIBANK | Financial Services | ₹1,144,943 cr | 19.6 | 25.4 | cheaper than peers | 2.9 | 16.5% | – |
+| JIOFIN | Financial Services | ₹152,551 cr | 84.6 | 25.4 | more expensive than peers | 1.1 | 1.3% | 0.32 |
+| KOTAKBANK | Financial Services | ₹497,445 cr | 23.2 | 25.4 | in line with peers | 2.6 | 11.8% | – |
+| SBILIFE | Financial Services | ₹186,241 cr | 70.9 | 25.4 | more expensive than peers | 9.1 | 13.7% | – |
+| SBIN | Financial Services | ₹1,037,429 cr | 11.5 | 25.4 | cheaper than peers | 1.5 | 14.7% | – |
+| SHRIRAMFIN | Financial Services | ₹217,313 cr | 15.4 | 25.4 | cheaper than peers | 1.9 | 14.8% | 1.46 |
+| APOLLOHOSP | Healthcare | ₹131,247 cr | 59.1 | 41.6 | more expensive than peers | 12.4 | 22.5% | 0.73 |
+| CIPLA | Healthcare | ₹116,328 cr | 40.2 | 41.6 | in line with peers | 3.3 | 8.3% | 0.02 |
+| DRREDDY | Healthcare | ₹115,188 cr | 41.1 | 41.6 | in line with peers | 3.0 | 7.3% | 0.19 |
+| MAXHEALTH | Healthcare | ₹104,314 cr | 75.8 | 41.6 | more expensive than peers | 9.2 | 12.8% | 0.33 |
+| SUNPHARMA | Healthcare | ₹455,850 cr | 41.6 | 41.6 | in line with peers | 5.1 | 13.1% | 0.04 |
+| ADANIPORTS | Industrials | ₹433,144 cr | 31.4 | 31.6 | in line with peers | 4.2 | 15.6% | 0.63 |
+| BEL | Industrials | ₹300,761 cr | 47.0 | 31.6 | more expensive than peers | 11.4 | 26.7% | 0.00 |
+| INDIGO | Industrials | ₹218,838 cr | – | 31.6 | n/a | 43.8 | -60.1% | 17.39 |
+| LT | Industrials | ₹565,283 cr | 31.6 | 31.6 | in line with peers | 5.0 | 17.9% | 1.05 |
+| HCLTECH | Technology | ₹385,451 cr | 21.3 | 19.7 | in line with peers | 5.1 | 24.6% | 0.08 |
+| INFY | Technology | ₹466,320 cr | 15.3 | 19.7 | cheaper than peers | 4.8 | 30.0% | 0.09 |
+| TCS | Technology | ₹930,753 cr | 18.0 | 19.7 | in line with peers | 7.8 | 45.6% | 0.10 |
+| TECHM | Technology | ₹321,575 cr | 29.2 | 19.7 | more expensive than peers | 5.4 | 19.2% | 0.07 |
+| NTPC | Utilities | ₹310,051 cr | 10.4 | 12.9 | in line with peers | 1.5 | 14.5% | 1.26 |
+| POWERGRID | Utilities | ₹249,442 cr | 15.4 | 12.9 | in line with peers | 2.3 | 15.7% | 1.46 |
+
+**P/E (price to earnings):** How many rupees investors pay for ₹1 of the company's yearly profit. A P/E of 25 means ₹25 for every ₹1 of profit. High P/E = market expects strong growth (or it's expensive).
+
+**ROE (return on equity):** Profit earned for every ₹100 of shareholders' money. 15%+ is generally strong for Indian companies.
+
+"Cheaper than peers" is a description, not a signal to buy: a low P/E can mean the market expects slower growth or sees a problem. Peer groups here contain only the tracked stocks, so sectors with one or two members are not compared.
+
+---
+Data: AMFI (mutual fund NAVs), mfapi.in (NAV history), NSE (index constituents), Yahoo Finance via yfinance (prices and ratios).
