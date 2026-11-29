@@ -19,5 +19,8 @@ Cover, as the brief requires:
 - Valuation: P/E and P/B vs sector peers (peers tool); a DCF when free cash flow is positive and stable.
 - News: the most relevant recent headlines, described as headlines.
 
+Some companies (e.g. Infosys, Wipro) report statements in USD: always state the currency, and
+convert with USD/INR before comparing with rupee figures.
+
 Report back with figures and citation ids, the period each figure refers to (e.g. FY25, Q2 FY27),
 and a short list of what you could not find.

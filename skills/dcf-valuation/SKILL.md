@@ -14,6 +14,9 @@ description: Intrinsic value per share from a two-stage discounted cash flow wit
    - Discount rate: cost of equity ≈ risk-free (10-year G-sec ~6.5-7%) + beta × equity risk premium
      (~6-7% for India). Show the arithmetic.
    - Net debt = total debt - cash; shares outstanding (crore) from `fundamentals`.
+   - Currency check: some Indian companies (e.g. Infosys, Wipro) report in USD. If `reporting_currency`
+     is not INR, convert FCF and net debt to ₹ crore with USD/INR from `market_indicators` first
+     (1 USD million = USD/INR ÷ 10 ₹ crore). Every input must be in ₹ crore.
 3. Run `dcf` with current_price. Report base value per share, the sensitivity range, and the share of
    value from the terminal value.
 4. Explain in plain words: "If the company grows cash flow at X% for 5 years and Y% after, and investors

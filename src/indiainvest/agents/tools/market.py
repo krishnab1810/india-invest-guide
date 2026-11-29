@@ -15,6 +15,13 @@ from .base import Source, ToolResult, tool
 CRORE = 1e7
 
 
+def reporting_units(currency: str) -> tuple[float, str]:
+    """Scale and label for statement figures: ₹ crore for INR, millions for anything else."""
+    if currency == "INR":
+        return CRORE, "₹ crore (EPS in ₹, shares as count)"
+    return 1e6, f"{currency} million (EPS in {currency}, shares as count)"
+
+
 def _yahoo_source(symbol: str, what: str) -> Source:
     t = equity.to_yahoo(symbol)
     return Source(f"Yahoo Finance: {t} {what}", f"https://finance.yahoo.com/quote/{t}",
@@ -77,15 +84,19 @@ def fundamentals(symbol: str) -> ToolResult:
     if not (info.get("longName") or info.get("shortName")):
         raise ValueError(f"No company data for {symbol}. Check the NSE symbol.")
     row = equity.normalise_fundamentals(info)
+    fin_ccy = info.get("financialCurrency") or "INR"
+    fscale, funits = reporting_units(fin_ccy)
     row.update({
         "symbol": symbol.upper(),
-        "market_cap_crore": (row.get("market_cap") or np.nan) / CRORE,
+        "market_cap_crore_inr": (row.get("market_cap") or np.nan) / CRORE,
         "shares_outstanding_crore": (info.get("sharesOutstanding") or np.nan) / CRORE,
-        "total_debt_crore": (info.get("totalDebt") or np.nan) / CRORE,
-        "total_cash_crore": (info.get("totalCash") or np.nan) / CRORE,
+        "financial_currency": fin_ccy,
+        "total_debt": (info.get("totalDebt") or np.nan) / fscale,
+        "total_cash": (info.get("totalCash") or np.nan) / fscale,
+        "debt_and_cash_units": funits.split(" (")[0],
         "earnings_yield": valuation.earnings_yield(row.get("pe")),
         "business_summary": (info.get("longBusinessSummary") or "")[:800],
-        "units": "ratios as fractions (0.15 = 15%); money in ₹ crore",
+        "units": "ratios as fractions (0.15 = 15%); price and market cap in ₹",
     })
     row.pop("market_cap", None)
     return ToolResult(row, [_yahoo_source(symbol, "company profile and ratios")])
@@ -120,13 +131,18 @@ def financial_statements(symbol: str, statement: str, period: str = "annual") ->
         raise ValueError(f"No {period} {statement} statement available for {symbol}.")
     rows = [r for r in STATEMENT_ROWS[statement] if r in df.index]
     df = df.loc[rows].iloc[:, :5]
+    currency = (t.info or {}).get("financialCurrency") or "INR"
+    scale, units = reporting_units(currency)
     out = {}
     for col in df.columns:
         label = pd.Timestamp(col).strftime("%Y-%m-%d")
-        out[label] = {r: (df.at[r, col] if r in _NO_SCALE else df.at[r, col] / CRORE) for r in rows}
-    return ToolResult({"symbol": symbol.upper(), "statement": statement, "period": period,
-                       "units": "₹ crore (EPS in ₹, shares as count)", "periods": out},
-                      [_yahoo_source(symbol, f"{period} {statement} statement")])
+        out[label] = {r: (df.at[r, col] if r in _NO_SCALE else df.at[r, col] / scale) for r in rows}
+    data = {"symbol": symbol.upper(), "statement": statement, "period": period,
+            "reporting_currency": currency, "units": units, "periods": out}
+    if currency != "INR":
+        data["warning"] = (f"This company reports in {currency}, not rupees. Convert with USD/INR "
+                           "(market_indicators) before comparing with rupee prices or market cap.")
+    return ToolResult(data, [_yahoo_source(symbol, f"{period} {statement} statement")])
 
 
 @tool("peers", "Compare a stock's valuation and quality ratios with sector peers among Nifty 50 stocks, "

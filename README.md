@@ -23,7 +23,61 @@ and explains every number in plain language for investors starting from zero.
 
 **Comparison**: the typical stock vs the typical fund in each category vs the Nifty indices.
 
-## How it works
+## AI research team
+
+Ask a question in plain English and a team of AI agents researches it with live Indian market data,
+then writes a sourced report. The design follows
+[TradingAgents](https://github.com/TauricResearch/TradingAgents) by Tauric Research, rebuilt in Python for
+Indian securities only.
+
+```
+                      ┌──────────────── Lead researcher ────────────────┐
+   your question ───► │ plans · follows a skill · briefs specialists     │ ───► report with
+                      └───┬────────┬────────┬────────┬────────┬─────────┘      numbered sources
+                       Equity    Macro    Quant     Risk    Mutual funds
+                          │        │        │        │        │
+                 statements, peers, RBI policy, prices, news, AMFI NAVs, rankings, DCF ...
+```
+
+| Specialist | Researches |
+|---|---|
+| Equity | business, financial statements, margins, balance sheet, valuation vs peers, DCF, news |
+| Macro | RBI policy, inflation, growth, rupee, crude oil, global rates, sector impact |
+| Quant | returns, volatility, worst falls, beta vs Nifty, rolling returns, technical indicators |
+| Risk | what could go wrong, how badly, and the early-warning signs |
+| Mutual funds | scheme search, returns and risk, category rank, fund vs fund vs index |
+
+Skills (written research methods in [`skills/`](skills)): company snapshot, full analysis, relative
+valuation, DCF valuation, fund comparison, India macro outlook, sector review, performance comparison.
+Specialists are defined in [`agents/`](agents) as Markdown, so they can be edited without code.
+
+**What it will not do:** tell anyone to buy, sell or hold. Every company or fund report ends with a
+*research view* (valuation, bull case, bear case, key risks, what to watch) and an automatic check
+rewrites any answer that slips into buy/sell language.
+
+### Ask a question (no installation needed)
+
+1. Get an API key from one AI provider: Anthropic, OpenAI, Google Gemini or OpenRouter.
+2. In this repo on GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   Name it `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`) and paste the key.
+3. Go to **Actions → Ask the research team → Run workflow**, type your question and run it.
+   The report appears on the run's page and is saved in [`reports/research/`](reports/research).
+
+Example questions: *Full analysis of HDFC Bank* · *Is TCS expensive compared with its peers?* ·
+*Compare Parag Parikh Flexi Cap with HDFC Flexi Cap* · *What does the latest RBI decision mean for bank stocks?*
+
+### Or run it on your computer
+
+```bash
+export ANTHROPIC_API_KEY=...          # or another provider's key
+python scripts/ask.py "Full analysis of Infosys"
+python scripts/ask.py --interactive
+```
+
+For OpenAI, Gemini or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
+run [Ollama](https://ollama.com) and set `LLM_PROVIDER=ollama LLM_MODEL=<model>`.
+
+## How the data pipeline works
 
 ```
 Public data sources ──► scripts/update_data.py ──► data/*.csv ──► reports/market_snapshot.md
@@ -38,7 +92,12 @@ Public data sources ──► scripts/update_data.py ──► data/*.csv ──
 | `scripts/update_data.py` | Runs the full refresh |
 | `config/settings.json` | What to track: categories, stocks, indices, risk-free rate |
 | `data/` | Computed results (CSV). Raw downloads are not stored in git |
-| `tests/` | Automated tests, including an offline run of the full pipeline |
+| `src/indiainvest/agents/` | AI research team: provider adapters, agent loop, tools, buy/sell guardrail |
+| `agents/`, `skills/` | Specialist definitions and research methods (Markdown) |
+| `scripts/ask.py` | Ask the research team from the terminal |
+| `scripts/check_tools.py` | Calls every data tool on live data (runs weekly on GitHub) |
+| `data/macro/india_policy.json` | RBI rates and projections, updated after each policy meeting |
+| `tests/` | Automated tests, including an offline run of the full pipeline and fake-model agent runs |
 
 ## Methodology notes
 
@@ -61,8 +120,9 @@ pytest                             # runs the tests
 ## Roadmap
 
 - [x] Equity and mutual fund data pipeline, metrics and comparison
+- [x] AI research team: lead agent, five specialists, eight skills, sourced reports
 - [ ] Fund expense ratios and portfolio holdings
-- [ ] Company deep-dives: financial statements and DCF valuation
+- [ ] Shareholding patterns and quarterly results filings from NSE/BSE
 - [ ] Bonds and government securities
 - [ ] Commodities (gold, silver, crude)
 - [ ] Macro and industry research (RBI, inflation, GDP, sector data)
@@ -72,4 +132,10 @@ pytest                             # runs the tests
 ## Data sources
 
 [AMFI](https://www.amfiindia.com) · [mfapi.in](https://www.mfapi.in) · [NSE](https://www.nseindia.com) ·
-Yahoo Finance via [yfinance](https://github.com/ranaroussi/yfinance)
+Yahoo Finance via [yfinance](https://github.com/ranaroussi/yfinance) · [RBI](https://www.rbi.org.in) ·
+[World Bank](https://data.worldbank.org) · Google News (India)
+
+## Credits
+
+Agent design inspired by [TradingAgents](https://github.com/TauricResearch/TradingAgents)
+(Tauric Research, Apache-2.0; Xiao et al., 2024, arXiv:2412.20138). No TradingAgents code is included.
