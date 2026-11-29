@@ -10,7 +10,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.58,
+        "seconds": 0.61,
         "sources": 1,
         "error": ""
       },
@@ -20,7 +20,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.43,
+        "seconds": 0.29,
         "sources": 1,
         "error": ""
       },
@@ -30,7 +30,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.25,
+        "seconds": 0.26,
         "sources": 2,
         "error": ""
       },
@@ -41,7 +41,7 @@
           "days": 30
         },
         "ok": true,
-        "seconds": 0.43,
+        "seconds": 0.29,
         "sources": 12,
         "error": ""
       }
@@ -106,7 +106,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.24,
+        "seconds": 0.17,
         "sources": 1,
         "error": ""
       },
@@ -116,7 +116,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.28,
+        "seconds": 0.23,
         "sources": 1,
         "error": ""
       },
@@ -127,7 +127,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.1,
+        "seconds": 0.18,
         "sources": 1,
         "error": ""
       },
@@ -139,7 +139,7 @@
           "period": "quarterly"
         },
         "ok": true,
-        "seconds": 0.1,
+        "seconds": 0.17,
         "sources": 1,
         "error": ""
       },
@@ -150,7 +150,7 @@
           "statement": "balance"
         },
         "ok": true,
-        "seconds": 0.11,
+        "seconds": 0.22,
         "sources": 1,
         "error": ""
       },
@@ -160,7 +160,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.34,
+        "seconds": 0.3,
         "sources": 2,
         "error": ""
       },
@@ -186,7 +186,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.28,
+        "seconds": 0.93,
         "sources": 1,
         "error": ""
       }
@@ -225,7 +225,7 @@
       {
         "name": "beta in a plausible range (0–3)",
         "passed": true,
-        "detail": "1.0793382182322169",
+        "detail": "1.0793384384283153",
         "level": "error"
       },
       {
@@ -277,7 +277,7 @@
           "symbol": "ASIANPAINT"
         },
         "ok": true,
-        "seconds": 0.38,
+        "seconds": 0.23,
         "sources": 1,
         "error": ""
       },
@@ -288,7 +288,7 @@
           "statement": "cashflow"
         },
         "ok": true,
-        "seconds": 0.13,
+        "seconds": 0.21,
         "sources": 1,
         "error": ""
       },
@@ -299,7 +299,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.11,
+        "seconds": 0.1,
         "sources": 1,
         "error": ""
       },
@@ -398,7 +398,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.26,
+        "seconds": 0.31,
         "sources": 1,
         "error": ""
       },
@@ -406,7 +406,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.22,
+        "seconds": 0.58,
         "sources": 1,
         "error": ""
       },
@@ -469,7 +469,7 @@
           "query": "parag parikh flexi"
         },
         "ok": true,
-        "seconds": 4.5,
+        "seconds": 4.89,
         "sources": 1,
         "error": ""
       },
@@ -479,7 +479,7 @@
           "scheme_code": 122639
         },
         "ok": true,
-        "seconds": 1.89,
+        "seconds": 1.85,
         "sources": 3,
         "error": ""
       },
@@ -489,7 +489,7 @@
           "query": "hdfc flexi cap"
         },
         "ok": true,
-        "seconds": 0.01,
+        "seconds": 0.02,
         "sources": 1,
         "error": ""
       },
@@ -499,7 +499,7 @@
           "scheme_code": 118955
         },
         "ok": true,
-        "seconds": 1.95,
+        "seconds": 1.91,
         "sources": 3,
         "error": ""
       },
@@ -510,7 +510,7 @@
           "top_n": 5
         },
         "ok": true,
-        "seconds": 0.0,
+        "seconds": 0.01,
         "sources": 1,
         "error": ""
       }
@@ -525,7 +525,7 @@
       {
         "name": "parag parikh flexi: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.6423251760573768",
+        "detail": "0.6423251760573772",
         "level": "error"
       },
       {
@@ -537,7 +537,7 @@
       {
         "name": "hdfc flexi cap: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.8619173178272829",
+        "detail": "0.8619173178272821",
         "level": "error"
       },
       {
@@ -605,7 +605,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.26,
+        "seconds": 0.52,
         "sources": 1,
         "error": ""
       },
@@ -615,7 +615,7 @@
           "indicator": "gdp_growth"
         },
         "ok": true,
-        "seconds": 0.09,
+        "seconds": 0.07,
         "sources": 1,
         "error": ""
       },
@@ -625,7 +625,7 @@
           "indicator": "cpi_inflation"
         },
         "ok": true,
-        "seconds": 0.04,
+        "seconds": 0.09,
         "sources": 1,
         "error": ""
       },
@@ -636,7 +636,7 @@
           "days": 14
         },
         "ok": true,
-        "seconds": 0.41,
+        "seconds": 0.37,
         "sources": 12,
         "error": ""
       }
@@ -708,6 +708,83 @@
     "passed": true
   },
   {
+    "name": "Gold, bonds and debt funds",
+    "skill": "india-macro-outlook",
+    "description": "Gold in rupees vs gold ETFs, government bond yields, liquid funds.",
+    "steps": [
+      {
+        "tool": "commodities",
+        "args": {},
+        "ok": true,
+        "seconds": 1.04,
+        "sources": 1,
+        "error": ""
+      },
+      {
+        "tool": "bond_yields",
+        "args": {},
+        "ok": true,
+        "seconds": 0.32,
+        "sources": 2,
+        "error": ""
+      },
+      {
+        "tool": "category_ranking",
+        "args": {
+          "category": "Liquid Fund",
+          "top_n": 3
+        },
+        "ok": true,
+        "seconds": 0.01,
+        "sources": 1,
+        "error": ""
+      }
+    ],
+    "checks": [
+      {
+        "name": "gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000)",
+        "passed": true,
+        "detail": "₹109676.98399319644",
+        "level": "error"
+      },
+      {
+        "name": "gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year)",
+        "passed": false,
+        "detail": "nan pts",
+        "level": "error"
+      },
+      {
+        "name": "10-year G-sec yield plausible (4–10%)",
+        "passed": true,
+        "detail": "0.0738",
+        "level": "error"
+      },
+      {
+        "name": "bond data is recent (within 6 months)",
+        "passed": true,
+        "detail": "2026-10",
+        "level": "warn"
+      },
+      {
+        "name": "liquid funds are steady (median volatility under 2%)",
+        "passed": true,
+        "detail": "0.001689",
+        "level": "error"
+      }
+    ],
+    "highlights": {
+      "gold_per_10g": 109676.983993,
+      "gold_cagr_3y": 0.259433,
+      "etf_cagr_3y": null,
+      "gsec_10y": 0.0738,
+      "gsec_month": "2026-10",
+      "term_spread": 0.0177,
+      "liquid_median_cagr_1y": 0.065308
+    },
+    "aborted": "",
+    "passed": false
+  },
+  {
     "name": "Sector review: banks",
     "skill": "sector-review",
     "description": "Valuation and quality across Nifty and mid-cap banks.",
@@ -724,7 +801,7 @@
           ]
         },
         "ok": true,
-        "seconds": 1.87,
+        "seconds": 1.77,
         "sources": 2,
         "error": ""
       }

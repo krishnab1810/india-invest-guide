@@ -1,8 +1,8 @@
 # Research simulation
 
-_Run 29 Nov 2026, 16:38 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 29 Nov 2026, 17:04 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
-**7 of 7 scenarios passed.**
+**7 of 8 scenarios passed.**
 
 | Scenario | Skill | Result | Tool calls | Checks passed | Warnings |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@ _Run 29 Nov 2026, 16:38 IST. Real data, no AI model: each scenario follows a res
 | USD reporter: Infosys | full-analysis | pass | 3 | 4/4 | 0 |
 | Fund comparison: Parag Parikh vs HDFC Flexi Cap | fund-comparison | pass | 5 | 8/8 | 0 |
 | India macro outlook | india-macro-outlook | pass | 5 | 6/6 | 0 |
+| Gold, bonds and debt funds | india-macro-outlook | FAIL | 3 | 3/4 | 0 |
 | Sector review: banks | sector-review | pass | 1 | 3/3 | 0 |
 
 ## Company snapshot: Reliance
@@ -48,7 +49,7 @@ Statements, performance, technicals and macro for a bank.
 - ✅ balance sheet available: 4
 - ✅ latest net income present: 70479.34
 - ✅ statement currency stated: INR
-- ✅ beta in a plausible range (0–3): 1.0793382182322169
+- ✅ beta in a plausible range (0–3): 1.0793384384283153
 - ✅ 5-year history available
 - ✅ RSI between 0 and 100: 70.98587828675849
 - ✅ USD/INR plausible (60–130): 92.98999786376953
@@ -130,9 +131,9 @@ Statements reported in USD, converted to rupees.
 Search, profile and rank two funds.
 
 - ✅ fund found: parag parikh flexi: 1 matches
-- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6423251760573768
+- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6423251760573772
 - ✅ fund found: hdfc flexi cap: 1 matches
-- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8619173178272829
+- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8619173178272821
 - ✅ ranking returns funds
 - ✅ both funds in the same category: Flexi Cap Fund / Flexi Cap Fund
 - ✅ live profile matches nightly ranking: Parag Parikh Flexi Cap Fund (3Y CAGR within 1 pt): difference 0.00 pts
@@ -192,6 +193,31 @@ RBI, inflation, growth, market gauges and news.
   "india_vix": 16.549999,
   "brent": 90.839996,
   "top_headline": "RBI MPC meeting begins; inflation, growth outlook in focus"
+}
+```
+</details>
+
+## Gold, bonds and debt funds
+
+Gold in rupees vs gold ETFs, government bond yields, liquid funds.
+
+- ✅ gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000): ₹109676.98399319644
+- ❌ gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year): nan pts
+- ✅ 10-year G-sec yield plausible (4–10%): 0.0738
+- ✅ bond data is recent (within 6 months): 2026-10
+- ✅ liquid funds are steady (median volatility under 2%): 0.001689
+
+<details><summary>Key numbers</summary>
+
+```json
+{
+  "gold_per_10g": 109676.983993,
+  "gold_cagr_3y": 0.259433,
+  "etf_cagr_3y": null,
+  "gsec_10y": 0.0738,
+  "gsec_month": "2026-10",
+  "term_spread": 0.0177,
+  "liquid_median_cagr_1y": 0.065308
 }
 ```
 </details>
