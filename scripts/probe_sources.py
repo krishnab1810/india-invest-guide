@@ -32,11 +32,11 @@ def show(name: str, resp: requests.Response | None, err: Exception | None = None
     print(body)
 
 
-def get(name: str, url: str, session: requests.Session | None = None, **kw):
+def get(name: str, url: str, session: requests.Session | None = None, n: int = 400, **kw):
     s = session or requests
     try:
         r = s.get(url, headers={**BROWSER, **kw.pop("headers", {})}, timeout=30, **kw)
-        show(name, r)
+        show(name, r, n=n)
         return r
     except Exception as err:
         show(name, None, err)
@@ -83,7 +83,7 @@ def main() -> None:
                             "EBBETF0430.NS", "SETFGOLD.NS"], period="1mo", progress=False, auto_adjust=True)
         print("\n### Yahoo commodities/ETFs last close:")
         print(json.dumps({k: (None if v != v else round(float(v), 2))
-                          for k, v in data["Close"].iloc[-1].items()}, indent=1))
+                          for k, v in data["Close"].ffill().iloc[-1].items()}, indent=1))
     except Exception as err:
         show("Yahoo commodities", None, err)
 
