@@ -1,6 +1,6 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 29 Nov 2026, 15:01 IST (auto-generated)._
+_Last updated: 29 Nov 2026, 15:03 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
 
