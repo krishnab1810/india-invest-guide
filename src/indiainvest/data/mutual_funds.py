@@ -48,12 +48,29 @@ def classify_plan(name: str) -> tuple[str, str]:
     return plan, option
 
 
+# AMFI lists some categories under an older label as well as the current SEBI name.
+CATEGORY_ALIASES = {
+    "Banking and PSU Debt Fund": "Banking and PSU Fund",
+    "Short Term Fund": "Short Duration Fund",
+    "Ultra Short Term Fund": "Ultra Short Duration Fund",
+    "Medium Term Fund": "Medium Duration Fund",
+    "Medium to Long Term Fund": "Medium to Long Duration Fund",
+    "Long Term Fund": "Long Duration Fund",
+    "Dynamic Term Fund": "Dynamic Bond",
+    "Floating Interest Rates Fund": "Floater Fund",
+    "Equity Savings Fund": "Equity Savings",
+    "Multi Asset Allocation Fund": "Multi Asset Allocation",
+    "Balanced Advantage Fund/ Dynamic Asset Allocation": "Balanced Advantage / Dynamic Asset Allocation",
+    "Dynamic Asset Allocation or Balanced Advantage": "Balanced Advantage / Dynamic Asset Allocation",
+}
+
+
 def normalise_category(category: str) -> str:
-    """AMFI spells some categories two ways (e.g. 'ELSS' and 'ELSS- Tax Saver Fund')."""
+    """One name per SEBI category (AMFI spells some two ways, e.g. 'ELSS' and 'ELSS- Tax Saver Fund')."""
     c = re.sub(r"\s+", " ", category).strip()
     if c.upper().startswith("ELSS"):
         return "ELSS"
-    return c
+    return CATEGORY_ALIASES.get(c, c)
 
 
 def normalise_asset_class(asset_class: str) -> str:

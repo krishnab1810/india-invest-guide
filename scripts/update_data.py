@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from indiainvest import config  # noqa: E402
 from indiainvest.analytics import compare, valuation  # noqa: E402
-from indiainvest.data import equity, mutual_funds as mf  # noqa: E402
+from indiainvest.data import bonds, commodities, equity, mutual_funds as mf  # noqa: E402
 from indiainvest.report import build_report  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -121,7 +121,11 @@ def update_mutual_funds(settings: dict, status: dict) -> dict:
      .size().rename("schemes").reset_index()
      .to_csv(config.MF_DIR / "amfi_category_counts.csv", index=False))
 
-    tracked = mf.select_funds(master, mfs["categories"])
+    groups = {"Equity": mfs["categories"], "Debt": mfs.get("debt_categories", []),
+              "Hybrid": mfs.get("hybrid_categories", [])}
+    group_of = {c.lower(): g for g, cats in groups.items() for c in cats}
+    tracked = mf.select_funds(master, [c for cats in groups.values() for c in cats])
+    tracked["asset_group"] = tracked["category"].str.lower().map(group_of)
     log(f"Tracking {len(tracked)} direct-growth funds in {tracked['category'].nunique()} categories")
     if tracked.empty:
         sample = master.head(5)[["scheme_name", "structure", "category", "plan", "option"]]
@@ -165,15 +169,61 @@ def update_mutual_funds(settings: dict, status: dict) -> dict:
     series = {c: navs[c] for c in tracked["scheme_code"] if c in navs}
     prof = compare.profile_many(series, rf, bench)
     prof.index.name = "scheme_code"
-    meta = tracked.set_index("scheme_code")[["scheme_name", "fund_house", "category", "nav", "nav_date"]]
+    meta = tracked.set_index("scheme_code")[["scheme_name", "fund_house", "asset_group", "category", "nav", "nav_date"]]
     funds = meta.join(prof, how="inner").reset_index()
     funds = compare.rank_within_category(funds)
-    funds = funds.sort_values(["category", "category_rank"], na_position="last")
+    funds = funds.sort_values(["asset_group", "category", "category_rank"], na_position="last")
     funds.to_csv(float_format="%.6f", path_or_buf=config.MF_DIR / "fund_metrics.csv", index=False)
 
     cat = compare.category_summary(funds, out["bench_row"])
+    cat.insert(0, "asset_group", cat.index.str.lower().map(group_of))
+    # Only equity funds are fairly compared with the Nifty 50.
+    for col in [c for c in cat.columns if c.startswith("pct_beating_benchmark")]:
+        cat.loc[cat["asset_group"] != "Equity", col] = float("nan")
+    cat = cat.sort_values(["asset_group", "median_cagr_3y"], ascending=[True, False])
     cat.to_csv(float_format="%.6f", path_or_buf=config.MF_DIR / "category_summary.csv")
     out.update(funds=funds, cat_summary=cat)
+    return out
+
+
+def update_commodities_bonds(settings: dict, status: dict) -> dict:
+    rf = settings["risk_free_rate"]
+    out = {"commodities": pd.DataFrame(), "bonds": {}}
+    cdir, bdir = config.DATA_DIR / "commodities", config.DATA_DIR / "bonds"
+    cdir.mkdir(parents=True, exist_ok=True)
+    bdir.mkdir(parents=True, exist_ok=True)
+    try:
+        rupee, etfs = commodities.fetch(settings, settings["history_years"])
+        series = {**rupee, **etfs}
+        prof = compare.profile_many(series, rf)
+        prof.index.name = "asset"
+        prof.insert(0, "kind", ["Commodity in ₹" if k in rupee else "ETF on NSE" for k in prof.index])
+        prof.to_csv(float_format="%.6f", path_or_buf=cdir / "metrics.csv")
+        status["commodities"] = "ok"
+        out["commodities"] = prof
+        log(f"Commodities: {len(prof)} series")
+    except Exception as err:
+        status["commodities"] = f"failed ({type(err).__name__})"
+        traceback.print_exc()
+    try:
+        ys = {}
+        for sid, name in settings["bonds"]["series"].items():
+            ys[name] = bonds.fetch_series(sid)
+        hist = pd.DataFrame(ys)
+        hist = hist.loc[hist.index >= hist.index.max() - pd.DateOffset(years=10)]
+        hist.index.name = "month"
+        hist.to_csv(bdir / "india_yields.csv", float_format="%.5f")
+        summ = bonds.summary(ys)
+        summ["source"] = {"title": "OECD via FRED (Federal Reserve Bank of St. Louis)",
+                          "urls": [bonds.FRED_PAGE.format(sid=s) for s in settings["bonds"]["series"]]}
+        (bdir / "summary.json").write_text(json.dumps(summ, indent=2), encoding="utf-8")
+        status["bonds"] = "ok"
+        out["bonds"] = summ
+        latest = ", ".join(f"{k} {v['latest']:.2%}" for k, v in summ.items() if "latest" in v)
+        log(f"Bond yields: {latest}")
+    except Exception as err:
+        status["bonds"] = f"failed ({type(err).__name__})"
+        traceback.print_exc()
     return out
 
 
@@ -181,6 +231,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--skip-equity", action="store_true")
     ap.add_argument("--skip-mf", action="store_true")
+    ap.add_argument("--skip-macro", action="store_true", help="skip commodities and bonds")
     args = ap.parse_args()
 
     settings = config.load_settings()
@@ -202,6 +253,10 @@ def main() -> int:
             status["mutual_funds"] = f"failed ({type(err).__name__}: {err})"
             traceback.print_exc()
 
+    cb_out = {"commodities": pd.DataFrame(), "bonds": {}}
+    if not args.skip_macro:
+        cb_out = update_commodities_bonds(settings, status)
+
     asset_cmp = compare.asset_type_comparison(eq_out["stocks"], mf_out["funds"], eq_out["indices"])
     if not asset_cmp.empty:
         asset_cmp.to_csv(float_format="%.6f", path_or_buf=config.COMPARE_DIR / "asset_types.csv")
@@ -210,7 +265,8 @@ def main() -> int:
     report = build_report(generated_at=now, indices=eq_out["indices"], stocks=eq_out["stocks"],
                           fundamentals=eq_out["fundamentals"], funds=mf_out["funds"],
                           cat_summary=mf_out["cat_summary"], asset_cmp=asset_cmp,
-                          benchmark_name=mf_out["benchmark_name"], status=status)
+                          benchmark_name=mf_out["benchmark_name"], status=status,
+                          commodities_df=cb_out["commodities"], bonds_summary=cb_out["bonds"])
     (config.REPORTS_DIR / "market_snapshot.md").write_text(report, encoding="utf-8")
     (config.DATA_DIR / "last_updated.json").write_text(
         json.dumps({"updated_at": now, "status": status}, indent=2), encoding="utf-8")

@@ -72,3 +72,38 @@ def economic_data(indicator: str) -> ToolResult:
     return ToolResult({"indicator": label, "country": "India", "values_by_year": series},
                       [Source(f"World Bank: {label}, India",
                               f"https://data.worldbank.org/indicator/{code}?locations=IN")])
+
+
+@tool("commodities", "Gold (₹ per 10 g), silver (₹ per kg) and Brent crude (₹ per barrel) at international "
+      "prices converted to rupees, plus gold, bond and liquid ETFs on NSE: latest price and 1/3/5-year "
+      "returns, volatility and worst fall. Excludes Indian import duty and GST.",
+      {}, group="macro")
+def commodities_tool() -> ToolResult:
+    from ...config import load_settings
+    from ...data import commodities as com
+    settings = load_settings()
+    rupee, etfs = com.fetch(settings, years=6)
+    out = {}
+    for name, s in {**rupee, **etfs}.items():
+        p = metrics.full_profile(s, settings["risk_free_rate"])
+        out[name] = {k: p[k] for k in ("last_value", "last_date", "cagr_1y", "cagr_3y", "cagr_5y",
+                                       "volatility_3y", "max_drawdown_5y")}
+    return ToolResult(out, [Source("Yahoo Finance: gold, silver and Brent futures, USD/INR, NSE ETFs",
+                                   "https://finance.yahoo.com", date.today().isoformat())])
+
+
+@tool("bond_yields", "India's 10-year government bond yield and 3-month interbank rate (monthly, OECD via "
+      "FRED): latest, change over 3 and 12 months, 5-year range, the term spread, and the last 24 months.",
+      {}, group="macro")
+def bond_yields() -> ToolResult:
+    from ...config import load_settings
+    from ...data import bonds
+    series_cfg = load_settings()["bonds"]["series"]
+    ys = {name: bonds.fetch_series(sid) for sid, name in series_cfg.items()}
+    data = bonds.summary(ys)
+    data["last_24_months"] = {name: {d.strftime("%Y-%m"): v for d, v in s.iloc[-24:].items()}
+                              for name, s in ys.items()}
+    data["units"] = "fractions (0.0738 = 7.38%)"
+    srcs = [Source(f"FRED (OECD): {name}, India", bonds.FRED_PAGE.format(sid=sid))
+            for sid, name in series_cfg.items()]
+    return ToolResult(data, srcs)

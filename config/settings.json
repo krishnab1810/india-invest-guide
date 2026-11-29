@@ -1,30 +1,42 @@
 {
   "_comment": "Edit this file to change what gets tracked. All data refreshes read from here.",
-
   "risk_free_rate": 0.065,
   "_risk_free_rate_note": "Annual rate used for Sharpe/Sortino. Placeholder close to the Indian 91-day T-bill yield; update it to the current yield.",
-
   "history_years": 6,
-
   "equity": {
     "use_nifty50_constituents": true,
     "_fallback_note": "If the Nifty 50 list can't be downloaded from NSE, the watchlist below is used instead.",
     "watchlist": [
-      "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK", "INFY", "BHARTIARTL", "ITC",
-      "SBIN", "LT", "HINDUNILVR", "KOTAKBANK", "AXISBANK", "BAJFINANCE",
-      "MARUTI", "SUNPHARMA", "TITAN", "ASIANPAINT", "NTPC", "ULTRACEMCO", "WIPRO"
+      "RELIANCE",
+      "TCS",
+      "HDFCBANK",
+      "ICICIBANK",
+      "INFY",
+      "BHARTIARTL",
+      "ITC",
+      "SBIN",
+      "LT",
+      "HINDUNILVR",
+      "KOTAKBANK",
+      "AXISBANK",
+      "BAJFINANCE",
+      "MARUTI",
+      "SUNPHARMA",
+      "TITAN",
+      "ASIANPAINT",
+      "NTPC",
+      "ULTRACEMCO",
+      "WIPRO"
     ],
     "extra_symbols": []
   },
-
   "indices": {
     "^NSEI": "Nifty 50",
     "^CRSLDX": "Nifty 500",
     "^NSEBANK": "Nifty Bank"
   },
-
   "mutual_funds": {
-    "_comment": "Every Direct-plan Growth-option fund in these SEBI categories is tracked.",
+    "_comment": "Every Direct-plan Growth-option fund in these SEBI categories is tracked. 'categories' are equity; only equity funds are compared with the Nifty 50.",
     "categories": [
       "Large Cap Fund",
       "Large & Mid Cap Fund",
@@ -38,6 +50,45 @@
     ],
     "benchmark_fund_query": "UTI Nifty 50 Index Fund",
     "_benchmark_note": "A Nifty 50 index fund's NAV includes dividends, so it is a fairer yardstick for funds than the ^NSEI price index.",
-    "request_pause_seconds": 0.2
+    "request_pause_seconds": 0.2,
+    "debt_categories": [
+      "Overnight Fund",
+      "Liquid Fund",
+      "Money Market Fund",
+      "Short Duration Fund",
+      "Corporate Bond Fund",
+      "Banking and PSU Fund",
+      "Gilt Fund",
+      "Dynamic Bond"
+    ],
+    "hybrid_categories": [
+      "Arbitrage Fund",
+      "Conservative Hybrid Fund",
+      "Balanced Advantage / Dynamic Asset Allocation",
+      "Aggressive Hybrid Fund",
+      "Multi Asset Allocation"
+    ]
+  },
+  "commodities": {
+    "_comment": "International prices converted to rupees at the day's USD/INR rate (before Indian import duty and GST).",
+    "futures": {
+      "GC=F": "Gold",
+      "SI=F": "Silver",
+      "BZ=F": "Brent crude"
+    },
+    "fx": "INR=X",
+    "etfs": {
+      "GOLDBEES.NS": "Nippon India Gold BeES (gold ETF)",
+      "SETFGOLD.NS": "SBI Gold ETF",
+      "EBBETF0430.NS": "Bharat Bond ETF April 2030",
+      "LIQUIDBEES.NS": "Nippon India Liquid BeES"
+    }
+  },
+  "bonds": {
+    "_comment": "Monthly India interest rates (OECD data via FRED, St. Louis Fed).",
+    "series": {
+      "INDIRLTLT01STM": "10-year government bond yield",
+      "INDIR3TIB01STM": "3-month interbank rate"
+    }
   }
 }

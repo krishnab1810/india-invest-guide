@@ -41,7 +41,8 @@ def md_table(df: pd.DataFrame) -> str:
 def build_report(*, generated_at: str, indices: pd.DataFrame, stocks: pd.DataFrame,
                  fundamentals: pd.DataFrame, funds: pd.DataFrame,
                  cat_summary: pd.DataFrame, asset_cmp: pd.DataFrame,
-                 benchmark_name: str | None, status: dict) -> str:
+                 benchmark_name: str | None, status: dict,
+                 commodities_df: pd.DataFrame | None = None, bonds_summary: dict | None = None) -> str:
     out = [f"# Indian Equity & Mutual Fund Snapshot\n",
            f"_Last updated: {generated_at} (auto-generated)._\n",
            f"> {DISCLAIMER}\n"]
@@ -150,6 +151,33 @@ def build_report(*, generated_at: str, indices: pd.DataFrame, stocks: pd.DataFra
                    "the market expects slower growth or sees a problem. Peer groups here contain only the "
                    "tracked stocks, so sectors with one or two members are not compared.\n")
 
+    # 7. Commodities and bonds
+    if commodities_df is not None and not commodities_df.empty:
+        c = commodities_df
+        out.append("## 7. Gold, silver, crude and ETFs\n")
+        t7 = pd.DataFrame({
+            "Asset": c.index, "Price ₹": c["last_value"].map(lambda v: num(v, 0)),
+            "1Y": c["cagr_1y"].map(pct), "3Y CAGR": c["cagr_3y"].map(pct), "5Y CAGR": c["cagr_5y"].map(pct),
+            "Volatility": c["volatility_3y"].map(pct), "Worst fall (5Y)": c["max_drawdown_5y"].map(pct),
+        })
+        out.append(md_table(t7))
+        out.append("Gold, silver and crude are international prices converted at each day's USD/INR rate, "
+                   "before Indian import duty and GST. The ETFs trade on NSE in rupees.\n")
+    if bonds_summary:
+        rows = [(k, v) for k, v in bonds_summary.items() if isinstance(v, dict) and "latest" in v]
+        if rows:
+            out.append("## 8. Interest rates\n")
+            t8 = pd.DataFrame({
+                "Rate": [k for k, _ in rows],
+                "Latest": [pct(v["latest"], 2) for _, v in rows],
+                "Month": [v["month"] for _, v in rows],
+                "Change, 12 months": [("–" if v.get("change_12m") is None else f"{v['change_12m'] * 100:+.2f} pts")
+                                      for _, v in rows],
+            })
+            out.append(md_table(t8))
+            out.append("Monthly averages from the OECD via FRED. Rising yields mean new bonds pay more and "
+                       "existing bond prices fall.\n")
+
     out.append("---\nData: AMFI (mutual fund NAVs), mfapi.in (NAV history), NSE (index constituents), "
-               "Yahoo Finance via yfinance (prices and ratios).\n")
+               "Yahoo Finance via yfinance (prices and ratios), FRED/OECD (interest rates).\n")
     return "\n".join(out)

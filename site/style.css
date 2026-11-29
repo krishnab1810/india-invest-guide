@@ -95,6 +95,8 @@ input[type="search"], select {
   font: inherit; color: var(--ink); padding: 0.4rem 0.6rem; border: 1px solid var(--rule); background: var(--paper); min-width: 14rem;
 }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; padding: 0; list-style: none; }
+.tabs .tab-group { width: 100%; font-family: var(--serif); font-weight: 700; margin-top: 0.4rem; color: var(--ink-soft); }
+.tabs .tab-group:first-child { margin-top: 0; }
 .tabs button {
   font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 0.3rem 0.8rem; cursor: pointer;
 }

@@ -288,6 +288,32 @@ def sector_review(s: Sim, symbol: str = "HDFCBANK",
                                            "pb_label": r.get("pb_label")} for r in rows])
 
 
+def gold_and_bonds(s: Sim) -> None:
+    c = s.call("commodities")
+    b = s.call("bond_yields")
+    gold = c.get("Gold (₹ per 10 g)", {})
+    s.check("gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000)",
+            gold.get("last_value") and 30_000 < gold["last_value"] < 300_000, f"₹{gold.get('last_value')}")
+    etf = c.get("SBI Gold ETF") or c.get("Nippon India Gold BeES (gold ETF)") or {}
+    if gold.get("cagr_3y") is not None and etf.get("cagr_3y") is not None:
+        diff = abs(gold["cagr_3y"] - etf["cagr_3y"])
+        s.check("gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year)", diff < 0.04,
+                f"{diff * 100:.1f} pts")
+    ten = b.get("10-year government bond yield", {})
+    s.check("10-year G-sec yield plausible (4–10%)", ten.get("latest") and 0.04 < ten["latest"] < 0.10,
+            f"{ten.get('latest')}")
+    s.check("bond data is recent (within 6 months)",
+            ten.get("month") and ten["month"] >= (date.today().replace(day=1) - pd.DateOffset(months=6)).strftime("%Y-%m"),
+            ten.get("month", ""), level="warn")
+    debt = s.call("category_ranking", category="Liquid Fund", top_n=3)
+    summ = debt.get("category_summary") or {}
+    vol = summ.get("median_volatility_3y")
+    s.check("liquid funds are steady (median volatility under 2%)", vol is not None and vol < 0.02, f"{vol}")
+    s.note(gold_per_10g=gold.get("last_value"), gold_cagr_3y=gold.get("cagr_3y"), etf_cagr_3y=etf.get("cagr_3y"),
+           gsec_10y=ten.get("latest"), gsec_month=ten.get("month"), term_spread=b.get("term_spread", {}).get("latest"),
+           liquid_median_cagr_1y=summ.get("median_cagr_1y"))
+
+
 SCENARIOS: list[tuple[str, str, str, Callable[[Sim], None]]] = [
     ("Company snapshot: Reliance", "company-snapshot", "Quote, profile, peers and news for one company.",
      company_snapshot),
@@ -299,6 +325,8 @@ SCENARIOS: list[tuple[str, str, str, Callable[[Sim], None]]] = [
     ("Fund comparison: Parag Parikh vs HDFC Flexi Cap", "fund-comparison", "Search, profile and rank two funds.",
      fund_comparison),
     ("India macro outlook", "india-macro-outlook", "RBI, inflation, growth, market gauges and news.", macro_outlook),
+    ("Gold, bonds and debt funds", "india-macro-outlook",
+     "Gold in rupees vs gold ETFs, government bond yields, liquid funds.", gold_and_bonds),
     ("Sector review: banks", "sector-review", "Valuation and quality across Nifty and mid-cap banks.", sector_review),
 ]
 

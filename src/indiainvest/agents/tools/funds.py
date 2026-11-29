@@ -79,9 +79,12 @@ def fund_profile(scheme_code: int) -> ToolResult:
     return ToolResult(row, srcs)
 
 
-@tool("category_ranking", "Top mutual funds in one SEBI equity category from the nightly ranking "
-      "(Large Cap Fund, Large & Mid Cap Fund, Flexi Cap Fund, Multi Cap Fund, Mid Cap Fund, Small Cap Fund, "
-      "Focused Fund, Value Fund, ELSS), with category medians and how many beat the Nifty 50.",
+@tool("category_ranking", "Top mutual funds in one SEBI category from the nightly ranking. Equity: Large Cap "
+      "Fund, Large & Mid Cap Fund, Flexi Cap Fund, Multi Cap Fund, Mid Cap Fund, Small Cap Fund, Focused Fund, "
+      "Value Fund, ELSS. Debt: Overnight Fund, Liquid Fund, Money Market Fund, Short Duration Fund, Corporate "
+      "Bond Fund, Banking and PSU Fund, Gilt Fund, Dynamic Bond. Hybrid: Arbitrage Fund, Conservative Hybrid "
+      "Fund, Balanced Advantage / Dynamic Asset Allocation, Aggressive Hybrid Fund, Multi Asset Allocation. "
+      "Includes category medians; equity categories also show how many beat the Nifty 50.",
       {"category": {"type": "string"},
        "top_n": {"type": "integer", "default": 10},
        "sort_by": {"type": "string", "default": "composite_score",

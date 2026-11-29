@@ -2,7 +2,7 @@
 name: risk
 label: Risk analysis
 description: What could make an investment lose money: balance-sheet strength, earnings volatility, drawdowns, concentration, regulation, macro and event risks, and early warning signs.
-tools: [fundamentals, financial_statements, performance, india_policy, news_search, calculate]
+tools: [fundamentals, financial_statements, performance, india_policy, news_search, calculate, bond_yields]
 steps: 12
 ---
 

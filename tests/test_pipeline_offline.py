@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from indiainvest import config
-from indiainvest.data import equity, mutual_funds as mf
+from indiainvest.data import bonds, commodities, equity, mutual_funds as mf
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,16 +43,22 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
         "market_cap": [1e12, 2e12, 3e12]}))
 
     master = pd.DataFrame({
-        "scheme_code": [1, 2, 3, 99], "scheme_name": ["Fund One Direct Growth", "Fund Two Direct Growth",
-                                                      "Fund Three Direct Growth", "UTI Nifty 50 Index Fund Direct Growth"],
-        "fund_house": ["X", "Y", "Z", "UTI"], "structure": ["Open Ended"] * 4,
-        "asset_class": ["Equity Scheme"] * 3 + ["Other Scheme"],
-        "category": ["Large Cap Fund", "Large Cap Fund", "Mid Cap Fund", "Index Funds"],
-        "plan": ["Direct"] * 4, "option": ["Growth"] * 4, "nav": [10.0] * 4,
-        "nav_date": [pd.Timestamp("2026-11-27")] * 4})
+        "scheme_code": [1, 2, 3, 4, 99],
+        "scheme_name": ["Fund One Direct Growth", "Fund Two Direct Growth", "Fund Three Direct Growth",
+                        "Liquid One Direct Growth", "UTI Nifty 50 Index Fund Direct Growth"],
+        "fund_house": ["X", "Y", "Z", "L", "UTI"], "structure": ["Open Ended"] * 5,
+        "asset_class": ["Equity Scheme"] * 3 + ["Debt Scheme", "Other Scheme"],
+        "category": ["Large Cap Fund", "Large Cap Fund", "Mid Cap Fund", "Liquid Fund", "Index Funds"],
+        "plan": ["Direct"] * 5, "option": ["Growth"] * 5, "nav": [10.0] * 5,
+        "nav_date": [pd.Timestamp("2026-11-27")] * 5})
     monkeypatch.setattr(mf, "fetch_amfi_nav_master", lambda: master)
     monkeypatch.setattr(mf, "fetch_nav_history",
                         lambda code, session=None: pd.Series(_walk(code + 10), index=idx))
+
+    monkeypatch.setattr(commodities, "fetch", lambda settings, years=6: (
+        {"Gold (₹ per 10 g)": pd.Series(_walk(7), index=idx)}, {"SBI Gold ETF": pd.Series(_walk(8), index=idx)}))
+    months = pd.date_range("2016-01-01", "2026-10-01", freq="MS")
+    monkeypatch.setattr(bonds, "fetch_series", lambda sid: pd.Series(0.07, index=months, name=sid))
 
     spec = importlib.util.spec_from_file_location("update_data", ROOT / "scripts" / "update_data.py")
     mod = importlib.util.module_from_spec(spec)
@@ -63,7 +69,14 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
     report = (tmp_path / "reports" / "market_snapshot.md").read_text()
     assert "Large Cap Fund" in report and "AAA" in report and "Nifty 50" in report
     funds = pd.read_csv(tmp_path / "data/mutual_funds/fund_metrics.csv")
-    assert set(funds["scheme_code"]) == {1, 2, 3}
+    assert set(funds["scheme_code"]) == {1, 2, 3, 4}
+    assert dict(zip(funds["scheme_code"], funds["asset_group"]))[4] == "Debt"
+    cat = pd.read_csv(tmp_path / "data/mutual_funds/category_summary.csv").set_index("category")
+    assert pd.isna(cat.loc["Liquid Fund", "pct_beating_benchmark_3y"])
+    assert not pd.isna(cat.loc["Large Cap Fund", "pct_beating_benchmark_3y"])
+    assert (tmp_path / "data/commodities/metrics.csv").exists()
+    assert (tmp_path / "data/bonds/india_yields.csv").exists()
+    assert "Gold" in report and "Interest rates" in report
     assert (tmp_path / "data/comparison/asset_types.csv").exists()
     status = json.loads((tmp_path / "data/last_updated.json").read_text())["status"]
     assert status["equity_prices"] == "ok" and status["amfi_master"] == "ok"
