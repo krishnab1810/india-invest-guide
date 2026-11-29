@@ -1,10 +1,10 @@
 group,count,cagr_1y,cagr_3y,cagr_5y,volatility_3y,sharpe_3y,max_drawdown_5y
-Median stock (tracked large caps),50,0.007093,0.116244,0.152501,0.253467,0.216286,-0.330250
+Median stock (tracked large caps),50,0.005698,0.116068,0.149869,0.253318,0.203371,-0.336203
 Median fund: Aggressive Hybrid Fund,32,0.026877,0.119851,0.112576,0.108305,0.481636,-0.142055
 Median fund: Arbitrage Fund,39,0.066778,0.072847,0.068069,0.011812,0.643896,-0.004404
 Median fund: Balanced Advantage / Dynamic Asset Allocation,38,0.035543,0.102470,0.100514,0.086162,0.476691,-0.096668
 Median fund: Banking and PSU Fund,21,0.040383,0.069502,0.061776,0.011087,0.379350,-0.009967
-Median fund: Conservative Hybrid Fund,18,0.036178,0.082676,0.080853,0.037302,0.467976,-0.044470
+Median fund: Conservative Hybrid Fund,19,0.034640,0.081557,0.080064,0.037060,0.437103,-0.044179
 Median fund: Corporate Bond Fund,21,0.040330,0.070593,0.062632,0.011480,0.512963,-0.010058
 Median fund: Dynamic Bond,23,0.036531,0.067825,0.060652,0.020851,0.126491,-0.023446
 Median fund: ELSS,38,0.022483,0.125222,0.125393,0.142672,0.417050,-0.183357

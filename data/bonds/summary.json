@@ -1,0 +1,30 @@
+{
+  "10-year government bond yield": {
+    "latest": 0.0738,
+    "month": "2026-10",
+    "change_3m": 0.006000000000000005,
+    "change_12m": 0.008980000000000002,
+    "high_5y": 0.07529625000000001,
+    "low_5y": 0.06272
+  },
+  "3-month interbank rate": {
+    "latest": 0.056100000000000004,
+    "month": "2026-10",
+    "change_3m": 0.0029,
+    "change_12m": 0.001569000000000001,
+    "high_5y": 0.07032125,
+    "low_5y": 0.0346616
+  },
+  "term_spread": {
+    "latest": 0.0177,
+    "month": "2026-10",
+    "meaning": "10-year yield minus 3-month rate; negative (inverted) spreads have often come before slowdowns."
+  },
+  "source": {
+    "title": "OECD via FRED (Federal Reserve Bank of St. Louis)",
+    "urls": [
+      "https://fred.stlouisfed.org/series/INDIRLTLT01STM",
+      "https://fred.stlouisfed.org/series/INDIR3TIB01STM"
+    ]
+  }
+}

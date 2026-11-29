@@ -1,10 +1,8 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 29 Nov 2026, 16:58 IST (auto-generated)._
+_Last updated: 29 Nov 2026, 17:03 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
-
-**Data issues in this run:** nav_history: 1 funds failed to download; bonds: failed (RuntimeError)
 
 ## 1. Market indices
 
@@ -20,12 +18,12 @@ Index levels exclude dividends, so they understate what investors actually earne
 
 | Group | Count | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Sharpe | Worst fall (5Y) |
 |---|---|---|---|---|---|---|---|
-| Median stock (tracked large caps) | 50 | 0.7% | 11.6% | 15.3% | 25.3% | 0.22 | -33.0% |
+| Median stock (tracked large caps) | 50 | 0.6% | 11.6% | 15.0% | 25.3% | 0.20 | -33.6% |
 | Median fund: Aggressive Hybrid Fund | 32 | 2.7% | 12.0% | 11.3% | 10.8% | 0.48 | -14.2% |
 | Median fund: Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | 0.64 | -0.4% |
 | Median fund: Balanced Advantage / Dynamic Asset Allocation | 38 | 3.6% | 10.2% | 10.1% | 8.6% | 0.48 | -9.7% |
 | Median fund: Banking and PSU Fund | 21 | 4.0% | 7.0% | 6.2% | 1.1% | 0.38 | -1.0% |
-| Median fund: Conservative Hybrid Fund | 18 | 3.6% | 8.3% | 8.1% | 3.7% | 0.47 | -4.4% |
+| Median fund: Conservative Hybrid Fund | 19 | 3.5% | 8.2% | 8.0% | 3.7% | 0.44 | -4.4% |
 | Median fund: Corporate Bond Fund | 21 | 4.0% | 7.1% | 6.3% | 1.1% | 0.51 | -1.0% |
 | Median fund: Dynamic Bond | 23 | 3.7% | 6.8% | 6.1% | 2.1% | 0.13 | -2.3% |
 | Median fund: ELSS | 38 | 2.2% | 12.5% | 12.5% | 14.3% | 0.42 | -18.3% |
@@ -75,7 +73,7 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Multi Asset Allocation | 37 | 4.4% | 14.2% | 13.4% | 10.2% | – | – |
 | Aggressive Hybrid Fund | 32 | 2.7% | 12.0% | 11.3% | 10.8% | – | – |
 | Balanced Advantage / Dynamic Asset Allocation | 38 | 3.6% | 10.2% | 10.1% | 8.6% | – | – |
-| Conservative Hybrid Fund | 18 | 3.6% | 8.3% | 8.1% | 3.7% | – | – |
+| Conservative Hybrid Fund | 19 | 3.5% | 8.2% | 8.0% | 3.7% | – | – |
 | Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | – | – |
 
 Benchmark: **UTI Nifty 50 Index Fund** (an index fund, so its returns include dividends and a small cost, which makes it a fair yardstick).
@@ -124,15 +122,15 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | 4 | Bandhan Banking and PSU Debt Fund | 7.0% | 6.3% | 0.58 | -0.7% | 74 |
 | 5 | ICICI Prudential Banking and PSU Debt Fund | 7.0% | 6.5% | 0.44 | -0.9% | 69 |
 
-### Conservative Hybrid Fund (18 funds)
+### Conservative Hybrid Fund (19 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | Parag Parikh Conservative Hybrid Fund | 8.9% | 9.1% | 0.84 | -2.7% | 87 |
-| 2 | ICICI Prudential Conservative Hybrid Fund | 9.0% | 8.6% | 0.76 | -3.1% | 85 |
-| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.9% | 8.4% | 1.16 | -2.1% | 77 |
-| 4 | Aditya Birla Sun Life Conservative Hybrid Fund | 8.9% | 8.2% | 0.69 | -4.9% | 68 |
-| 5 | DSP Conservative Hybrid Fund | 8.8% | 8.2% | 0.67 | -4.5% | 65 |
+| 2 | ICICI Prudential Conservative Hybrid Fund | 9.0% | 8.6% | 0.76 | -3.1% | 86 |
+| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.9% | 8.4% | 1.16 | -2.1% | 78 |
+| 4 | Aditya Birla Sun Life Conservative Hybrid Fund | 8.9% | 8.2% | 0.69 | -4.9% | 69 |
+| 5 | DSP Conservative Hybrid Fund | 8.8% | 8.2% | 0.67 | -4.5% | 66 |
 
 ### Corporate Bond Fund (21 funds)
 
@@ -354,10 +352,10 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | HINDUNILVR | 2,117.2 | -11.9% | -3.7% | -0.2% | 21.1% | 0.55 | -37.6% |
 | HDFCLIFE | 588.5 | -24.1% | -3.8% | -2.3% | 23.9% | 0.81 | -36.7% |
 | INFY | 1,151.3 | -23.2% | -3.8% | -4.6% | 27.2% | 0.85 | -48.2% |
+| ASIANPAINT | 2,532.6 | -11.1% | -5.8% | -3.3% | 21.8% | 0.76 | -39.0% |
 | TCS | 2,572.5 | -14.4% | -6.5% | -2.9% | 24.7% | 0.75 | -53.4% |
 | ITC | 304.7 | -21.0% | -6.8% | 11.6% | 19.7% | 0.64 | -45.0% |
 | TMPV | 258.0 | -27.3% | -26.8% | -10.5% | 38.5% | 1.27 | -77.9% |
-| ASIANPAINT | – | – | – | – | – | – | – |
 
 **Beta:** How strongly it moves with the market. 1 = moves with Nifty; 1.3 = tends to move 30% more than Nifty in both directions; 0.7 = calmer than the market.
 
@@ -436,6 +434,16 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | Nippon India Liquid BeES | 1,000 | 0.0% | 2.9% | 3.5% | 1.0% | -0.0% |
 
 Gold, silver and crude are international prices converted at each day's USD/INR rate, before Indian import duty and GST. The ETFs trade on NSE in rupees.
+
+## 8. Interest rates
+
+| Rate | Latest | Month | Change, 12 months |
+|---|---|---|---|
+| 10-year government bond yield | 7.38% | 2026-10 | +0.90 pts |
+| 3-month interbank rate | 5.61% | 2026-10 | +0.16 pts |
+| term_spread | 1.77% | 2026-10 | – |
+
+Monthly averages from the OECD via FRED. Rising yields mean new bonds pay more and existing bond prices fall.
 
 ---
 Data: AMFI (mutual fund NAVs), mfapi.in (NAV history), NSE (index constituents), Yahoo Finance via yfinance (prices and ratios), FRED/OECD (interest rates).
