@@ -74,6 +74,14 @@ class Sim:
             self.check(f"{tool} returns a source", False, "no source attached")
         return res.data
 
+    def try_call(self, tool: str, **args) -> Any:
+        """For optional data (e.g. news): a failure becomes a warning instead of stopping the scenario."""
+        try:
+            return self.call(tool, **args)
+        except StepFailed as err:
+            self.check(f"{tool} available", False, str(err)[:160], level="warn")
+            return None
+
     def check(self, name: str, cond: bool, detail: str = "", level: str = "error") -> bool:
         self.r.checks.append(Check(name, bool(cond), detail, level))
         return bool(cond)
@@ -106,7 +114,7 @@ def company_snapshot(s: Sim, symbol: str = "RELIANCE") -> None:
     q = s.call("quote", symbol=symbol)
     f = s.call("fundamentals", symbol=symbol)
     p = s.call("peers", symbol=symbol)
-    n = s.call("news_search", query=f"{f.get('company') or symbol} share", days=30)
+    n = s.try_call("news_search", query=f"{f.get('company') or symbol} share", days=30) or {"headlines": []}
     price = _num(q["last_close"])
     s.check("price is positive", price and price > 0, f"₹{price}")
     s.check("quote and profile prices agree (±5%)", close(q["last_close"], f.get("price"), 0.05),
@@ -246,7 +254,7 @@ def macro_outlook(s: Sim) -> None:
     mkt = s.call("market_indicators")
     gdp = s.call("economic_data", indicator="gdp_growth")
     cpi = s.call("economic_data", indicator="cpi_inflation")
-    n = s.call("news_search", query="RBI monetary policy", days=14)
+    n = s.try_call("news_search", query="RBI monetary policy", days=14) or {"headlines": []}
     nm = pol["rbi"].get("next_meeting", "")
     end = nm.split(" to ")[-1] if nm else ""
     try:

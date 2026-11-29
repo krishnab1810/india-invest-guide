@@ -63,6 +63,15 @@ def test_tool_error_aborts_scenario_and_is_reported(monkeypatch):
     assert "0 of 1 scenarios passed" in md and "Stopped" in md
 
 
+def test_news_outage_is_only_a_warning(monkeypatch):
+    data = snapshot_data()
+    del data["news_search"]
+    monkeypatch.setattr(sim, "run_tool", fake_run_tool(data))
+    r = sim.run_all(["snapshot"])[0]
+    assert r.passed and not r.aborted
+    assert any(c.name == "news_search available" and c.level == "warn" for c in r.checks)
+
+
 def test_warnings_do_not_fail(monkeypatch):
     data = snapshot_data()
     data["news_search"] = {"headlines": []}
@@ -73,9 +82,9 @@ def test_warnings_do_not_fail(monkeypatch):
 
 
 def test_every_scenario_runs_offline_without_crashing(monkeypatch):
-    """With every tool failing, each scenario must stop cleanly with a message."""
+    """With every tool failing, each scenario must stop cleanly, never crash."""
     monkeypatch.setattr(sim, "run_tool", fake_run_tool({}))
     results = sim.run_all()
     assert len(results) == len(sim.SCENARIOS)
-    assert all(r.aborted for r in results)
+    assert all(not r.passed for r in results)
     assert sim.to_json(results).startswith("[")

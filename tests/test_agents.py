@@ -183,6 +183,27 @@ def test_news_rss_parsing():
                       "published": "2026-10-14", "link": "https://news.example/1"}]
 
 
+def test_news_falls_back_to_publisher_feeds(monkeypatch):
+    feed = """<rss><channel><item><title>RBI keeps repo rate unchanged</title>
+      <link>https://et.example/1</link><pubDate>{d}</pubDate></item>
+      <item><title>Gold prices rise</title><link>https://et.example/2</link><pubDate>{d}</pubDate></item>
+    </channel></rss>"""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    xml = feed.format(d=format_datetime(datetime.now(timezone.utc)))
+
+    def fake_get(url, tries=3):
+        if "news.google.com" in url:
+            raise RuntimeError("503 from news.google.com")
+        return xml
+    monkeypatch.setattr(news, "_get", fake_get)
+    res = news.news_search("RBI repo rate", days=7)
+    assert res.data["via"].startswith("publisher feeds")
+    titles = [h["title"] for h in res.data["headlines"]]
+    assert titles and all("RBI" in t for t in titles)
+    assert res.sources[0].title.startswith("The Economic Times")
+
+
 def test_provider_selection(monkeypatch):
     for k in ("LLM_PROVIDER", "LLM_MODEL", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY",
               "OPENROUTER_API_KEY"):
