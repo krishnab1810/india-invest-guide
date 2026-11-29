@@ -1,15 +1,18 @@
 """Run the real provider SDKs against a simulated HTTP server to check request and response handling."""
 
-import importlib
 import json
 
-import httpx
+import anthropic._base_client
+import openai._base_client
 
-# Newer Anthropic SDKs are built on `httpx2`; older ones on `httpx`.
-try:
-    _ahttp = importlib.import_module("httpx2")
-except ImportError:  # pragma: no cover
-    _ahttp = httpx
+
+def _http_lib(base_client_module):
+    """The HTTP library an SDK is built on: `httpx2` in newer releases, `httpx` in older ones."""
+    return getattr(base_client_module, "httpx2", None) or getattr(base_client_module, "httpx")
+
+
+_ahttp = _http_lib(anthropic._base_client)
+_ohttp = _http_lib(openai._base_client)
 
 from indiainvest.agents.llm import AnthropicLLM, OpenAICompatLLM
 
@@ -68,12 +71,12 @@ def _run_openai(name, base_url):
         _openai_reply({"role": "assistant", "content": "Done [1]."}, 2),
     ]
 
-    def handler(request: httpx.Request):
+    def handler(request):
         requests.append((str(request.url), json.loads(request.content)))
-        return httpx.Response(200, json=replies[len(requests) - 1])
+        return _ohttp.Response(200, json=replies[len(requests) - 1])
 
     llm = OpenAICompatLLM(name, "m", "key", base_url)
-    llm.client = llm.client.with_options(http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+    llm.client = llm.client.with_options(http_client=_ohttp.Client(transport=_ohttp.MockTransport(handler)))
     conv = llm.conversation("SYS", TOOLS, "Price of INFY?")
     t1 = conv.send()
     assert t1.tool_calls[0].args == {"symbol": "INFY"} and t1.input_tokens == 11
