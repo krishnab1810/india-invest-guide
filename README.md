@@ -74,7 +74,7 @@ python scripts/ask.py "Full analysis of Infosys"
 python scripts/ask.py --interactive
 ```
 
-For OpenAI, Gemini or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
+Gemini uses `gemini-2.5-flash` by default (free tier in Google AI Studio). For OpenAI or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
 run [Ollama](https://ollama.com) and set `LLM_PROVIDER=ollama LLM_MODEL=<model>`.
 
 ## How the data pipeline works

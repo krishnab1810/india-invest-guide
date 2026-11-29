@@ -21,7 +21,8 @@ PROVIDERS = {
     "anthropic": {"key": "ANTHROPIC_API_KEY", "base_url": None, "model": "claude-sonnet-5-5"},
     "openai": {"key": "OPENAI_API_KEY", "base_url": None, "model": None},
     "google": {"key": "GEMINI_API_KEY",
-               "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "model": None},
+               "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+               "model": "gemini-2.5-flash"},  # free-tier eligible in Google AI Studio
     "openrouter": {"key": "OPENROUTER_API_KEY", "base_url": "https://openrouter.ai/api/v1", "model": None},
     "ollama": {"key": None, "base_url": "http://localhost:11434/v1", "model": None},
 }
@@ -152,7 +153,8 @@ class OpenAICompatLLM(LLM):
                  max_tokens: int = 8000):
         import openai
         self.name = name
-        self.client = openai.OpenAI(api_key=api_key or "not-needed", base_url=base_url)
+        # Extra retries with backoff: free tiers (e.g. Gemini) have tight per-minute rate limits.
+        self.client = openai.OpenAI(api_key=api_key or "not-needed", base_url=base_url, max_retries=6)
         self.model, self.max_tokens = model, max_tokens
 
     def conversation(self, system, tools, user):

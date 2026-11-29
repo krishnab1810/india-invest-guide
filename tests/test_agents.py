@@ -193,10 +193,12 @@ def test_provider_selection(monkeypatch):
     llm = from_env()
     assert llm.name == "anthropic" and llm.model == "claude-sonnet-5-5"
     monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+    g = from_env("google")
+    assert g.name == "google" and g.model == "gemini-2.5-flash"
+    assert "generativelanguage" in str(g.client.base_url)
+    monkeypatch.setenv("OPENAI_API_KEY", "o-test")
     with pytest.raises(RuntimeError, match="LLM_MODEL"):
-        from_env("google")
-    g = from_env("google", "some-gemini-model")
-    assert g.name == "google" and "generativelanguage" in str(g.client.base_url)
+        from_env("openai")
 
 
 def test_india_policy_file_is_valid():
