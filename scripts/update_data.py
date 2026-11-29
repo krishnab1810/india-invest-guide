@@ -116,8 +116,16 @@ def update_mutual_funds(settings: dict, status: dict) -> dict:
     status["amfi_master"] = "ok"
     log(f"AMFI master: {len(master)} schemes")
 
+    # How many schemes AMFI lists in each category: useful on its own, and for checking parsing.
+    (master.groupby(["structure", "asset_class", "category", "plan", "option"], dropna=False)
+     .size().rename("schemes").reset_index()
+     .to_csv(config.MF_DIR / "amfi_category_counts.csv", index=False))
+
     tracked = mf.select_funds(master, mfs["categories"])
     log(f"Tracking {len(tracked)} direct-growth funds in {tracked['category'].nunique()} categories")
+    if tracked.empty:
+        sample = master.head(5)[["scheme_name", "structure", "category", "plan", "option"]]
+        raise RuntimeError(f"no funds matched the configured categories; sample rows:\n{sample}")
 
     bench_info = mf.find_fund(master, mfs["benchmark_fund_query"])
     codes = tracked["scheme_code"].tolist()

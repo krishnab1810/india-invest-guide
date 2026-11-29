@@ -24,6 +24,8 @@ def profile_many(series: dict[str, pd.Series], rf: float,
         row = metrics.full_profile(s, rf, benchmark)
         row["id"] = key
         rows.append(row)
+    if not rows:
+        return pd.DataFrame()
     return pd.DataFrame(rows).set_index("id")
 
 
