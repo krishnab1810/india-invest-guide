@@ -1,0 +1,127 @@
+import importlib.util
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from indiainvest.agents import guardrail
+from indiainvest.web import charts, detail
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def series(n=1300, drift=0.0004, seed=1, start="2021-01-01"):
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range(start, periods=n)
+    return pd.Series(100 * np.cumprod(1 + rng.normal(drift, 0.01, n)), index=idx)
+
+
+def test_line_chart_rebased_and_accessible():
+    svg = charts.line_chart({"A": series(), "B": series(seed=2)}, label="Test chart", rebase=True)
+    assert svg.startswith('<figure class="chart"><svg') and 'role="img"' in svg
+    assert svg.count("<polyline") == 2 and "<title>Test chart</title>" in svg
+    assert "100 to" in svg            # rebased: aria summary starts at 100
+
+
+def test_line_chart_empty_input():
+    assert charts.line_chart({"A": pd.Series(dtype=float)}, label="x") == ""
+
+
+def test_bar_chart_and_compact_labels():
+    svg = charts.bar_chart(["FY25", "FY26"], {"Revenue": [964693.0, 1057219.0], "Profit": [69648.0, None]},
+                           label="Rev")
+    assert svg.count('class="col ') == 3
+    assert charts.compact(1057219) == "10.57L" and charts.compact(12500) == "12.5K"
+
+
+def test_nice_ticks_cover_range():
+    t = charts.nice_ticks(3.2, 97.5)
+    assert t[0] <= 3.2 and t[-1] >= 97.5 and len(t) <= 8
+
+
+def test_weekly_keeps_latest_value():
+    s = series()
+    w = charts.weekly(s, 5)
+    assert w.iloc[-1] == s.iloc[-1] and len(w) < len(s)
+
+
+def test_monthly_nav_first_of_month_plus_latest():
+    s = series(n=400)
+    m = detail.monthly_nav(s)
+    assert m[0][0] == "2021-01-01" and m[-1][0] == s.index[-1].strftime("%Y-%m-%d")
+    months = [d[:7] for d, _ in m[:-1]]
+    assert len(months) == len(set(months))
+
+
+def _stock_and_fund_pages():
+    s = series()
+    prices = pd.DataFrame({"TEST.NS": s, "^NSEI": series(seed=3)})
+    stock = pd.Series({"symbol": "TEST", "last_value": s.iloc[-1], "last_date": s.index[-1], "cagr_1y": 0.12,
+                       "cagr_3y": 0.15, "cagr_5y": 0.11, "volatility_3y": 0.25, "max_drawdown_5y": -0.38,
+                       "beta_3y": 1.3})
+    fund = pd.Series({"company": "Test Ltd", "sector": "Technology", "pe": 30.0, "pe_sector_median": 24.0,
+                      "pe_label": "more expensive than peers", "pb": 6.0, "pb_sector_median": 5.0, "roe": 0.25,
+                      "roe_sector_median": 0.2, "market_cap": 2e12, "held_by_promoters_insiders": 0.5,
+                      "held_by_institutions": 0.3, "dividend_yield": 0.012, "net_margin": 0.2, "debt_to_equity": 0.1})
+    stm = {"TEST": {"currency": "INR", "annual": {"2023-03-31": {"revenue": 900.0, "net_income": 90.0},
+                                                  "2026-03-31": {"revenue": 1200.0, "net_income": 150.0}},
+                    "quarterly": {"2026-09-30": {"revenue": 320.0, "net_income": 40.0, "eps": 4.1}}}}
+    sp = detail.stock_page("TEST", stock, fund, prices, stm, pd.Series({"cagr_3y": 0.09}))
+    row = pd.Series({"scheme_code": 1, "scheme_name": "Test Flexi Cap Fund", "fund_house": "Test Mutual Fund",
+                     "asset_group": "Equity", "category": "Flexi Cap Fund", "nav": 50.0, "category_rank": 2,
+                     "funds_in_category": 40, "history_years": 6, "cagr_1y": 0.05, "cagr_3y": 0.14,
+                     "cagr_5y": 0.13, "volatility_3y": 0.12, "sharpe_3y": 0.7, "sortino_3y": 1.0,
+                     "max_drawdown_5y": -0.2, "roll3y_pct_positive": 1.0, "beta_3y": 0.8, "alpha_3y": 0.03,
+                     "excess_cagr_3y": 0.04})
+    cat = pd.Series({"median_cagr_3y": 0.13, "median_cagr_1y": 0.04, "median_volatility_3y": 0.14})
+    fp = detail.fund_page(row, series(), series(seed=4), "Nifty 50 index fund", cat,
+                          pd.DataFrame([{"scheme_code": 2, "scheme_name": "Other Fund", "category_rank": 1,
+                                         "cagr_3y": 0.16, "max_drawdown_5y": -0.22}]), {1, 2})
+    return sp, fp
+
+
+def test_detail_pages_content_and_no_advice():
+    sp, fp = _stock_and_fund_pages()
+    assert "Test Ltd" in sp and "higher than the median of its sector peers" in sp
+    assert "Revenue and profit" in sp and "Who owns it" in sp and "FY26" in sp
+    assert "revenue grew" in sp and "₹0.62 lakh" in sp           # worst fall in rupees
+    assert "Ranked 2 of 40" in fp and "more than a Nifty 50 index fund" in fp
+    assert 'href="2.html"' in fp and "calculators.html?fund=1" in fp
+    for html in (sp, fp):
+        assert not guardrail.find_violations(html), guardrail.find_violations(html)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_calculator_xirr_in_node():
+    js = (ROOT / "site" / "calc.js").read_text()
+    script = ("const window = {}; const document = {getElementById: () => null};"
+              "const location = {search: ''};" + js.replace("(function () {", "(function () {", 1) +
+              """
+              const d = (s) => new Date(s);
+              // invest 100, get 110 one year later -> 10%
+              console.log(JSON.stringify([window._xirr([[d('2024-01-01'), -100], [d('2025-01-01'), 110]]),
+                window._xirr([[d('2024-01-01'), -100], [d('2024-07-01'), -100], [d('2025-01-01'), 210]])]));
+              """)
+    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    r1, r2 = json.loads(out.stdout.strip().splitlines()[-1])
+    assert abs(r1 - 0.0999) < 0.002 and 0.05 < r2 < 0.08
+
+
+def test_site_builds_detail_pages_from_sample():
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main() == 0
+    out = mod.OUT
+    assert (out / "stocks" / "RELIANCE.html").exists() and (out / "funds" / "122639.html").exists()
+    assert (out / "calculators.html").exists() and (out / "calc.js").exists()
+    idx = json.loads((out / "data" / "funds.json").read_text())
+    assert idx["benchmark"] == 120716 and any(f["code"] == 122639 for f in idx["funds"])
+    assert 'href="stocks/RELIANCE.html"' in (out / "stocks.html").read_text()
+    for f in list((out / "stocks").glob("*.html")) + list((out / "funds").glob("*.html"))[:20]:
+        assert not guardrail.find_violations(f.read_text()), f.name

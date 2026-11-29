@@ -160,10 +160,15 @@ def normalise_fundamentals(info: dict) -> dict:
     # Yahoo reports debt/equity as a percentage (e.g. 45.2 = 0.452x).
     if row.get("debt_to_equity") is not None:
         row["debt_to_equity"] = row["debt_to_equity"] / 100.0
-    # Yahoo's dividendYield is sometimes a fraction, sometimes a percent.
-    dy = row.get("dividend_yield")
-    if dy is not None and dy > 1:
-        row["dividend_yield"] = dy / 100.0
+    # Dividend yield: Yahoo's dividendYield is now in percent (0.43 = 0.43%), so prefer
+    # dividend per share ÷ price, then the trailing yield (a fraction), then dividendYield ÷ 100.
+    price = info.get("currentPrice") or info.get("regularMarketPrice")
+    if info.get("dividendRate") and price:
+        row["dividend_yield"] = info["dividendRate"] / price
+    elif info.get("trailingAnnualDividendYield") is not None:
+        row["dividend_yield"] = info["trailingAnnualDividendYield"]
+    elif row.get("dividend_yield") is not None:
+        row["dividend_yield"] = row["dividend_yield"] / 100.0
     return row
 
 

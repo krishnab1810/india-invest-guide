@@ -31,83 +31,15 @@ REPO = "https://github.com/krishnab1810/india-invest-guide"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
-       ("market.html", "Market"), ("research.html", "Research"), ("learn.html", "Learn"),
+       ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
+       ("learn.html", "Learn"),
        ("about.html", "About")]
 
 
-# ------------------------------------------------------------------ formatting
-def esc(x) -> str:
-    return html.escape("" if x is None else str(x))
-
-
-def isnan(x) -> bool:
-    return x is None or (isinstance(x, float) and math.isnan(x))
-
-
-def pct(x, digits=1, signed=False) -> str:
-    if isnan(x):
-        return "–"
-    s = f"{x * 100:+.{digits}f}%" if signed else f"{x * 100:.{digits}f}%"
-    return s.replace("-", "−")
-
-
-def pts(x) -> str:
-    """Change in a rate, in percentage points."""
-    return "–" if isnan(x) else f"{x * 100:+.2f} points".replace("-", "−")
-
-
-def num(x, digits=2) -> str:
-    return "–" if isnan(x) else f"{x:,.{digits}f}".replace("-", "−")
-
-
-def indian(n: float) -> str:
-    """12345678 -> 1,23,45,678 (Indian digit grouping)."""
-    s = f"{abs(int(round(n)))}"
-    if len(s) > 3:
-        head, tail = s[:-3], s[-3:]
-        head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head)
-        s = f"{head},{tail}"
-    return ("−" if n < 0 else "") + s
-
-
-def lakh(rupees: float) -> str:
-    return f"₹{rupees / 1e5:.2f} lakh"
-
-
-def crore(rupees) -> str:
-    return "–" if isnan(rupees) else f"₹{indian(rupees / 1e7)} cr"
-
-
-def nice_date(s: str) -> str:
-    """'2026-10-07' -> '7 Oct 2026'; '2026-08' -> 'Aug 2026'; '2026-12-02 to 2026-12-04' -> '2–4 Dec 2026'."""
-    s = (s or "").strip()
-    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})", s)
-    if m:
-        a, b = (datetime.strptime(x, "%Y-%m-%d") for x in m.groups())
-        if (a.year, a.month) == (b.year, b.month):
-            return f"{a.day}–{b.day} {b:%b %Y}"
-        return f"{nice_date(m.group(1))} – {nice_date(m.group(2))}"
-    for fmt, out in (("%Y-%m-%d", "{d.day} {d:%b %Y}"), ("%Y-%m", "{d:%b %Y}")):
-        try:
-            d = datetime.strptime(s, fmt)
-            return out.format(d=d)
-        except ValueError:
-            pass
-    return s
-
-
-def signed_class(x) -> str:
-    return "" if isnan(x) else ("pos" if x > 0 else "neg" if x < 0 else "")
-
-
-def td(value, text=None, cls="", raw=None) -> str:
-    v = "" if isnan(raw if raw is not None else value) else (raw if raw is not None else value)
-    shown = text if text is not None else esc(value)
-    return f'<td class="{cls}" data-v="{esc(v)}">{shown}</td>'
-
-
-def td_pct(x, signed_color=True, digits=1) -> str:
-    return td(x, pct(x, digits), signed_class(x) if signed_color else "")
+from indiainvest.web import detail  # noqa: E402
+from indiainvest.web.charts import line_chart, weekly  # noqa: E402
+from indiainvest.web.fmt import (  # noqa: E402
+    crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
 
 
 def read_csv(path: Path) -> pd.DataFrame:
@@ -306,7 +238,7 @@ def funds_page(ctx) -> str:
         rank = r["category_rank"]
         rows.append(
             f'<tr data-cat="{esc(str(r["category"]).lower())}">'
-            f'{td(r["scheme_name"], esc(r["scheme_name"]), "name")}'
+            f'{td(r["scheme_name"], link_fund(ctx, r), "name")}'
             f'{td(r["fund_house"], esc(str(r["fund_house"]).replace(" Mutual Fund", "")), "text")}'
             f'{td(rank, "–" if isnan(rank) else str(int(rank)))}'
             f'{td_pct(r["cagr_1y"])}{td_pct(r["cagr_3y"])}{td_pct(r["cagr_5y"])}'
@@ -352,7 +284,7 @@ def stocks_page(ctx) -> str:
         company = r.get("company") if isinstance(r.get("company"), str) else ""
         rows.append(
             f'<tr data-sector="{esc(str(r.get("sector", "")).lower())}">'
-            f'{td(r["symbol"], f"<strong>{esc(r["symbol"])}</strong><div class=small>{esc(company)}</div>", "name")}'
+            f'{td(r["symbol"], link_stock(ctx, r["symbol"], company), "name")}'
             f'{td(r.get("sector"), esc(r.get("sector") if isinstance(r.get("sector"), str) else "–"), "text")}'
             f'{td(r["last_value"], num(r["last_value"], 1))}'
             f'{td_pct(r["cagr_1y"])}{td_pct(r["cagr_3y"])}{td_pct(r["cagr_5y"])}'
@@ -396,6 +328,7 @@ def market_page(ctx) -> str:
     return f"""<h1>Market</h1>
 <p class="lede">The big picture: how the main indices have done, what the Reserve Bank of India is doing,
 and how stocks and mutual funds compare as groups.</p>
+{market_charts(ctx)}
 <h2>Indices</h2>
 <div class="scroll"><table class="sortable"><thead><tr><th class="text">Index</th><th>Level</th><th>1 year</th>
 <th>3 years a year</th><th>5 years a year</th><th>Volatility</th><th>Worst fall</th></tr></thead>
@@ -460,6 +393,113 @@ def bonds_section(ctx) -> str:
 <div class="panel"><dl class="facts">{items}</dl>
 <p class="small muted">Monthly averages.{link} When yields rise, newly issued bonds pay more and the prices of
 existing bonds (and debt funds holding them) fall; when yields fall, the reverse.</p></div>"""
+
+
+def link_fund(ctx, r) -> str:
+    code = int(r["scheme_code"])
+    if code in ctx.get("fund_pages", set()):
+        return f'<a href="funds/{code}.html">{esc(r["scheme_name"])}</a>'
+    return esc(r["scheme_name"])
+
+
+def link_stock(ctx, sym: str, company: str) -> str:
+    inner = f"<strong>{esc(sym)}</strong><div class=small>{esc(company)}</div>"
+    if sym in ctx.get("stock_pages", set()):
+        return f'<a class="block" href="stocks/{esc(sym)}.html">{inner}</a>'
+    return inner
+
+
+def market_charts(ctx) -> str:
+    raw = ctx.get("raw", {})
+    prices, com = raw.get("prices", pd.DataFrame()), raw.get("commodity_prices", pd.DataFrame())
+    out = []
+    idx = {name: weekly(prices[t]) for t, name in (("^NSEI", "Nifty 50"), ("^NSEBANK", "Nifty Bank"),
+                                                     ("^CRSLDX", "Nifty 500")) if t in prices}
+    if idx:
+        out.append("<h3>Share market indices</h3>")
+        out.append(line_chart(idx, label="Nifty 50, Nifty Bank and Nifty 500 over five years", rebase=True,
+                              note="All start at 100 five years ago. Price indices, excluding dividends."))
+    gold = {k: weekly(com[k]) for k in ("Gold (₹ per 10 g)", "Silver (₹ per kg)", "Nifty 50") if k in com}
+    if "^NSEI" in prices and gold:
+        gold["Nifty 50"] = weekly(prices["^NSEI"])
+    if gold:
+        out.append("<h3>Gold and silver</h3>")
+        out.append(line_chart(gold, label="Gold and silver in rupees compared with the Nifty 50", rebase=True,
+                              note="All start at 100. International gold and silver converted to rupees."))
+    if "Brent crude (₹ per barrel)" in com:
+        out.append("<h3>Crude oil</h3>")
+        out.append(line_chart({"Brent crude": weekly(com["Brent crude (₹ per barrel)"])},
+                              label="Brent crude oil in rupees per barrel", kind="rupee",
+                              note="India imports most of its oil, so crude in rupees feeds into fuel prices and inflation."))
+    if "USD/INR" in com:
+        out.append("<h3>The rupee</h3>")
+        out.append(line_chart({"Rupees per US dollar": weekly(com["USD/INR"])}, label="US dollar to rupee exchange rate",
+                              kind="plain", note="A higher line means a weaker rupee: imports cost more, exporters earn more."))
+    y = ctx.get("yields", pd.DataFrame())
+    if not y.empty:
+        out.append("<h3>Interest rates</h3>")
+        out.append(line_chart({c: y[c] for c in y.columns}, label="India 10-year government bond yield and 3-month rate",
+                              kind="pct", note="Monthly averages, OECD via FRED. A narrowing gap between the two lines "
+                                               "has often been read as a sign of slower growth or coming rate cuts."))
+    if not out:
+        return ""
+    return "<h2>Five years in charts</h2>" + "".join(out)
+
+
+def calculators_page(ctx) -> str:
+    cat = ctx["cat"]
+    presets = []
+    if not cat.empty:
+        for g in ("Equity", "Hybrid", "Debt"):
+            sub = cat[cat.get("asset_group") == g] if "asset_group" in cat else cat
+            for _, r in sub.iterrows():
+                v = r.get("median_cagr_5y")
+                if not isnan(v):
+                    presets.append((f"{r['category']} (median, 5 years)", round(float(v) * 100, 1)))
+    opts = "".join(f'<option value="{v}">{esc(n)}: {v}% a year</option>' for n, v in presets)
+    has_data = bool(ctx.get("fund_pages"))
+    hist = ""
+    if has_data:
+        hist = """<section class="calc" id="history">
+<h2>What if I had invested in a real fund?</h2>
+<p>Uses each fund's actual NAVs. Investments go in on the first trading day of each month.</p>
+<form class="calc-form" id="hist-form" onsubmit="return false">
+<label class="wide">Fund<input type="search" id="hist-fund" list="fund-list" placeholder="Type a fund name, e.g. parag parikh" autocomplete="off"></label>
+<datalist id="fund-list"></datalist>
+<label>Way of investing<select id="hist-mode"><option value="sip">Monthly SIP</option><option value="lump">One lump sum</option></select></label>
+<label>Amount (₹)<input type="number" id="hist-amt" value="10000" min="100" step="100"></label>
+<label>Starting<select id="hist-years"><option value="1">1 year ago</option><option value="3" selected>3 years ago</option><option value="5">5 years ago</option><option value="10">10 years ago</option></select></label>
+<button type="button" id="hist-go">Calculate</button>
+</form>
+<div id="hist-out" class="calc-out" aria-live="polite"></div>
+</section>"""
+    return f"""<h1>Calculators</h1>
+<p class="lede">See how regular investing adds up. The first two use a steady return you choose; the third
+replays a real fund's past NAVs. None of them predict what will happen next.</p>
+<section class="calc" id="sip">
+<h2>SIP growth</h2>
+<form class="calc-form" oninput="sipCalc()" onsubmit="return false">
+<label>Every month (₹)<input type="number" id="sip-amt" value="5000" min="100" step="100"></label>
+<label>For (years)<input type="number" id="sip-years" value="10" min="1" max="40"></label>
+<label>Return a year (%)<input type="number" id="sip-rate" value="10" min="0" max="30" step="0.1"></label>
+<label class="wide">Or use a category's past median<select id="sip-preset" onchange="usePreset('sip')"><option value="">Choose a category</option>{opts}</select></label>
+</form>
+<div id="sip-out" class="calc-out" aria-live="polite"></div>
+</section>
+<section class="calc" id="lump">
+<h2>One-time investment</h2>
+<form class="calc-form" oninput="lumpCalc()" onsubmit="return false">
+<label>Invest once (₹)<input type="number" id="lump-amt" value="100000" min="100" step="1000"></label>
+<label>For (years)<input type="number" id="lump-years" value="10" min="1" max="40"></label>
+<label>Return a year (%)<input type="number" id="lump-rate" value="10" min="0" max="30" step="0.1"></label>
+<label class="wide">Or use a category's past median<select id="lump-preset" onchange="usePreset('lump')"><option value="">Choose a category</option>{opts}</select></label>
+</form>
+<div id="lump-out" class="calc-out" aria-live="polite"></div>
+</section>
+{hist}
+<p class="small muted">Results ignore taxes, exit loads and inflation. Past medians describe what happened, not
+what will happen. ₹1 lakh = ₹1,00,000; ₹1 crore = ₹1,00,00,000.</p>
+<script src="calc.js"></script>"""
 
 
 def learn_page(ctx) -> str:
@@ -539,11 +579,92 @@ def report_page(item: dict) -> str:
 
 
 # ------------------------------------------------------------------ build
+def load_raw() -> dict:
+    """Full raw data from the nightly refresh (data/raw), or the committed sample (data/sample)."""
+    base = DATA / "raw" if (DATA / "raw" / "equity_prices.csv").exists() else DATA / "sample"
+    raw = {"base": base, "prices": pd.DataFrame(), "commodity_prices": pd.DataFrame(), "statements": {}}
+    if (base / "equity_prices.csv").exists():
+        raw["prices"] = pd.read_csv(base / "equity_prices.csv", index_col=0, parse_dates=True)
+    if (base / "commodity_prices.csv").exists():
+        raw["commodity_prices"] = pd.read_csv(base / "commodity_prices.csv", index_col=0, parse_dates=True)
+    if (base / "statements.json").exists():
+        raw["statements"] = json.loads((base / "statements.json").read_text())
+    return raw
+
+
+def load_nav(base: Path, code: int) -> pd.Series | None:
+    f = base / "nav" / f"{code}.csv"
+    if not f.exists():
+        return None
+    s = pd.read_csv(f, index_col=0, parse_dates=True).iloc[:, 0].dropna()
+    return s if not s.empty else None
+
+
+def build_details(ctx: dict, updated: str) -> int:
+    raw = ctx["raw"]
+    base, prices = raw["base"], raw["prices"]
+    count = 0
+    # Stocks
+    (OUT / "stocks").mkdir(exist_ok=True)
+    fu = ctx["fund_ratios"].set_index("symbol") if not ctx["fund_ratios"].empty else pd.DataFrame()
+    nifty = ctx["indices"].set_index("index").loc["Nifty 50"] if not ctx["indices"].empty and \
+        "Nifty 50" in set(ctx["indices"]["index"]) else None
+    for _, s in ctx["stocks"].iterrows():
+        sym = s["symbol"]
+        if f"{sym}.NS" not in prices:
+            continue
+        f = fu.loc[sym] if sym in fu.index else None
+        name = f.get("company") if f is not None and isinstance(f.get("company"), str) else sym
+        body = detail.stock_page(sym, s, f, prices, raw["statements"], nifty)
+        (OUT / "stocks" / f"{sym}.html").write_text(
+            page("stocks.html", f"{name} ({sym})", body, updated, depth=1,
+                 description=f"{name}: share price history, returns, valuation versus sector peers, revenue and profit."),
+            encoding="utf-8")
+        count += 1
+    # Funds
+    (OUT / "funds").mkdir(exist_ok=True)
+    (OUT / "data" / "nav").mkdir(parents=True, exist_ok=True)
+    funds = ctx["funds"]
+    cat = ctx["cat"].set_index("category") if not ctx["cat"].empty else pd.DataFrame()
+    bench_code = 120716                     # UTI Nifty 50 Index Fund - Direct Growth (the funds' benchmark)
+    bench = load_nav(base, bench_code)
+    if bench is None:
+        bench_code = None
+    index = []
+    for _, r in funds.iterrows():
+        code = int(r["scheme_code"])
+        nav = load_nav(base, code)
+        if nav is None:
+            continue
+        ctx["fund_pages"].add(code)
+        index.append({"code": code, "name": r["scheme_name"], "category": r["category"],
+                      "group": r.get("asset_group", "")})
+        (OUT / "data" / "nav" / f"{code}.json").write_text(json.dumps(detail.monthly_nav(nav)))
+    if bench is not None:
+        (OUT / "data" / "nav" / f"{bench_code}.json").write_text(json.dumps(detail.monthly_nav(bench)))
+    for _, r in funds.iterrows():
+        code = int(r["scheme_code"])
+        if code not in ctx["fund_pages"]:
+            continue
+        peers = funds[(funds["category"] == r["category"]) & funds["category_rank"].notna()] \
+            .sort_values("category_rank").head(5)
+        body = detail.fund_page(r, load_nav(base, code), bench, "Nifty 50 index fund",
+                                cat.loc[r["category"]] if r["category"] in cat.index else None, peers, ctx["fund_pages"])
+        (OUT / "funds" / f"{code}.html").write_text(
+            page("funds.html", r["scheme_name"], body, updated, depth=1,
+                 description=f"{r['scheme_name']}: returns, risk, worst fall and rank in its category."),
+            encoding="utf-8")
+        count += 1
+    (OUT / "data" / "funds.json").write_text(json.dumps(
+        {"benchmark": bench_code, "funds": sorted(index, key=lambda x: x["name"])}))
+    return count
+
+
 def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js"):
+    for asset in ("style.css", "app.js", "calc.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
 
     status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
@@ -551,6 +672,10 @@ def main() -> int:
     policy_path = DATA / "macro" / "india_policy.json"
     settings = json.loads((ROOT / "config" / "settings.json").read_text())
     fu = read_csv(DATA / "equity" / "fundamentals.csv")
+    yields = read_csv(DATA / "bonds" / "india_yields.csv")
+    if not yields.empty:
+        yields = yields.set_index(pd.to_datetime(yields.iloc[:, 0])).iloc[:, 1:]
+        yields = yields.loc[yields.index >= yields.index.max() - pd.DateOffset(years=5)]
     ctx = {
         "funds": read_csv(DATA / "mutual_funds" / "fund_metrics.csv"),
         "cat": read_csv(DATA / "mutual_funds" / "category_summary.csv"),
@@ -564,12 +689,19 @@ def main() -> int:
         "commodities": read_csv(DATA / "commodities" / "metrics.csv"),
         "bonds": json.loads((DATA / "bonds" / "summary.json").read_text())
         if (DATA / "bonds" / "summary.json").exists() else {},
+        "yields": yields,
+        "raw": load_raw(),
+        "fund_pages": set(),
+        "stock_pages": set(),
     }
+    ctx["stock_pages"] = {s for s in ctx["stocks"].get("symbol", []) if f"{s}.NS" in ctx["raw"]["prices"]}
+    details = build_details(ctx, updated)
     pages = {
         "index.html": ("Indian stocks and mutual funds, explained", home),
         "funds.html": ("Mutual funds", funds_page),
         "stocks.html": ("Stocks", stocks_page),
         "market.html": ("Market", market_page),
+        "calculators.html": ("Calculators", calculators_page),
         "research.html": ("Research", research_page),
         "learn.html": ("Learn", learn_page),
         "about.html": ("About", about_page),
@@ -580,7 +712,8 @@ def main() -> int:
         (OUT / "research" / f"{item['slug']}.html").write_text(
             page("research.html", item["title"], report_page(item), updated, depth=1), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
-    print(f"Built {len(pages) + len(ctx['research'])} pages into {OUT}")
+    print(f"Built {len(pages) + len(ctx['research'])} pages, {details} stock and fund pages "
+          f"(data from {ctx['raw']['base'].name}) into {OUT}")
     return 0
 
 

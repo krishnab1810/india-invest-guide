@@ -91,6 +91,9 @@ def test_normalise_fundamentals_units():
     assert row["dividend_yield"] == 0.012
     assert row["pe"] == 25.0
     assert row["pb"] is None
+    dy = equity.normalise_fundamentals({"dividendYield": 0.43, "dividendRate": 5.94, "currentPrice": 1382.6})
+    assert abs(dy["dividend_yield"] - 0.0043) < 1e-4
+    assert equity.normalise_fundamentals({"dividendYield": 0.43})["dividend_yield"] == 0.0043
     est = equity.normalise_fundamentals({"currentPrice": 100.0, "impliedSharesOutstanding": 5e7})
     assert est["market_cap"] == 5e9 and est["market_cap_estimated"] is True
     given = equity.normalise_fundamentals({"currentPrice": 100.0, "marketCap": 7e9, "sharesOutstanding": 5e7})

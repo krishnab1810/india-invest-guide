@@ -133,3 +133,51 @@ tbody tr:hover { background: #faf9fd; }
 
 .site-foot { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--ink-soft); font-size: 0.9rem; }
 .site-foot p { max-width: none; }
+
+/* Charts */
+.chart { margin: 1rem 0 1.75rem; }
+.chart svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.chart figcaption { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.3rem; max-width: var(--measure); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .vgrid { stroke: #eeecf4; stroke-width: 1; }
+.chart .base100 { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .ytick, .chart .xtick { fill: var(--ink-soft); font-size: 12px; }
+.chart .legend { fill: var(--ink); font-size: 13px; }
+.chart .endlabel { font-size: 12px; font-weight: 600; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .s1 { stroke: var(--lavender); fill: var(--lavender); }
+.chart .s2 { stroke: var(--marigold); fill: var(--marigold); }
+.chart .s3 { stroke: var(--ink-soft); fill: var(--ink-soft); }
+.chart .s4 { stroke: var(--gain); fill: var(--gain); }
+.chart .line.s1, .chart .line.s2, .chart .line.s3, .chart .line.s4 { fill: none; }
+.chart .line.s2 { stroke-width: 2.25; }
+.chart .col { stroke: none; }
+
+/* Detail pages */
+.crumbs { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.summary p { margin: 0 0 0.5em; }
+.summary p:last-child { margin-bottom: 0; }
+table.metrics th[scope="row"] { font-weight: 600; white-space: nowrap; }
+table.metrics td.meaning { white-space: normal; color: var(--ink-soft); font-size: 0.9rem; min-width: 16rem; }
+table.compact { width: auto; min-width: 22rem; }
+a.block { display: block; text-decoration: none; color: inherit; }
+a.block strong { color: var(--lavender); text-decoration: underline; text-underline-offset: 0.18em; }
+.ownership { display: flex; height: 1.4rem; margin: 0.75rem 0; max-width: 40rem; }
+.ownership .own { display: block; }
+.own.s1, .dot.s1 { background: var(--lavender); }
+.own.s2, .dot.s2 { background: var(--marigold); }
+.own.s3, .dot.s3 { background: var(--rule); }
+.dot { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.45rem; vertical-align: -0.05rem; }
+.own-key dt { color: var(--ink); }
+
+/* Calculators */
+.calc { border-top: 2px solid var(--ink); padding-top: 0.5rem; margin-top: 2.5rem; }
+.calc h2 { margin-top: 0.5rem; }
+.calc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem 1.25rem; align-items: end; max-width: 52rem; }
+.calc-form label { display: grid; gap: 0.25rem; font-size: 0.92rem; color: var(--ink-soft); }
+.calc-form label.wide { grid-column: 1 / -1; }
+.calc-form input, .calc-form select { font: inherit; color: var(--ink); padding: 0.45rem 0.6rem; border: 1px solid var(--rule); background: var(--paper); min-width: 0; width: 100%; }
+.calc-form button { font: inherit; font-weight: 600; background: var(--ink); color: var(--paper); border: 0; padding: 0.55rem 1.1rem; cursor: pointer; justify-self: start; }
+.calc-form button:hover { background: var(--lavender-deep); }
+.calc-out { margin-top: 1.1rem; }
+.facts.big dd { font-family: var(--serif); font-size: 1.25rem; }
