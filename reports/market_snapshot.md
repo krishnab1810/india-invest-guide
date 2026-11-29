@@ -1,16 +1,8 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 29 Nov 2026, 15:04 IST (auto-generated)._
+_Last updated: 29 Nov 2026, 15:07 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
-
-**Data issues in this run:** mutual_funds: failed (RuntimeError: no funds matched the configured categories; sample rows:
-            scheme_name   structure         category     plan option
-0  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
-1  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
-2  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
-3  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
-4  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other)
 
 ## 1. Market indices
 
@@ -27,6 +19,15 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Group | Count | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Sharpe | Worst fall (5Y) |
 |---|---|---|---|---|---|---|---|
 | Median stock (tracked large caps) | 50 | 0.6% | 11.6% | 15.0% | 25.3% | 0.20 | -33.6% |
+| Median fund: ELSS | 38 | 2.2% | 12.5% | 12.5% | 14.3% | 0.42 | -18.3% |
+| Median fund: Flexi Cap Fund | 46 | 4.7% | 13.6% | 12.3% | 14.4% | 0.48 | -18.9% |
+| Median fund: Focused Fund | 28 | 4.3% | 14.1% | 12.7% | 14.8% | 0.49 | -19.6% |
+| Median fund: Large & Mid Cap Fund | 37 | 4.0% | 13.8% | 13.5% | 14.9% | 0.48 | -18.5% |
+| Median fund: Large Cap Fund | 34 | 1.7% | 12.4% | 11.2% | 13.5% | 0.41 | -17.4% |
+| Median fund: Mid Cap Fund | 33 | 5.2% | 15.6% | 15.4% | 16.3% | 0.56 | -20.9% |
+| Median fund: Multi Cap Fund | 32 | 6.4% | 14.3% | 14.6% | 15.0% | 0.52 | -19.4% |
+| Median fund: Small Cap Fund | 37 | 9.9% | 13.2% | 15.3% | 17.1% | 0.40 | -23.7% |
+| Median fund: Value Fund | 23 | 0.5% | 12.5% | 14.2% | 14.0% | 0.41 | -18.0% |
 | Index: Nifty 50 | 1 | -2.3% | 9.0% | 8.5% | 13.7% | 0.18 | -16.5% |
 | Index: Nifty 500 | 1 | 0.0% | 10.7% | 10.2% | 14.6% | 0.29 | -18.8% |
 | Index: Nifty Bank | 1 | 5.5% | 12.9% | 11.8% | 16.6% | 0.39 | -18.3% |
@@ -37,9 +38,113 @@ Index levels exclude dividends, so they understate what investors actually earne
 
 ## 3. Mutual fund categories (Direct plans, Growth option)
 
+| Category | Funds | Median 1Y | Median 3Y | Median 5Y | Median volatility | % beating Nifty 50 (3Y) | % beating Nifty 50 (5Y) |
+|---|---|---|---|---|---|---|---|
+| Mid Cap Fund | 33 | 5.2% | 15.6% | 15.4% | 16.3% | 93% | 100% |
+| Multi Cap Fund | 32 | 6.4% | 14.3% | 14.6% | 15.0% | 96% | 100% |
+| Focused Fund | 28 | 4.3% | 14.1% | 12.7% | 14.8% | 93% | 91% |
+| Large & Mid Cap Fund | 37 | 4.0% | 13.8% | 13.5% | 14.9% | 96% | 96% |
+| Flexi Cap Fund | 46 | 4.7% | 13.6% | 12.3% | 14.4% | 89% | 89% |
+| Small Cap Fund | 37 | 9.9% | 13.2% | 15.3% | 17.1% | 81% | 95% |
+| ELSS | 38 | 2.2% | 12.5% | 12.5% | 14.3% | 81% | 90% |
+| Value Fund | 23 | 0.5% | 12.5% | 14.2% | 14.0% | 85% | 94% |
+| Large Cap Fund | 34 | 1.7% | 12.4% | 11.2% | 13.5% | 100% | 85% |
+
+Benchmark: **UTI Nifty 50 Index Fund** (an index fund, so its returns include dividends and a small cost, which makes it a fair yardstick).
+
 ## 4. Highest-scoring funds in each category
 
 Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall and consistency of 3-year rolling returns. Funds with under 3 years of history are not scored. A high score describes the past; it does not predict the future.
+
+### ELSS (38 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | WhiteOak Capital ELSS Tax Saver Fund | 16.8% | – | 0.72 | -16.4% | 94 |
+| 2 | Baroda BNP Paribas ELSS Tax Saver Fund | 15.4% | – | 0.60 | -17.3% | 85 |
+| 3 | HDFC ELSS - Tax Saver Fund | 14.3% | 15.5% | 0.61 | -14.8% | 78 |
+| 4 | DSP ELSS Tax Saver Fund | 15.1% | 14.2% | 0.60 | -16.9% | 78 |
+| 5 | HSBC ELSS Tax saver Fund | 16.2% | – | 0.58 | -19.2% | 77 |
+
+### Flexi Cap Fund (46 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | Bajaj Finserv Flexi Cap Fund | 17.5% | – | 0.81 | -17.5% | 88 |
+| 2 | HDFC Flexi Cap Fund | 17.6% | 18.6% | 0.90 | -13.3% | 83 |
+| 3 | Helios Flexi Cap Fund | 18.3% | – | 0.72 | -18.2% | 82 |
+| 4 | Invesco India Flexi Cap Fund | 18.2% | – | 0.74 | -19.4% | 81 |
+| 5 | ITI Flexi Cap Fund | 19.2% | – | 0.77 | -21.4% | 80 |
+
+### Focused Fund (28 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | ICICI Prudential Focused Fund | 18.3% | 16.9% | 0.85 | -16.8% | 82 |
+| 2 | HDFC Focused Fund | 17.2% | 18.9% | 0.89 | -14.0% | 81 |
+| 3 | Invesco India Focused Fund | 22.8% | 16.7% | 1.00 | -22.0% | 80 |
+| 4 | Kotak Focused Fund | 16.6% | 13.9% | 0.69 | -18.4% | 79 |
+| 5 | Canara Robeco Focused Fund | 15.2% | 13.6% | 0.62 | -18.1% | 74 |
+
+### Large & Mid Cap Fund (37 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | Invesco India Large & Mid Cap Fund | 23.6% | 19.6% | 1.00 | -19.9% | 86 |
+| 2 | Motilal Oswal Large and Midcap Fund | 20.2% | 18.7% | 0.70 | -26.1% | 79 |
+| 3 | Bandhan Large & Mid Cap Fund | 17.2% | 17.8% | 0.74 | -18.3% | 79 |
+| 4 | HSBC Large & Mid Cap Fund | 17.8% | 15.9% | 0.63 | -25.1% | 75 |
+| 5 | UTI Large & Mid Cap Fund | 15.1% | 14.9% | 0.62 | -17.5% | 70 |
+
+### Large Cap Fund (34 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | WhiteOak Capital Large Cap Fund | 15.4% | – | 0.65 | -15.2% | 93 |
+| 2 | Invesco India Large Cap Fund | 16.2% | 12.9% | 0.66 | -19.7% | 79 |
+| 3 | Nippon India Large Cap Fund | 13.6% | 15.0% | 0.51 | -15.4% | 76 |
+| 4 | BARODA BNP PARIBAS LARGE CAP FUND | 13.5% | – | 0.53 | -18.2% | 76 |
+| 5 | Canara Robeco Large Cap Fund | 13.1% | 11.4% | 0.49 | -17.3% | 73 |
+
+### Mid Cap Fund (33 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | WhiteOak Capital Mid Cap Fund | 20.1% | – | 0.85 | -19.3% | 91 |
+| 2 | Invesco India Mid Cap Fund | 24.0% | 20.8% | 1.00 | -20.1% | 88 |
+| 3 | Edelweiss Mid Cap Fund | 18.6% | 18.3% | 0.72 | -20.1% | 76 |
+| 4 | HSBC Midcap Fund | 21.3% | – | 0.78 | -26.0% | 73 |
+| 5 | Axis Midcap Fund | 16.5% | 13.6% | 0.67 | -19.5% | 73 |
+
+### Multi Cap Fund (32 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | Axis Multicap Fund | 19.5% | – | 0.86 | -18.1% | 90 |
+| 2 | WhiteOak Capital Multi Cap Fund | 18.1% | – | 0.80 | -16.9% | 90 |
+| 3 | LIC MF Multi Cap Fund | 17.5% | – | 0.70 | -19.3% | 81 |
+| 4 | Kotak Multi Cap Fund | 16.9% | 18.3% | 0.64 | -21.0% | 75 |
+| 5 | BANK OF INDIA MULTI CAP FUND | 16.9% | – | 0.64 | -20.3% | 69 |
+
+### Small Cap Fund (37 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | Invesco India Small Cap Fund | 21.6% | 21.1% | 0.83 | -23.4% | 91 |
+| 2 | BANDHAN Small Cap Fund | 21.1% | 20.2% | 0.83 | -23.3% | 89 |
+| 3 | ITI Small Cap Fund | 20.9% | 19.5% | 0.74 | -24.2% | 82 |
+| 4 | BANK OF INDIA SMALL CAP FUND | 17.7% | 19.3% | 0.59 | -27.1% | 73 |
+| 5 | Mahindra Manulife Small Cap Fund | 17.5% | – | 0.60 | -26.0% | 72 |
+
+### Value Fund (23 funds)
+
+| Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
+|---|---|---|---|---|---|---|
+| 1 | DSP Value Fund | 16.8% | 14.3% | 0.91 | -16.5% | 87 |
+| 2 | Axis Value Fund | 18.6% | 17.0% | 0.85 | -20.2% | 83 |
+| 3 | ICICI Prudential Value Fund (erstwhile Value Discovery Fund) | 13.4% | 15.7% | 0.59 | -14.0% | 80 |
+| 4 | HDFC Value Fund | 16.4% | 15.0% | 0.71 | -18.4% | 74 |
+| 5 | LIC MF Value Fund | 17.1% | – | 0.61 | -25.2% | 70 |
 
 ## 5. Large-cap stocks: performance
 
@@ -109,7 +214,7 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | TATASTEEL | Basic Materials | ₹204,463 cr | 17.6 | 30.1 | cheaper than peers | 2.0 | 11.7% | 0.97 |
 | ULTRACEMCO | Basic Materials | ₹369,874 cr | 42.5 | 30.1 | more expensive than peers | 5.0 | 11.5% | 0.38 |
 | BHARTIARTL | Communication Services | ₹1,290,255 cr | 40.7 | – | n/a | 8.2 | 21.4% | 1.00 |
-| BAJAJ-AUTO | Consumer Cyclical | ₹287,895 cr | 22.4 | 37.6 | cheaper than peers | 7.9 | 35.6% | 0.70 |
+| BAJAJ-AUTO | Consumer Cyclical | ₹288,132 cr | 22.4 | 37.6 | cheaper than peers | 7.9 | 35.6% | 0.70 |
 | EICHERMOT | Consumer Cyclical | ₹219,734 cr | 37.6 | 37.6 | in line with peers | 8.5 | 24.9% | 0.02 |
 | ETERNAL | Consumer Cyclical | ₹334,424 cr | 684.9 | 37.6 | more expensive than peers | 10.4 | 1.6% | 0.18 |
 | M&M | Consumer Cyclical | ₹414,263 cr | 20.0 | 37.6 | cheaper than peers | 3.9 | 20.1% | 1.33 |
@@ -124,20 +229,20 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | ADANIENT | Energy | ₹357,437 cr | 56.3 | 15.0 | more expensive than peers | 3.6 | 6.4% | 1.14 |
 | COALINDIA | Energy | ₹239,638 cr | 7.2 | 15.0 | cheaper than peers | 1.9 | 28.3% | 0.12 |
 | ONGC | Energy | ₹282,188 cr | 5.7 | 15.0 | cheaper than peers | 0.7 | 12.1% | 0.42 |
-| RELIANCE | Energy | ₹1,871,000 cr | 22.8 | 15.0 | more expensive than peers | 2.0 | 8.8% | 0.44 |
-| AXISBANK | Financial Services | ₹429,915 cr | 14.4 | 25.4 | cheaper than peers | 1.9 | 13.9% | – |
-| BAJAJFINSV | Financial Services | ₹295,885 cr | 27.7 | 25.4 | in line with peers | 3.5 | 15.2% | 2.82 |
-| BAJFINANCE | Financial Services | ₹684,509 cr | 31.1 | 25.4 | more expensive than peers | 5.5 | 19.0% | 3.42 |
-| BSE | Financial Services | ₹160,218 cr | 52.7 | 25.4 | more expensive than peers | 17.6 | 38.7% | 0.00 |
-| HDFCBANK | Financial Services | ₹1,323,054 cr | 18.7 | 25.4 | cheaper than peers | 2.2 | 11.0% | – |
-| HDFCLIFE | Financial Services | ₹127,822 cr | 62.1 | 25.4 | more expensive than peers | 6.7 | 11.3% | 0.16 |
-| ICICIBANK | Financial Services | ₹1,144,943 cr | 19.6 | 25.4 | cheaper than peers | 2.9 | 16.5% | – |
-| JIOFIN | Financial Services | ₹152,551 cr | 84.6 | 25.4 | more expensive than peers | 1.1 | 1.3% | 0.32 |
-| KOTAKBANK | Financial Services | ₹497,445 cr | 23.2 | 25.4 | in line with peers | 2.6 | 11.8% | – |
-| SBILIFE | Financial Services | ₹186,241 cr | 70.9 | 25.4 | more expensive than peers | 9.1 | 13.7% | – |
-| SBIN | Financial Services | ₹1,037,429 cr | 11.5 | 25.4 | cheaper than peers | 1.5 | 14.7% | – |
-| SHRIRAMFIN | Financial Services | ₹217,313 cr | 15.4 | 25.4 | cheaper than peers | 1.9 | 14.8% | 1.46 |
-| APOLLOHOSP | Healthcare | ₹131,247 cr | 59.1 | 41.6 | more expensive than peers | 12.4 | 22.5% | 0.73 |
+| RELIANCE | Energy | – | 22.8 | 15.0 | more expensive than peers | 2.0 | 8.8% | 0.44 |
+| AXISBANK | Financial Services | ₹429,915 cr | 14.4 | 25.6 | cheaper than peers | 1.9 | 13.9% | – |
+| BAJAJFINSV | Financial Services | ₹295,885 cr | 27.9 | 25.6 | in line with peers | 3.5 | 15.2% | 2.82 |
+| BAJFINANCE | Financial Services | ₹684,509 cr | 31.1 | 25.6 | more expensive than peers | 5.5 | 19.0% | 3.42 |
+| BSE | Financial Services | ₹160,218 cr | 52.7 | 25.6 | more expensive than peers | 17.6 | 38.7% | 0.00 |
+| HDFCBANK | Financial Services | ₹1,323,054 cr | 18.7 | 25.6 | cheaper than peers | 2.2 | 11.0% | – |
+| HDFCLIFE | Financial Services | ₹127,822 cr | 62.1 | 25.6 | more expensive than peers | 6.7 | 11.3% | 0.16 |
+| ICICIBANK | Financial Services | ₹1,144,943 cr | 19.6 | 25.6 | cheaper than peers | 2.9 | 16.5% | – |
+| JIOFIN | Financial Services | ₹152,551 cr | 84.6 | 25.6 | more expensive than peers | 1.1 | 1.3% | 0.32 |
+| KOTAKBANK | Financial Services | ₹497,445 cr | 23.2 | 25.6 | in line with peers | 2.6 | 11.8% | – |
+| SBILIFE | Financial Services | ₹186,241 cr | 70.1 | 25.6 | more expensive than peers | 9.1 | 13.7% | – |
+| SBIN | Financial Services | ₹1,037,429 cr | 11.5 | 25.6 | cheaper than peers | 1.5 | 14.7% | – |
+| SHRIRAMFIN | Financial Services | ₹217,313 cr | 15.4 | 25.6 | cheaper than peers | 1.9 | 14.8% | 1.46 |
+| APOLLOHOSP | Healthcare | ₹131,247 cr | 58.4 | 41.6 | more expensive than peers | 12.4 | 22.5% | 0.73 |
 | CIPLA | Healthcare | ₹116,328 cr | 40.2 | 41.6 | in line with peers | 3.3 | 8.3% | 0.02 |
 | DRREDDY | Healthcare | ₹115,188 cr | 41.1 | 41.6 | in line with peers | 3.0 | 7.3% | 0.19 |
 | MAXHEALTH | Healthcare | ₹104,314 cr | 75.8 | 41.6 | more expensive than peers | 9.2 | 12.8% | 0.33 |
@@ -146,10 +251,10 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 | BEL | Industrials | ₹300,761 cr | 47.0 | 31.6 | more expensive than peers | 11.4 | 26.7% | 0.00 |
 | INDIGO | Industrials | ₹218,838 cr | – | 31.6 | n/a | 43.8 | -60.1% | 17.39 |
 | LT | Industrials | ₹565,283 cr | 31.6 | 31.6 | in line with peers | 5.0 | 17.9% | 1.05 |
-| HCLTECH | Technology | ₹385,451 cr | 21.3 | 19.7 | in line with peers | 5.1 | 24.6% | 0.08 |
-| INFY | Technology | ₹466,320 cr | 15.3 | 19.7 | cheaper than peers | 4.8 | 30.0% | 0.09 |
-| TCS | Technology | ₹930,753 cr | 18.0 | 19.7 | in line with peers | 7.8 | 45.6% | 0.10 |
-| TECHM | Technology | ₹321,575 cr | 29.2 | 19.7 | more expensive than peers | 5.4 | 19.2% | 0.07 |
+| HCLTECH | Technology | ₹385,451 cr | 21.1 | 19.6 | in line with peers | 5.1 | 24.6% | 0.08 |
+| INFY | Technology | ₹466,320 cr | 15.3 | 19.6 | cheaper than peers | 4.8 | 30.0% | 0.09 |
+| TCS | Technology | – | 18.0 | 19.6 | in line with peers | 7.8 | 45.6% | 0.10 |
+| TECHM | Technology | ₹321,575 cr | 29.2 | 19.6 | more expensive than peers | 5.4 | 19.2% | 0.07 |
 | NTPC | Utilities | ₹310,051 cr | 10.4 | 12.9 | in line with peers | 1.5 | 14.5% | 1.26 |
 | POWERGRID | Utilities | ₹249,442 cr | 15.4 | 12.9 | in line with peers | 2.3 | 15.7% | 1.46 |
 
