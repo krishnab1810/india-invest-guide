@@ -1,10 +1,16 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 29 Nov 2026, 15:03 IST (auto-generated)._
+_Last updated: 29 Nov 2026, 15:04 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
 
-**Data issues in this run:** mutual_funds: failed (KeyError: "None of ['id'] are in the columns")
+**Data issues in this run:** mutual_funds: failed (RuntimeError: no funds matched the configured categories; sample rows:
+            scheme_name   structure         category     plan option
+0  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
+1  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
+2  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
+3  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other
+4  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other)
 
 ## 1. Market indices
 

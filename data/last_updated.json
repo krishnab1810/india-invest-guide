@@ -1,11 +1,10 @@
 {
-  "updated_at": "29 Nov 2026, 15:03 IST",
+  "updated_at": "29 Nov 2026, 15:04 IST",
   "status": {
     "nifty50_list": "ok",
     "equity_prices": "ok",
     "fundamentals": "ok",
     "amfi_master": "ok",
-    "nav_history": "ok",
-    "mutual_funds": "failed (KeyError: \"None of ['id'] are in the columns\")"
+    "mutual_funds": "failed (RuntimeError: no funds matched the configured categories; sample rows:\n            scheme_name   structure         category     plan option\n0  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other\n1  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other\n2  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other\n3  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other\n4  Axis Children's Fund  Open Ended  Childrens' Fund  Regular  Other)"
   }
 }
