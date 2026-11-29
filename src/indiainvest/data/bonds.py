@@ -23,12 +23,12 @@ def parse_fred_csv(text: str) -> pd.Series:
     return (s.dropna() / 100).rename(val_col)        # percent -> fraction, like every other rate here
 
 
-def fetch_series(sid: str, tries: int = 3, timeout: int = 90) -> pd.Series:
+def fetch_series(sid: str, tries: int = 4, timeout: int = 45) -> pd.Series:
     last: Exception | None = None
     for i in range(tries):
         try:
-            resp = requests.get(FRED_CSV.format(sid=sid), timeout=timeout,
-                                headers={"User-Agent": "india-invest-guide (research project)"})
+            # Plain request: FRED's CSV endpoint has stalled on custom User-Agent strings.
+            resp = requests.get(FRED_CSV.format(sid=sid), timeout=timeout)
             resp.raise_for_status()
             return parse_fred_csv(resp.text)
         except Exception as err:   # FRED is slow at times; retry

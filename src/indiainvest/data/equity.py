@@ -88,16 +88,30 @@ def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
     """Adjusted daily closing prices, one column per ticker (Yahoo symbols)."""
     import yfinance as yf
 
-    data = yf.download(tickers, period=f"{years}y", auto_adjust=True,
-                       progress=False, group_by="column", threads=True)
-    if data.empty:
-        return pd.DataFrame()
-    close = data["Close"] if isinstance(data.columns, pd.MultiIndex) else data[["Close"]]
-    if isinstance(close, pd.Series):
-        close = close.to_frame(tickers[0])
-    if list(close.columns) == ["Close"]:
-        close.columns = tickers[:1]
-    close.index = pd.to_datetime(close.index).tz_localize(None)
+    def download(tks: list[str]) -> pd.DataFrame:
+        # threads=False: yfinance's shared cache file can lock under threaded downloads.
+        data = yf.download(tks, period=f"{years}y", auto_adjust=True,
+                           progress=False, group_by="column", threads=False)
+        if data.empty:
+            return pd.DataFrame()
+        close = data["Close"] if isinstance(data.columns, pd.MultiIndex) else data[["Close"]]
+        if isinstance(close, pd.Series):
+            close = close.to_frame(tks[0])
+        if list(close.columns) == ["Close"]:
+            close.columns = tks[:1]
+        close.index = pd.to_datetime(close.index).tz_localize(None)
+        return close
+
+    close = download(tickers)
+    missing = [t for t in tickers if t not in close or close[t].dropna().empty]
+    if missing:                      # one retry for anything that came back empty
+        time.sleep(2)
+        retry = download(missing)
+        for t in missing:
+            if t in retry and not retry[t].dropna().empty:
+                close[t] = retry[t]
+    if close.empty:
+        return close
     return close.sort_index().dropna(how="all")
 
 
