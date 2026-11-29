@@ -91,6 +91,10 @@ def test_normalise_fundamentals_units():
     assert row["dividend_yield"] == 0.012
     assert row["pe"] == 25.0
     assert row["pb"] is None
+    est = equity.normalise_fundamentals({"currentPrice": 100.0, "impliedSharesOutstanding": 5e7})
+    assert est["market_cap"] == 5e9 and est["market_cap_estimated"] is True
+    given = equity.normalise_fundamentals({"currentPrice": 100.0, "marketCap": 7e9, "sharesOutstanding": 5e7})
+    assert given["market_cap"] == 7e9 and given["market_cap_estimated"] is False
 
 
 NEW_FORMAT_SAMPLE = """Scheme Code;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date

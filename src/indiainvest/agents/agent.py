@@ -156,6 +156,7 @@ class Team:
         self.skills = load_skills(skills_dir)
         self.book = SourceBook()
         self.events: list[Event] = []
+        self.tool_log: list[tuple[str, dict, str]] = []   # every tool call and what the model saw
         self.tokens = [0, 0]
 
     # -- helpers
@@ -191,6 +192,7 @@ class Team:
                     self._emit("tool", who, f"{call.name}({json.dumps(call.args, ensure_ascii=False)})")
                     res: ToolResult = run_tool(call.name, call.args)
                     out = to_text(res, self.book.add(res.sources))
+                    self.tool_log.append((call.name, call.args, out))
                 else:
                     out = json.dumps({"error": f"Tool {call.name} is not available to you."})
                 results.append((call.id, out))

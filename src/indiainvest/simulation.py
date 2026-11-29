@@ -112,8 +112,12 @@ def company_snapshot(s: Sim, symbol: str = "RELIANCE") -> None:
     s.check("quote and profile prices agree (±5%)", close(q["last_close"], f.get("price"), 0.05),
             f"quote ₹{price:.1f} vs profile ₹{_num(f.get('price'))}")
     mcap, shares = _num(f.get("market_cap_crore_inr")), _num(f.get("shares_outstanding_crore"))
-    s.check("market cap ≈ price × shares (±10%)", mcap and shares and close(mcap, price * shares, 0.10),
-            f"₹{mcap:,.0f} cr vs ₹{(price or 0) * (shares or 0):,.0f} cr" if mcap and shares else "missing")
+    s.check("market cap available", mcap is not None,
+            f"₹{mcap:,.0f} cr" + (" (computed from price × shares)" if f.get("market_cap_note") else "")
+            if mcap else "neither market cap nor share count supplied")
+    if mcap and shares and not f.get("market_cap_note"):
+        s.check("market cap ≈ price × shares (±10%)", close(mcap, price * shares, 0.10),
+                f"₹{mcap:,.0f} cr vs ₹{price * shares:,.0f} cr")
     pe = _num(f.get("pe"))
     s.check("P/E is blank or positive", pe is None or pe > 0, f"P/E {pe}")
     rows = _records(p["peers"])

@@ -49,6 +49,7 @@ FUNDAMENTAL_FIELDS = {
     "fiftyTwoWeekLow": "low_52w",
     "bookValue": "book_value",
     "trailingEps": "eps",
+    "sharesOutstanding": "shares_outstanding",
 }
 
 
@@ -102,6 +103,14 @@ def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
 
 def normalise_fundamentals(info: dict) -> dict:
     row = {new: info.get(old) for old, new in FUNDAMENTAL_FIELDS.items()}
+    if row.get("shares_outstanding") is None:
+        row["shares_outstanding"] = info.get("impliedSharesOutstanding")
+    # Yahoo sometimes omits market cap (e.g. RELIANCE, TCS); derive it from price × shares.
+    row["market_cap_estimated"] = False
+    price = row.get("price") or info.get("regularMarketPrice") or info.get("previousClose")
+    if row.get("market_cap") is None and price and row.get("shares_outstanding"):
+        row["market_cap"] = price * row["shares_outstanding"]
+        row["market_cap_estimated"] = True
     # Yahoo reports debt/equity as a percentage (e.g. 45.2 = 0.452x).
     if row.get("debt_to_equity") is not None:
         row["debt_to_equity"] = row["debt_to_equity"] / 100.0
@@ -127,5 +136,5 @@ def fetch_fundamentals(symbols: list[str], pause: float = 0.3) -> pd.DataFrame:
         row["symbol"] = sym.replace(".NS", "").replace(".BO", "")
         rows.append(row)
         time.sleep(pause)
-    cols = ["symbol"] + list(FUNDAMENTAL_FIELDS.values())
+    cols = ["symbol"] + list(FUNDAMENTAL_FIELDS.values()) + ["market_cap_estimated"]
     return pd.DataFrame(rows)[cols]

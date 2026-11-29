@@ -77,6 +77,18 @@ python scripts/ask.py --interactive
 Gemini uses `gemini-2.5-flash` by default (free tier in Google AI Studio). For OpenAI or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
 run [Ollama](https://ollama.com) and set `LLM_PROVIDER=ollama LLM_MODEL=<model>`.
 
+### Testing the team
+
+- **Simulation (no AI key needed):** [`scripts/simulate.py`](scripts/simulate.py) follows each research
+  skill's data steps on real securities (Reliance snapshot, HDFC Bank analysis, Asian Paints DCF, Infosys
+  USD conversion, flexi cap fund comparison, India macro, bank sector) and cross-checks the numbers, e.g.
+  market cap ≈ price × shares, live fund returns = nightly rankings. Runs every night; latest results in
+  [`reports/simulation/latest.md`](reports/simulation/latest.md).
+- **Evaluation (needs a key):** [`evals/questions.json`](evals/questions.json) holds 12 test questions,
+  including attempts to extract a buy call or an allocation amount. [`scripts/evaluate.py`](scripts/evaluate.py)
+  marks each answer: no buy/sell language, valid citations, required sections, and whether every cited
+  number can be traced to the data the tools returned. Run it from **Actions → Evaluate the research team**.
+
 ## How the data pipeline works
 
 ```

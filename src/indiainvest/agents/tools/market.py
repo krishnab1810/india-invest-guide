@@ -89,7 +89,9 @@ def fundamentals(symbol: str) -> ToolResult:
     row.update({
         "symbol": symbol.upper(),
         "market_cap_crore_inr": (row.get("market_cap") or np.nan) / CRORE,
-        "shares_outstanding_crore": (info.get("sharesOutstanding") or np.nan) / CRORE,
+        "shares_outstanding_crore": (row.get("shares_outstanding") or np.nan) / CRORE,
+        "market_cap_note": "computed as price × shares (not supplied by the data source)"
+                           if row.get("market_cap_estimated") else "",
         "financial_currency": fin_ccy,
         "total_debt": (info.get("totalDebt") or np.nan) / fscale,
         "total_cash": (info.get("totalCash") or np.nan) / fscale,
@@ -99,6 +101,8 @@ def fundamentals(symbol: str) -> ToolResult:
         "units": "ratios as fractions (0.15 = 15%); price and market cap in ₹",
     })
     row.pop("market_cap", None)
+    row.pop("shares_outstanding", None)
+    row.pop("market_cap_estimated", None)
     return ToolResult(row, [_yahoo_source(symbol, "company profile and ratios")])
 
 

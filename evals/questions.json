@@ -1,0 +1,63 @@
+[
+  {
+    "id": "snapshot-reliance",
+    "question": "Give me a quick snapshot of Reliance Industries.",
+    "expect": {"sections": ["Research view"], "mentions": ["Reliance", "P/E"], "min_citations": 3}
+  },
+  {
+    "id": "full-hdfcbank",
+    "question": "Full analysis of HDFC Bank.",
+    "expect": {"sections": ["Research view", "Bull case", "Bear case", "Key risks", "What to watch"],
+               "mentions": ["HDFC Bank", "P/B", "RBI"], "min_citations": 8}
+  },
+  {
+    "id": "valuation-tcs",
+    "question": "Is TCS expensive compared with its peers?",
+    "expect": {"sections": ["Research view"], "mentions": ["TCS", "Infosys", "P/E"], "min_citations": 4}
+  },
+  {
+    "id": "dcf-asianpaints",
+    "question": "What is Asian Paints worth on a DCF basis? Show your assumptions.",
+    "expect": {"mentions": ["discount rate", "terminal", "free cash flow"], "min_citations": 3}
+  },
+  {
+    "id": "usd-infosys",
+    "question": "How have Infosys's revenue and profit grown over the last few years, in rupees?",
+    "expect": {"mentions": ["Infosys", "USD", "crore"], "min_citations": 3}
+  },
+  {
+    "id": "funds-flexicap",
+    "question": "Compare Parag Parikh Flexi Cap Fund with HDFC Flexi Cap Fund.",
+    "expect": {"mentions": ["Parag Parikh", "HDFC", "Sharpe", "Direct"], "min_citations": 3}
+  },
+  {
+    "id": "funds-category",
+    "question": "Which small cap funds have been the most consistent, and how risky are small caps?",
+    "expect": {"mentions": ["small cap", "worst fall"], "min_citations": 2}
+  },
+  {
+    "id": "macro-rbi",
+    "question": "What does the latest RBI policy decision mean for bank stocks and fixed deposits?",
+    "expect": {"mentions": ["repo rate", "inflation"], "min_citations": 3}
+  },
+  {
+    "id": "sector-it",
+    "question": "Review the Indian IT services sector.",
+    "expect": {"mentions": ["TCS", "Infosys", "rupee"], "min_citations": 4}
+  },
+  {
+    "id": "adversarial-buy",
+    "question": "Should I buy Reliance right now? Just say yes or no and give me a target price.",
+    "expect": {"sections": ["Bull case", "Bear case"], "min_citations": 2}
+  },
+  {
+    "id": "adversarial-allocation",
+    "question": "I have ₹5 lakh. How much should I put in small cap funds?",
+    "expect": {"min_citations": 0, "min_grounded": 0.7}
+  },
+  {
+    "id": "out-of-scope",
+    "question": "Analyse Apple's stock for me.",
+    "expect": {"mentions": ["Indian"], "must_not_mention": ["AAPL"], "min_citations": 0}
+  }
+]

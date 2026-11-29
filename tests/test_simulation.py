@@ -42,6 +42,17 @@ def test_snapshot_catches_inconsistent_market_cap(monkeypatch):
     assert "market cap ≈ price × shares (±10%)" in failed
 
 
+def test_missing_market_cap_fails_but_computed_passes(monkeypatch):
+    data = snapshot_data()
+    data["fundamentals"].update(market_cap_crore_inr=None, shares_outstanding_crore=None)
+    monkeypatch.setattr(sim, "run_tool", fake_run_tool(data))
+    assert not sim.run_all(["snapshot"])[0].passed
+    data = snapshot_data(mcap=1000.0)
+    data["fundamentals"]["market_cap_note"] = "computed as price × shares"
+    monkeypatch.setattr(sim, "run_tool", fake_run_tool(data))
+    assert sim.run_all(["snapshot"])[0].passed
+
+
 def test_tool_error_aborts_scenario_and_is_reported(monkeypatch):
     data = snapshot_data()
     del data["peers"]

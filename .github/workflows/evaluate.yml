@@ -1,0 +1,56 @@
+name: Evaluate the research team
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Question ids to run, space-separated (blank = all 12; each costs AI tokens)"
+        required: false
+        type: string
+      provider:
+        description: "AI provider (auto = whichever key is saved)"
+        required: false
+        default: auto
+        type: choice
+        options: [auto, anthropic, openai, google, openrouter]
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ONLY: ${{ inputs.only }}
+      PROVIDER: ${{ inputs.provider }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run and mark questions
+        id: eval
+        continue-on-error: true
+        run: |
+          ARGS=()
+          if [ "$PROVIDER" != "auto" ]; then ARGS+=(--provider "$PROVIDER"); fi
+          if [ -n "$ONLY" ]; then read -ra IDS <<< "$ONLY"; ARGS+=(--only "${IDS[@]}"); fi
+          python scripts/evaluate.py "${ARGS[@]}"
+      - name: Show results on the run page
+        run: cat reports/evals/$(TZ=Asia/Kolkata date +%Y-%m-%d).md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/evals
+          git diff --cached --quiet && exit 0
+          git commit -m "Evaluation results: $(TZ=Asia/Kolkata date +'%d %b %Y')"
+          git pull --rebase
+          git push
