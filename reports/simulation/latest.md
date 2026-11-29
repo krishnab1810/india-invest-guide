@@ -1,6 +1,6 @@
 # Research simulation
 
-_Run 29 Nov 2026, 17:09 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 29 Nov 2026, 17:11 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
 **8 of 8 scenarios passed.**
 
@@ -26,6 +26,7 @@ Quote, profile, peers and news for one company.
 - ✅ P/E is blank or positive: P/E 22.7851
 - ✅ peer table includes the company: 4 rows
 - ✅ news found: 12 headlines
+- ✅ ownership data present: 0.51862997
 
 <details><summary>Key numbers</summary>
 
@@ -36,6 +37,8 @@ Quote, profile, peers and news for one company.
   "market_cap_crore": 1870999.53,
   "sector": "Energy",
   "peers": 4,
+  "held_by_promoters_insiders": 0.51863,
+  "held_by_institutions": 0.28528,
   "pe_vs_peers": "more expensive than peers"
 }
 ```
@@ -52,7 +55,7 @@ Statements, performance, technicals and macro for a bank.
 - ✅ statement currency stated: INR
 - ✅ beta in a plausible range (0–3): 1.0793383386658586
 - ✅ 5-year history available
-- ✅ RSI between 0 and 100: 70.98587828675849
+- ✅ RSI between 0 and 100: 70.9858782867585
 - ✅ USD/INR plausible (60–130): 92.98999786376953
 - ✅ RBI repo rate plausible (2–10%): 0.055
 
