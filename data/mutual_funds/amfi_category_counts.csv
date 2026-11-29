@@ -217,10 +217,11 @@ Open Ended,Hybrid Scheme,Arbitrage Fund,Direct,Other,1
 Open Ended,Hybrid Scheme,Arbitrage Fund,Regular,Growth,38
 Open Ended,Hybrid Scheme,Arbitrage Fund,Regular,IDCW,49
 Open Ended,Hybrid Scheme,Arbitrage Fund,Regular,Other,21
-Open Ended,Hybrid Scheme,Balanced Advantage Fund/ Dynamic Asset Allocation,Direct,Growth,16
-Open Ended,Hybrid Scheme,Balanced Advantage Fund/ Dynamic Asset Allocation,Direct,IDCW,17
-Open Ended,Hybrid Scheme,Balanced Advantage Fund/ Dynamic Asset Allocation,Regular,Growth,16
-Open Ended,Hybrid Scheme,Balanced Advantage Fund/ Dynamic Asset Allocation,Regular,IDCW,17
+Open Ended,Hybrid Scheme,Balanced Advantage / Dynamic Asset Allocation,Direct,Growth,38
+Open Ended,Hybrid Scheme,Balanced Advantage / Dynamic Asset Allocation,Direct,IDCW,41
+Open Ended,Hybrid Scheme,Balanced Advantage / Dynamic Asset Allocation,Regular,Growth,38
+Open Ended,Hybrid Scheme,Balanced Advantage / Dynamic Asset Allocation,Regular,IDCW,41
+Open Ended,Hybrid Scheme,Balanced Advantage / Dynamic Asset Allocation,Regular,Other,2
 Open Ended,Hybrid Scheme,Balanced Hybrid Fund,Direct,Growth,4
 Open Ended,Hybrid Scheme,Balanced Hybrid Fund,Direct,IDCW,4
 Open Ended,Hybrid Scheme,Balanced Hybrid Fund,Regular,Growth,4
@@ -232,31 +233,18 @@ Open Ended,Hybrid Scheme,Conservative Hybrid Fund,Direct,Other,5
 Open Ended,Hybrid Scheme,Conservative Hybrid Fund,Regular,Growth,21
 Open Ended,Hybrid Scheme,Conservative Hybrid Fund,Regular,IDCW,45
 Open Ended,Hybrid Scheme,Conservative Hybrid Fund,Regular,Other,14
-Open Ended,Hybrid Scheme,Dynamic Asset Allocation or Balanced Advantage,Direct,Growth,22
-Open Ended,Hybrid Scheme,Dynamic Asset Allocation or Balanced Advantage,Direct,IDCW,24
-Open Ended,Hybrid Scheme,Dynamic Asset Allocation or Balanced Advantage,Regular,Growth,22
-Open Ended,Hybrid Scheme,Dynamic Asset Allocation or Balanced Advantage,Regular,IDCW,24
-Open Ended,Hybrid Scheme,Dynamic Asset Allocation or Balanced Advantage,Regular,Other,2
-Open Ended,Hybrid Scheme,Equity Savings,Direct,Growth,18
-Open Ended,Hybrid Scheme,Equity Savings,Direct,IDCW,42
+Open Ended,Hybrid Scheme,Equity Savings,Direct,Growth,27
+Open Ended,Hybrid Scheme,Equity Savings,Direct,IDCW,55
 Open Ended,Hybrid Scheme,Equity Savings,Direct,Other,1
-Open Ended,Hybrid Scheme,Equity Savings,Regular,Growth,18
-Open Ended,Hybrid Scheme,Equity Savings,Regular,IDCW,42
+Open Ended,Hybrid Scheme,Equity Savings,Regular,Growth,27
+Open Ended,Hybrid Scheme,Equity Savings,Regular,IDCW,55
 Open Ended,Hybrid Scheme,Equity Savings,Regular,Other,10
-Open Ended,Hybrid Scheme,Equity Savings Fund,Direct,Growth,9
-Open Ended,Hybrid Scheme,Equity Savings Fund,Direct,IDCW,13
-Open Ended,Hybrid Scheme,Equity Savings Fund,Regular,Growth,9
-Open Ended,Hybrid Scheme,Equity Savings Fund,Regular,IDCW,13
-Open Ended,Hybrid Scheme,Multi Asset Allocation,Direct,Growth,19
-Open Ended,Hybrid Scheme,Multi Asset Allocation,Direct,IDCW,22
-Open Ended,Hybrid Scheme,Multi Asset Allocation,Regular,Growth,19
-Open Ended,Hybrid Scheme,Multi Asset Allocation,Regular,IDCW,22
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Direct,Growth,18
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Direct,IDCW,15
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Direct,Other,1
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Regular,Growth,18
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Regular,IDCW,15
-Open Ended,Hybrid Scheme,Multi Asset Allocation Fund,Regular,Other,3
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Direct,Growth,37
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Direct,IDCW,37
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Direct,Other,1
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Regular,Growth,37
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Regular,IDCW,37
+Open Ended,Hybrid Scheme,Multi Asset Allocation,Regular,Other,3
 Open Ended,Income,Income,Direct,Growth,7
 Open Ended,Income,Income,Direct,IDCW,3
 Open Ended,Income,Income,Regular,Growth,7
@@ -267,11 +255,11 @@ Open Ended,Income/Debt Oriented Scheme,10-year Constant Maturity Gilt Fund,Direc
 Open Ended,Income/Debt Oriented Scheme,10-year Constant Maturity Gilt Fund,Regular,Growth,5
 Open Ended,Income/Debt Oriented Scheme,10-year Constant Maturity Gilt Fund,Regular,IDCW,13
 Open Ended,Income/Debt Oriented Scheme,10-year Constant Maturity Gilt Fund,Regular,Other,6
-Open Ended,Income/Debt Oriented Scheme,Banking and PSU Debt Fund,Direct,Growth,17
-Open Ended,Income/Debt Oriented Scheme,Banking and PSU Debt Fund,Direct,IDCW,55
-Open Ended,Income/Debt Oriented Scheme,Banking and PSU Debt Fund,Regular,Growth,18
-Open Ended,Income/Debt Oriented Scheme,Banking and PSU Debt Fund,Regular,IDCW,61
-Open Ended,Income/Debt Oriented Scheme,Banking and PSU Debt Fund,Regular,Other,7
+Open Ended,Income/Debt Oriented Scheme,Banking and PSU Fund,Direct,Growth,17
+Open Ended,Income/Debt Oriented Scheme,Banking and PSU Fund,Direct,IDCW,55
+Open Ended,Income/Debt Oriented Scheme,Banking and PSU Fund,Regular,Growth,18
+Open Ended,Income/Debt Oriented Scheme,Banking and PSU Fund,Regular,IDCW,61
+Open Ended,Income/Debt Oriented Scheme,Banking and PSU Fund,Regular,Other,7
 Open Ended,Income/Debt Oriented Scheme,Corporate Bond Fund,Direct,Growth,9
 Open Ended,Income/Debt Oriented Scheme,Corporate Bond Fund,Direct,IDCW,26
 Open Ended,Income/Debt Oriented Scheme,Corporate Bond Fund,Regular,Growth,10
@@ -281,17 +269,17 @@ Open Ended,Income/Debt Oriented Scheme,Credit Risk Fund,Direct,Growth,5
 Open Ended,Income/Debt Oriented Scheme,Credit Risk Fund,Direct,IDCW,13
 Open Ended,Income/Debt Oriented Scheme,Credit Risk Fund,Regular,Growth,5
 Open Ended,Income/Debt Oriented Scheme,Credit Risk Fund,Regular,IDCW,14
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Direct,Growth,21
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Direct,IDCW,52
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Direct,Other,5
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Regular,Growth,23
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Regular,IDCW,53
-Open Ended,Income/Debt Oriented Scheme,Dynamic Term Fund,Regular,Other,21
-Open Ended,Income/Debt Oriented Scheme,Floating Interest Rates Fund,Direct,Growth,12
-Open Ended,Income/Debt Oriented Scheme,Floating Interest Rates Fund,Direct,IDCW,38
-Open Ended,Income/Debt Oriented Scheme,Floating Interest Rates Fund,Regular,Growth,12
-Open Ended,Income/Debt Oriented Scheme,Floating Interest Rates Fund,Regular,IDCW,38
-Open Ended,Income/Debt Oriented Scheme,Floating Interest Rates Fund,Regular,Other,19
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Direct,Growth,21
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Direct,IDCW,52
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Direct,Other,5
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Regular,Growth,23
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Regular,IDCW,53
+Open Ended,Income/Debt Oriented Scheme,Dynamic Bond,Regular,Other,21
+Open Ended,Income/Debt Oriented Scheme,Floater Fund,Direct,Growth,12
+Open Ended,Income/Debt Oriented Scheme,Floater Fund,Direct,IDCW,38
+Open Ended,Income/Debt Oriented Scheme,Floater Fund,Regular,Growth,12
+Open Ended,Income/Debt Oriented Scheme,Floater Fund,Regular,IDCW,38
+Open Ended,Income/Debt Oriented Scheme,Floater Fund,Regular,Other,19
 Open Ended,Income/Debt Oriented Scheme,Gilt Fund,Direct,Growth,12
 Open Ended,Income/Debt Oriented Scheme,Gilt Fund,Direct,IDCW,19
 Open Ended,Income/Debt Oriented Scheme,Gilt Fund,Direct,Other,1
@@ -304,21 +292,21 @@ Open Ended,Income/Debt Oriented Scheme,Liquid Fund,Direct,Other,9
 Open Ended,Income/Debt Oriented Scheme,Liquid Fund,Regular,Growth,26
 Open Ended,Income/Debt Oriented Scheme,Liquid Fund,Regular,IDCW,64
 Open Ended,Income/Debt Oriented Scheme,Liquid Fund,Regular,Other,18
-Open Ended,Income/Debt Oriented Scheme,Long Term Fund,Direct,Growth,11
-Open Ended,Income/Debt Oriented Scheme,Long Term Fund,Direct,IDCW,21
-Open Ended,Income/Debt Oriented Scheme,Long Term Fund,Regular,Growth,11
-Open Ended,Income/Debt Oriented Scheme,Long Term Fund,Regular,IDCW,21
-Open Ended,Income/Debt Oriented Scheme,Long Term Fund,Regular,Other,6
-Open Ended,Income/Debt Oriented Scheme,Medium Term Fund,Direct,Growth,14
-Open Ended,Income/Debt Oriented Scheme,Medium Term Fund,Direct,IDCW,37
-Open Ended,Income/Debt Oriented Scheme,Medium Term Fund,Regular,Growth,15
-Open Ended,Income/Debt Oriented Scheme,Medium Term Fund,Regular,IDCW,40
-Open Ended,Income/Debt Oriented Scheme,Medium Term Fund,Regular,Other,11
-Open Ended,Income/Debt Oriented Scheme,Medium to Long Term Fund,Direct,Growth,13
-Open Ended,Income/Debt Oriented Scheme,Medium to Long Term Fund,Direct,IDCW,31
-Open Ended,Income/Debt Oriented Scheme,Medium to Long Term Fund,Regular,Growth,14
-Open Ended,Income/Debt Oriented Scheme,Medium to Long Term Fund,Regular,IDCW,33
-Open Ended,Income/Debt Oriented Scheme,Medium to Long Term Fund,Regular,Other,7
+Open Ended,Income/Debt Oriented Scheme,Long Duration Fund,Direct,Growth,11
+Open Ended,Income/Debt Oriented Scheme,Long Duration Fund,Direct,IDCW,21
+Open Ended,Income/Debt Oriented Scheme,Long Duration Fund,Regular,Growth,11
+Open Ended,Income/Debt Oriented Scheme,Long Duration Fund,Regular,IDCW,21
+Open Ended,Income/Debt Oriented Scheme,Long Duration Fund,Regular,Other,6
+Open Ended,Income/Debt Oriented Scheme,Medium Duration Fund,Direct,Growth,14
+Open Ended,Income/Debt Oriented Scheme,Medium Duration Fund,Direct,IDCW,37
+Open Ended,Income/Debt Oriented Scheme,Medium Duration Fund,Regular,Growth,15
+Open Ended,Income/Debt Oriented Scheme,Medium Duration Fund,Regular,IDCW,40
+Open Ended,Income/Debt Oriented Scheme,Medium Duration Fund,Regular,Other,11
+Open Ended,Income/Debt Oriented Scheme,Medium to Long Duration Fund,Direct,Growth,13
+Open Ended,Income/Debt Oriented Scheme,Medium to Long Duration Fund,Direct,IDCW,31
+Open Ended,Income/Debt Oriented Scheme,Medium to Long Duration Fund,Regular,Growth,14
+Open Ended,Income/Debt Oriented Scheme,Medium to Long Duration Fund,Regular,IDCW,33
+Open Ended,Income/Debt Oriented Scheme,Medium to Long Duration Fund,Regular,Other,7
 Open Ended,Income/Debt Oriented Scheme,Money Market Fund,Direct,Growth,13
 Open Ended,Income/Debt Oriented Scheme,Money Market Fund,Direct,IDCW,31
 Open Ended,Income/Debt Oriented Scheme,Money Market Fund,Direct,Other,1
@@ -335,17 +323,17 @@ Open Ended,Income/Debt Oriented Scheme,Sectoral Fund,Direct,Growth,3
 Open Ended,Income/Debt Oriented Scheme,Sectoral Fund,Direct,IDCW,3
 Open Ended,Income/Debt Oriented Scheme,Sectoral Fund,Regular,Growth,3
 Open Ended,Income/Debt Oriented Scheme,Sectoral Fund,Regular,IDCW,3
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Direct,Growth,22
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Direct,IDCW,51
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Direct,Other,7
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Regular,Growth,28
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Regular,IDCW,69
-Open Ended,Income/Debt Oriented Scheme,Short Term Fund,Regular,Other,25
-Open Ended,Income/Debt Oriented Scheme,Ultra Short Term Fund,Direct,Growth,23
-Open Ended,Income/Debt Oriented Scheme,Ultra Short Term Fund,Direct,IDCW,76
-Open Ended,Income/Debt Oriented Scheme,Ultra Short Term Fund,Regular,Growth,24
-Open Ended,Income/Debt Oriented Scheme,Ultra Short Term Fund,Regular,IDCW,75
-Open Ended,Income/Debt Oriented Scheme,Ultra Short Term Fund,Regular,Other,26
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Direct,Growth,22
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Direct,IDCW,51
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Direct,Other,7
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Regular,Growth,28
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Regular,IDCW,69
+Open Ended,Income/Debt Oriented Scheme,Short Duration Fund,Regular,Other,25
+Open Ended,Income/Debt Oriented Scheme,Ultra Short Duration Fund,Direct,Growth,23
+Open Ended,Income/Debt Oriented Scheme,Ultra Short Duration Fund,Direct,IDCW,76
+Open Ended,Income/Debt Oriented Scheme,Ultra Short Duration Fund,Regular,Growth,24
+Open Ended,Income/Debt Oriented Scheme,Ultra Short Duration Fund,Regular,IDCW,75
+Open Ended,Income/Debt Oriented Scheme,Ultra Short Duration Fund,Regular,Other,26
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Direct,Growth,25
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Direct,IDCW,83
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Direct,Other,1

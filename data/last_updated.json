@@ -1,10 +1,12 @@
 {
-  "updated_at": "29 Nov 2026, 15:07 IST",
+  "updated_at": "29 Nov 2026, 16:58 IST",
   "status": {
     "nifty50_list": "ok",
     "equity_prices": "ok",
     "fundamentals": "ok",
     "amfi_master": "ok",
-    "nav_history": "ok"
+    "nav_history": "1 funds failed to download",
+    "commodities": "ok",
+    "bonds": "failed (RuntimeError)"
   }
 }
