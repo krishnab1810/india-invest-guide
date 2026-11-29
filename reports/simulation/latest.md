@@ -1,12 +1,12 @@
 # Research simulation
 
-_Run 29 Nov 2026, 16:37 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 29 Nov 2026, 16:38 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
-**6 of 7 scenarios passed.**
+**7 of 7 scenarios passed.**
 
 | Scenario | Skill | Result | Tool calls | Checks passed | Warnings |
 |---|---|---|---|---|---|
-| Company snapshot: Reliance | company-snapshot | FAIL | 4 | 4/5 | 0 |
+| Company snapshot: Reliance | company-snapshot | pass | 4 | 5/5 | 0 |
 | Full analysis data: HDFC Bank | full-analysis | pass | 9 | 10/10 | 0 |
 | DCF valuation: Asian Paints | dcf-valuation | pass | 5 | 5/5 | 0 |
 | USD reporter: Infosys | full-analysis | pass | 3 | 4/4 | 0 |
@@ -20,7 +20,7 @@ Quote, profile, peers and news for one company.
 
 - ✅ price is positive: ₹1382.5999755859375
 - ✅ quote and profile prices agree (±5%): quote ₹1382.6 vs profile ₹1382.6
-- ❌ market cap available: neither market cap nor share count supplied
+- ✅ market cap available: ₹1,871,000 cr (computed from price × shares)
 - ✅ P/E is blank or positive: P/E 22.7851
 - ✅ peer table includes the company: 4 rows
 - ✅ news found: 12 headlines
@@ -31,7 +31,7 @@ Quote, profile, peers and news for one company.
 {
   "price": 1382.599976,
   "pe": 22.7851,
-  "market_cap_crore": null,
+  "market_cap_crore": 1870999.67,
   "sector": "Energy",
   "peers": 4,
   "pe_vs_peers": "more expensive than peers"
@@ -48,7 +48,7 @@ Statements, performance, technicals and macro for a bank.
 - ✅ balance sheet available: 4
 - ✅ latest net income present: 70479.34
 - ✅ statement currency stated: INR
-- ✅ beta in a plausible range (0–3): 1.0793383699138877
+- ✅ beta in a plausible range (0–3): 1.0793382182322169
 - ✅ 5-year history available
 - ✅ RSI between 0 and 100: 70.98587828675849
 - ✅ USD/INR plausible (60–130): 92.98999786376953
