@@ -191,3 +191,18 @@ a.block strong { color: var(--lavender); text-decoration: underline; text-underl
 .stat .s { display: block; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.4; }
 @media (min-width: 900px) { .cols.three { grid-template-columns: repeat(3, 1fr); } }
 td.wrapcell { white-space: normal; min-width: 12rem; max-width: 20rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+/* Site-wide search */
+.site-head .wrap { position: relative; }
+.search { position: relative; margin-left: auto; flex: 0 1 22rem; min-width: 12rem; }
+.search input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper, #fff); color: var(--ink); }
+.search input:focus { outline: 2px solid var(--marigold); outline-offset: 1px; }
+.search .results { position: absolute; z-index: 20; right: 0; left: auto; width: min(26rem, 92vw); top: calc(100% + 4px); max-height: 70vh; overflow-y: auto; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(28, 35, 64, 0.15); }
+.search ul { list-style: none; margin: 0; padding: 0.25rem; }
+.search li a { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 0.5rem; padding: 0.4rem 0.5rem; border-radius: 5px; text-decoration: none; color: var(--ink); }
+.search li[aria-selected] a, .search li a:hover { background: #efecf7; }
+.search .kind { grid-row: span 2; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--lavender); font-weight: 600; padding-top: 0.2rem; }
+.search .t { font-weight: 600; }
+.search .s { font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search .none { margin: 0; padding: 0.7rem 0.8rem; color: var(--ink-soft); }
+@media (max-width: 700px) { .search { flex-basis: 100%; margin-left: 0; } .search .results { width: 100%; } }

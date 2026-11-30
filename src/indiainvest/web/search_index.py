@@ -1,0 +1,87 @@
+"""Builds the site-wide search index (search.json) and sitemap.xml.
+
+Each entry is [kind, title, subtitle, url, keywords]. Stocks and funds are listed only when
+their detail page was built, so every search result opens a real page.
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+
+from indiainvest.analytics.explain import GLOSSARY
+
+SITE_URL = "https://krishnab1810.github.io/india-invest-guide/"
+
+# Pages and things people look for that have no detail page of their own.
+TOPICS = [
+    ("Commodity", "Gold", "Price in ₹ per 10 g, returns and risk", "commodities.html",
+     "gold bullion sona yellow metal gold etf gold bees"),
+    ("Commodity", "Silver", "Price in ₹ per kg, returns and risk", "commodities.html", "silver chandi"),
+    ("Commodity", "Crude oil (Brent)", "Price in ₹ per barrel", "commodities.html", "brent crude oil petrol"),
+    ("Commodity", "Rupee (USD/INR)", "Dollar-rupee exchange rate", "commodities.html",
+     "dollar usd inr currency forex exchange rate"),
+    ("Commodity", "Nippon India Gold BeES", "Gold ETF traded on the exchange", "commodities.html",
+     "gold etf goldbees"),
+    ("Bond", "India 10-year government bond", "Yield, history and what it means", "bonds.html",
+     "g-sec gsec yield government security 10y treasury"),
+    ("Bond", "3-month rate", "Short-term government rate", "bonds.html", "t-bill treasury bill short term rate"),
+    ("Bond", "Bond price calculator", "How a change in yield moves a bond's price", "bonds.html#bond-calc",
+     "bond calculator price yield coupon"),
+    ("Bond", "Bharat Bond ETF", "Target-maturity bond ETF", "bonds.html", "bharat bond etf target maturity"),
+    ("Bond", "Debt funds by category", "Liquid, short duration, gilt and more", "bonds.html",
+     "debt fund liquid gilt short duration corporate bond fund fd alternative"),
+    ("Market", "Nifty 50 and other indices", "Index levels and returns", "market.html",
+     "nifty sensex index bank nifty midcap smallcap"),
+    ("Market", "RBI repo rate and inflation", "Policy rate, inflation and growth", "market.html",
+     "rbi repo rate policy mpc inflation cpi gdp"),
+    ("Tool", "SIP calculator", "What a monthly investment could have grown to", "calculators.html",
+     "sip monthly investment calculator"),
+    ("Tool", "Lump-sum calculator", "What a one-time investment could have grown to", "calculators.html",
+     "lumpsum lump sum calculator"),
+    ("Tool", "Fund history (XIRR) calculator", "Replay a real fund's past NAVs", "calculators.html",
+     "xirr return calculator fund history"),
+    ("Page", "Research reports", "Reports written by the AI research team", "research.html", "ai report analysis"),
+    ("Page", "About and methodology", "Where the data comes from and how numbers are worked out", "about.html",
+     "method methodology sources disclaimer"),
+]
+
+
+def _text(v) -> str:
+    return v if isinstance(v, str) else ""
+
+
+def build_index(ctx: dict) -> list[list[str]]:
+    out: list[list[str]] = []
+    ratios = ctx["fund_ratios"]
+    names = {}
+    if not ratios.empty and "symbol" in ratios:
+        for _, r in ratios.iterrows():
+            names[r["symbol"]] = (_text(r.get("company")), _text(r.get("sector")))
+    for sym in sorted(ctx["stock_pages"]):
+        company, sector = names.get(sym, ("", ""))
+        out.append(["Stock", f"{company or sym} ({sym})", sector or "Share",
+                    f"stocks/{sym}.html", f"{sym} {company} {sector}".lower()])
+    funds = ctx["funds"]
+    if not funds.empty:
+        for _, r in funds.iterrows():
+            code = int(r["scheme_code"])
+            if code in ctx["fund_pages"]:
+                out.append(["Fund", _text(r["scheme_name"]),
+                            " · ".join(x for x in (_text(r.get("category")), _text(r.get("fund_house"))) if x),
+                            f"funds/{code}.html",
+                            f"{r['scheme_name']} {_text(r.get('fund_house'))} {_text(r.get('category'))}".lower()])
+    for kind, title, sub, url, kw in TOPICS:
+        out.append([kind, title, sub, url, kw])
+    for key, (title, text) in GLOSSARY.items():
+        out.append(["Term", title, text.split(". ")[0].rstrip(".") + ".", f"learn.html#{key}", key.replace("_", " ")])
+    return out
+
+
+def sitemap(urls: list[str]) -> str:
+    rows = "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>')
+
+
+def robots() -> str:
+    return f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
