@@ -36,7 +36,7 @@ NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "
        ("about.html", "About")]
 
 
-from indiainvest.web import commodities_bonds, detail  # noqa: E402
+from indiainvest.web import commodities_bonds, detail, search_index  # noqa: E402
 from indiainvest.web.charts import line_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -71,6 +71,9 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{up}index.html">India Invest <span>Guide</span></a>
 <nav aria-label="Main"><ul class="nav">{nav}</ul></nav>
+<form id="site-search" class="search" role="search" data-base="{up}" autocomplete="off">
+<input type="search" placeholder="Search stocks, funds, gold, bonds…  ( / )" aria-label="Search the whole site" aria-expanded="false" aria-controls="search-results">
+<div class="results" id="search-results" hidden></div></form>
 </div></header>
 <main><div class="wrap">
 {body}
@@ -80,6 +83,7 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <p>Data last updated {esc(updated)}. Source code and data on <a href="{REPO}">GitHub</a>.</p>
 </div></footer>
 <script src="{up}app.js"></script>
+<script src="{up}search.js"></script>
 </body>
 </html>
 """
@@ -670,7 +674,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js", "bonds.js"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "search.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
 
     status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
@@ -729,6 +733,11 @@ def main() -> int:
     for item in ctx["research"]:
         (OUT / "research" / f"{item['slug']}.html").write_text(
             page("research.html", item["title"], report_page(item), updated, depth=1), encoding="utf-8")
+    index = search_index.build_index(ctx)
+    (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    urls = sorted({e[3].split("#")[0] for e in index} | set(pages) | {f"research/{i['slug']}.html" for i in ctx["research"]})
+    (OUT / "sitemap.xml").write_text(search_index.sitemap(urls), encoding="utf-8")
+    (OUT / "robots.txt").write_text(search_index.robots(), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"Built {len(pages) + len(ctx['research'])} pages, {details} stock and fund pages "
           f"(data from {ctx['raw']['base'].name}) into {OUT}")
