@@ -4,7 +4,9 @@ description: Value an Indian stock against its sector peers on multiples (P/E, P
 ---
 
 1. `peers` for the company; add relevant non-Nifty peers via extra_symbols when the sector has few
-   Nifty 50 members (e.g. mid-cap competitors).
+   Nifty 50 members (e.g. mid-cap competitors). Check `peer_basis` in the result: if it is "sector" and
+   the note warns that peers are in different businesses (Reliance next to ONGC and Coal India), name the
+   real competitors yourself and call `peers` again with extra_symbols, or say the comparison is weak.
 2. Choose the right multiple and say why:
    - Banks, NBFCs, insurers: P/B with ROE (book value drives their earnings).
    - Most other companies: P/E, cross-checked with earnings yield (1/P/E) against the RBI repo rate

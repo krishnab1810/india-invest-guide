@@ -5,7 +5,8 @@ description: A quick one-page picture of one Indian listed company - business, p
 
 1. Confirm the NSE symbol with `quote`; note price, 1-year change and 52-week range.
 2. `fundamentals`: business summary, sector, market cap, P/E, P/B, ROE, margins, debt/equity.
-3. `peers`: where its P/E and P/B sit against sector peers.
+3. `peers`: where its P/E and P/B sit against peers. If the result warns the peers are weak, add true
+   competitors via extra_symbols or say the comparison is weak; never call it "fairly valued" on weak peers.
 4. `news_search` for the company (last 30 days): 3-5 most relevant headlines.
 5. No specialists needed unless the user asks for depth.
 

@@ -159,8 +159,8 @@ def market_strip(indices: pd.DataFrame, policy: dict) -> str:
 <dt>Next meeting</dt><dd>{esc(nice_date(rbi.get('next_meeting', '')))}</dd>
 </dl><p class="small muted">As of {esc(nice_date(policy.get('as_of', '')))}. <a href="{esc(rbi.get('source_url', ''))}">RBI source</a></p></div>"""
     return f"""<section class="panel"><div class="cols">
-<div><h3>Market indices</h3><table><thead><tr><th class="text">Index</th><th>Level</th><th>1 year</th>
-<th>3 years a year</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div><h3>Market indices</h3><div class="scroll"><table><thead><tr><th class="text">Index</th><th>Level</th><th>1 year</th>
+<th>3 years a year</th></tr></thead><tbody>{rows}</tbody></table></div></div>
 {rbi_block}</div></section>"""
 
 
@@ -585,6 +585,7 @@ securities only.</p>
 def report_page(item: dict) -> str:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "md_in_html", "sane_lists"])
     body = md.convert(item["text"])
+    body = body.replace("<table", '<div class="scroll"><table').replace("</table>", "</table></div>")   # wide tables scroll on phones
     return f'<article class="report prose">{body}</article><p><a href="../research.html">All research</a></p>'
 
 

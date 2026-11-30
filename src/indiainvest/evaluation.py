@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .agents import guardrail
+from .agents.agent import cited_ids
 
 NUM_RE = re.compile(r"(?<![\w.])[-−]?\d[\d,]*(?:\.\d+)?")
 CITE_RE = re.compile(r"\[(\d+)\]")
@@ -143,7 +144,7 @@ def grade(q: dict, answer: str, sources_md: str, tool_outputs: list[str], n_sour
     found = guardrail.find_violations(answer)
     g.checks["no buy/sell language"] = (not found, ", ".join(found))
 
-    cites = {int(n) for n in CITE_RE.findall(answer)}
+    cites = cited_ids(answer)
     min_c = exp.get("min_citations", 0)
     g.checks[f"at least {min_c} distinct citations"] = (len(cites) >= min_c, f"{len(cites)}")
     bad = sorted(n for n in cites if n < 1 or n > n_sources)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -50,8 +50,22 @@ def quote(symbol: str) -> ToolResult:
         "change_1y": metrics.total_return(s, 1),
         "high_52w": yr.max(), "low_52w": yr.min(),
         "pct_below_52w_high": last / yr.max() - 1,
+        "price_note": price_note(s.index[-1]),
     }
     return ToolResult(data, [_yahoo_source(symbol, "daily prices")])
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def price_note(price_date, now: datetime | None = None) -> str:
+    """Tell the writer whether the last price can be called a close. NSE closes at 3:30 pm IST."""
+    now = (now or datetime.now(IST)).astimezone(IST)
+    d = pd.Timestamp(price_date).date()
+    if d == now.date() and (now.hour, now.minute) < (16, 0):
+        return (f"This is the latest price on {d:%d %b %Y}; the market may still be open or the day's data "
+                "still updating, so do not call it a closing price. Say 'latest price'.")
+    return f"Closing price on {d:%d %b %Y}."
 
 
 @tool("performance", "Return and risk profile from price history: 1/3/5-year CAGR, volatility, Sharpe, "
@@ -151,6 +165,23 @@ def financial_statements(symbol: str, statement: str, period: str = "annual") ->
     return ToolResult(data, [_yahoo_source(symbol, f"{period} {statement} statement")])
 
 
+def _choose_peer_basis(df: pd.DataFrame, sym: str) -> tuple[pd.DataFrame, str, str]:
+    """Prefer peers from the same industry; a whole sector can mix very different businesses
+    (Yahoo files Reliance with ONGC and Coal India under 'Energy')."""
+    df = df.copy()
+    ind = df.loc[df["symbol"] == sym, "industry"] if "industry" in df else pd.Series(dtype=object)
+    mine = ind.iloc[0] if len(ind) and isinstance(ind.iloc[0], str) else None
+    same = df["industry"] == mine if mine else pd.Series(False, index=df.index)
+    if same.sum() >= 3:                                   # the stock plus at least two peers
+        df["sector"] = df["industry"].fillna(df["sector"])
+        return df[same], "industry", f"Peers are from the same industry ({mine})."
+    return df, "sector", (
+        f"WARNING: fewer than two peers share this stock's industry ({mine or 'unknown'}), so these are "
+        "same-sector companies in different businesses and the comparison is weak. Say so in the report, do "
+        "not draw a conclusion from the medians, or call `peers` again with extra_symbols for true "
+        "competitors.")
+
+
 @tool("peers", "Compare a stock's valuation and quality ratios with sector peers among Nifty 50 stocks, "
       "plus any extra symbols you name (useful for mid and small caps).",
       {"symbol": {"type": "string"},
@@ -169,12 +200,13 @@ def peers(symbol: str, extra_symbols: list[str] | None = None) -> ToolResult:
         base = pd.DataFrame()
     df = pd.concat([live, base[[c for c in live.columns if c in base.columns]]], ignore_index=True)
     df["sector"] = df["sector"].fillna(sector)
+    df, basis, note = _choose_peer_basis(df, sym)
     df = valuation.sector_relative(df, min_peers=2)
     cols = ["symbol", "company", "sector", "industry", "pe", "pb", "roe", "net_margin",
             "debt_to_equity", "revenue_growth", "pe_sector_median", "pe_label", "pb_label"]
     table = df[[c for c in cols if c in df.columns]]
-    return ToolResult({"sector": sector, "peers": table,
-                       "note": "Peer medians use only the stocks listed here."},
+    return ToolResult({"sector": sector, "peer_basis": basis, "peers": table,
+                       "note": "Peer medians use only the stocks listed here. " + note},
                       [_yahoo_source(sym, "peer ratios"),
                        Source("india-invest-guide: Nifty 50 fundamentals snapshot",
                               "https://github.com/krishnab1810/india-invest-guide/blob/main/data/equity/fundamentals.csv")])
