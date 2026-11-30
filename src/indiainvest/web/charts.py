@@ -48,7 +48,7 @@ def fmt_value(v: float, kind: str) -> str:
     if kind == "pct":
         return f"{v * 100:.1f}%"
     if kind == "rupee":
-        if abs(v) >= 1e4:
+        if abs(v) >= 1e5:
             return f"₹{v / 1e5:.2f}L"
         return f"₹{v:,.0f}"
     if kind == "index":

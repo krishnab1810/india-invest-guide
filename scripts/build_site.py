@@ -31,12 +31,12 @@ REPO = "https://github.com/krishnab1810/india-invest-guide"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
-       ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
+       ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
        ("learn.html", "Learn"),
        ("about.html", "About")]
 
 
-from indiainvest.web import detail  # noqa: E402
+from indiainvest.web import commodities_bonds, detail  # noqa: E402
 from indiainvest.web.charts import line_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -184,11 +184,15 @@ def research_list(items: list[dict], limit: int | None = None) -> str:
 def home(ctx) -> str:
     body = hero(ctx["cat"], ctx["funds"], ctx["indices"])
     body += market_strip(ctx["indices"], ctx["policy"])
-    body += """<h2>What's on this site</h2><div class="cols four">
+    body += """<h2>What's on this site</h2><div class="cols three">
 <div><h3><a href="funds.html">Mutual funds</a></h3><p>Every direct-plan equity, debt and hybrid fund in
 22 SEBI categories, ranked on returns, risk and consistency. Sort and search all of them.</p></div>
 <div><h3><a href="stocks.html">Stocks</a></h3><p>The Nifty 50 companies: how they have performed, how
 bumpy the ride was, and whether they are priced above or below their sector peers.</p></div>
+<div><h3><a href="commodities.html">Commodities</a></h3><p>Gold, silver and crude oil in rupees, the rupee itself and a
+gold ETF: year-by-year returns and how each has moved compared with shares.</p></div>
+<div><h3><a href="bonds.html">Bonds</a></h3><p>India's 10-year and 3-month rates, what rising yields do to bond
+prices and bond funds, and a calculator to try it yourself.</p></div>
 <div><h3><a href="research.html">Research</a></h3><p>Reports written by an AI research team that
 checks live data, cites every number and lays out the bull and bear case.</p></div>
 <div><h3><a href="learn.html">Learn</a></h3><p>Plain-English explanations of every number on the
@@ -372,7 +376,8 @@ def commodities_section(ctx) -> str:
 <th>3 years a year</th><th>5 years a year</th><th>Volatility</th><th>Worst fall</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p class="small muted">Gold, silver and crude are international prices converted at each day's USD/INR rate,
-before Indian import duty and GST, so shop prices are higher. The ETFs trade on NSE in rupees.</p>"""
+before Indian import duty and GST, so shop prices are higher. The ETFs trade on NSE in rupees.
+<a href="commodities.html">More on the commodities page</a>.</p>"""
 
 
 def bonds_section(ctx) -> str:
@@ -392,7 +397,8 @@ def bonds_section(ctx) -> str:
     return f"""<h2>Bond yields</h2>
 <div class="panel"><dl class="facts">{items}</dl>
 <p class="small muted">Monthly averages.{link} When yields rise, newly issued bonds pay more and the prices of
-existing bonds (and debt funds holding them) fall; when yields fall, the reverse.</p></div>"""
+existing bonds (and debt funds holding them) fall; when yields fall, the reverse.
+<a href="bonds.html">More on the bonds page</a>.</p></div>"""
 
 
 def link_fund(ctx, r) -> str:
@@ -664,7 +670,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
 
     status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
@@ -675,6 +681,8 @@ def main() -> int:
     yields = read_csv(DATA / "bonds" / "india_yields.csv")
     if not yields.empty:
         yields = yields.set_index(pd.to_datetime(yields.iloc[:, 0])).iloc[:, 1:]
+    yields_all = yields
+    if not yields.empty:
         yields = yields.loc[yields.index >= yields.index.max() - pd.DateOffset(years=5)]
     ctx = {
         "funds": read_csv(DATA / "mutual_funds" / "fund_metrics.csv"),
@@ -690,6 +698,7 @@ def main() -> int:
         "bonds": json.loads((DATA / "bonds" / "summary.json").read_text())
         if (DATA / "bonds" / "summary.json").exists() else {},
         "yields": yields,
+        "yields_all": yields_all,
         "raw": load_raw(),
         "fund_pages": set(),
         "stock_pages": set(),
@@ -700,14 +709,23 @@ def main() -> int:
         "index.html": ("Indian stocks and mutual funds, explained", home),
         "funds.html": ("Mutual funds", funds_page),
         "stocks.html": ("Stocks", stocks_page),
+        "commodities.html": ("Commodities", commodities_bonds.commodities_page),
+        "bonds.html": ("Bonds", commodities_bonds.bonds_page),
         "market.html": ("Market", market_page),
         "calculators.html": ("Calculators", calculators_page),
         "research.html": ("Research", research_page),
         "learn.html": ("Learn", learn_page),
         "about.html": ("About", about_page),
     }
+    descriptions = {
+        "commodities.html": "Gold, silver and crude oil in rupees, the rupee and a gold ETF: returns, risk, "
+                            "year-by-year performance and how they move with Indian shares.",
+        "bonds.html": "India's 10-year government bond yield and 3-month rate, how yields move bond prices, "
+                      "bond funds by category, and a bond price calculator.",
+    }
     for name, (title, fn) in pages.items():
-        (OUT / name).write_text(page(name, title, fn(ctx), updated), encoding="utf-8")
+        (OUT / name).write_text(page(name, title, fn(ctx), updated, description=descriptions.get(name, "")),
+                                encoding="utf-8")
     for item in ctx["research"]:
         (OUT / "research" / f"{item['slug']}.html").write_text(
             page("research.html", item["title"], report_page(item), updated, depth=1), encoding="utf-8")

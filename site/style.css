@@ -181,3 +181,13 @@ a.block strong { color: var(--lavender); text-decoration: underline; text-underl
 .calc-form button:hover { background: var(--lavender-deep); }
 .calc-out { margin-top: 1.1rem; }
 .facts.big dd { font-family: var(--serif); font-size: 1.25rem; }
+
+/* Commodities and bonds pages */
+.stats { display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); margin: 1.5rem 0; padding: 0; list-style: none; }
+.stat { border-top: 3px solid var(--lavender); padding-top: 0.55rem; }
+.stat.alt { border-top-color: var(--marigold); }
+.stat .k { display: block; color: var(--ink-soft); font-size: 0.92rem; }
+.stat .v { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.35; }
+.stat .s { display: block; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.4; }
+@media (min-width: 900px) { .cols.three { grid-template-columns: repeat(3, 1fr); } }
+td.wrapcell { white-space: normal; min-width: 12rem; max-width: 20rem; color: var(--ink-soft); font-size: 0.9rem; }
