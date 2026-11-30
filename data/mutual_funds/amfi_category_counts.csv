@@ -185,8 +185,8 @@ Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Direct,Other,9
 Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Regular,Growth,6
 Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Regular,IDCW,3
 Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Regular,Other,63
-Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Direct,Growth,3
-Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Direct,Other,2
+Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Direct,Growth,4
+Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Direct,Other,3
 Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Regular,Growth,2
 Open Ended,Exchange Traded Funds (ETFs),Gold ETF,Regular,Other,4
 Open Ended,Exchange Traded Funds (ETFs),Hybrid ETF,Regular,Other,1
@@ -194,14 +194,14 @@ Open Ended,Exchange Traded Funds (ETFs),Other ETF,Direct,Growth,1
 Open Ended,Exchange Traded Funds (ETFs),Other ETF,Regular,Growth,1
 Open Ended,Exchange Traded Funds (ETFs),Other ETF,Regular,Other,25
 Open Ended,Exchange Traded Funds (ETFs),Silver ETF,Direct,Growth,2
-Open Ended,Exchange Traded Funds (ETFs),Silver ETF,Direct,Other,3
+Open Ended,Exchange Traded Funds (ETFs),Silver ETF,Direct,Other,4
 Open Ended,Exchange Traded Funds (ETFs),Silver ETF,Regular,Growth,1
 Open Ended,Exchange Traded Funds (ETFs),Silver ETF,Regular,Other,4
-Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Direct,Growth,75
-Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Direct,IDCW,50
+Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Direct,Growth,76
+Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Direct,IDCW,51
 Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Direct,Other,12
-Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Regular,Growth,74
-Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Regular,IDCW,50
+Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Regular,Growth,75
+Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Regular,IDCW,51
 Open Ended,Fund of Funds Scheme (Domestic),Fund of Funds Scheme (Domestic),Regular,Other,14
 Open Ended,Gilt,Gilt,Regular,Other,13
 Open Ended,Growth,Growth,Regular,Other,5
@@ -364,19 +364,18 @@ Open Ended,Life Cycle Funds,Life Cycle Fund with Maturity of 30 Years,Regular,Gr
 Open Ended,Life Cycle Funds,Life Cycle Fund with Maturity of 30 Years,Regular,IDCW,1
 Open Ended,Life Cycle Funds,Life Cycle Fund with Maturity of 5 Years,Direct,Growth,1
 Open Ended,Life Cycle Funds,Life Cycle Fund with Maturity of 5 Years,Regular,Other,2
-Open Ended,Other Scheme,FoF Domestic,Direct,Growth,85
-Open Ended,Other Scheme,FoF Domestic,Direct,IDCW,75
+Open Ended,Other Scheme,FoF Domestic,Direct,Growth,84
+Open Ended,Other Scheme,FoF Domestic,Direct,IDCW,74
 Open Ended,Other Scheme,FoF Domestic,Direct,Other,1
-Open Ended,Other Scheme,FoF Domestic,Regular,Growth,85
-Open Ended,Other Scheme,FoF Domestic,Regular,IDCW,76
+Open Ended,Other Scheme,FoF Domestic,Regular,Growth,84
+Open Ended,Other Scheme,FoF Domestic,Regular,IDCW,75
 Open Ended,Other Scheme,FoF Domestic,Regular,Other,7
 Open Ended,Other Scheme,FoF Overseas,Direct,Growth,30
 Open Ended,Other Scheme,FoF Overseas,Direct,IDCW,18
 Open Ended,Other Scheme,FoF Overseas,Regular,Growth,30
 Open Ended,Other Scheme,FoF Overseas,Regular,IDCW,19
 Open Ended,Other Scheme,FoF Overseas,Regular,Other,22
-Open Ended,Other Scheme,Gold ETF,Direct,Growth,2
-Open Ended,Other Scheme,Gold ETF,Direct,Other,1
+Open Ended,Other Scheme,Gold ETF,Direct,Growth,1
 Open Ended,Other Scheme,Gold ETF,Regular,Growth,4
 Open Ended,Other Scheme,Gold ETF,Regular,Other,7
 Open Ended,Other Scheme,Index Funds,Direct,Growth,274
@@ -387,7 +386,7 @@ Open Ended,Other Scheme,Index Funds,Regular,IDCW,229
 Open Ended,Other Scheme,Index Funds,Regular,Other,30
 Open Ended,Other Scheme,Other ETFs,Direct,Growth,1
 Open Ended,Other Scheme,Other ETFs,Direct,IDCW,1
-Open Ended,Other Scheme,Other ETFs,Direct,Other,24
+Open Ended,Other Scheme,Other ETFs,Direct,Other,23
 Open Ended,Other Scheme,Other ETFs,Regular,Growth,27
 Open Ended,Other Scheme,Other ETFs,Regular,IDCW,19
 Open Ended,Other Scheme,Other ETFs,Regular,Other,131
