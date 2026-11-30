@@ -227,3 +227,49 @@ def test_india_policy_file_is_valid():
     assert res.error is None
     assert 0 < res.data["rbi"]["repo_rate"] < 0.15
     assert res.sources[0].url.startswith("https://")
+
+
+# ------------------------------------------------------------------ report-quality fixes (30 Nov)
+def test_source_list_includes_grouped_and_ranged_citations():
+    from indiainvest.agents.agent import cited_ids
+    assert cited_ids("a [4, 14] b [6,11] c [3] d [20-22] e [9–10]") == {3, 4, 6, 9, 10, 11, 14, 20, 21, 22}
+    assert cited_ids("no cites, a list [x], and 2026 [") == set()
+    b = SourceBook()
+    b.add([Source(f"S{i}", f"u{i}") for i in range(1, 7)])
+    out = b.render("Growth [2, 5] and margins [3-4].")
+    assert [line.split(".")[0] for line in out.splitlines()] == ["2", "3", "4", "5"]
+
+
+def test_quote_says_when_price_may_not_be_a_close():
+    from datetime import datetime
+    from indiainvest.agents.tools.market import IST, price_note
+    midday = datetime(2026, 11, 30, 13, 30, tzinfo=IST)
+    assert "latest price" in price_note("2026-11-30", midday).lower()
+    assert price_note("2026-11-30", datetime(2026, 11, 30, 18, 0, tzinfo=IST)).startswith("Closing price")
+    assert price_note("2026-11-27", midday).startswith("Closing price")
+
+
+def _peer_table(rows):
+    return pd.DataFrame(rows, columns=["symbol", "sector", "industry", "company", "pe", "pb"])
+
+
+def test_peers_prefer_same_industry_and_warn_when_there_are_none():
+    from indiainvest.agents.tools.market import _choose_peer_basis
+    banks = _peer_table([("HDFCBANK", "Financial Services", "Banks", "H", 19, 2.2),
+                         ("ICICIBANK", "Financial Services", "Banks", "I", 20, 3.0),
+                         ("AXISBANK", "Financial Services", "Banks", "A", 14, 1.9),
+                         ("BAJFINANCE", "Financial Services", "Credit Services", "B", 30, 5.0)])
+    df, basis, note = _choose_peer_basis(banks, "HDFCBANK")
+    assert basis == "industry" and set(df["symbol"]) == {"HDFCBANK", "ICICIBANK", "AXISBANK"}
+    assert set(df["sector"]) == {"Banks"} and "same industry" in note
+
+    energy = _peer_table([("RELIANCE", "Energy", "Oil & Gas Refining & Marketing", "R", 22, 2.0),
+                          ("ONGC", "Energy", "Oil & Gas E&P", "O", 8, 0.9),
+                          ("COALINDIA", "Energy", "Thermal Coal", "C", 7, 3.0)])
+    df, basis, note = _choose_peer_basis(energy, "RELIANCE")
+    assert basis == "sector" and len(df) == 3 and note.startswith("WARNING") and "extra_symbols" in note
+
+
+def test_prompt_rules_cover_wording_and_memory_figures():
+    from indiainvest.agents.agent import COMMON_RULES
+    assert '"latest price", not "closed at"' in COMMON_RULES and "from memory" in COMMON_RULES

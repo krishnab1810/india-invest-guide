@@ -206,3 +206,6 @@ td.wrapcell { white-space: normal; min-width: 12rem; max-width: 20rem; color: va
 .search .s { font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .search .none { margin: 0; padding: 0.7rem 0.8rem; color: var(--ink-soft); }
 @media (max-width: 700px) { .search { flex-basis: 100%; margin-left: 0; } .search .results { width: 100%; } }
+
+/* Phones: let long labels wrap instead of pushing the page sideways */
+@media (max-width: 600px) { .facts { grid-template-columns: minmax(0, 1fr) auto; } }

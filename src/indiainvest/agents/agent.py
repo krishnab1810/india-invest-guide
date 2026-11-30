@@ -79,6 +79,24 @@ def resolve_tools(patterns: list[str]) -> list[str]:
 
 
 # ------------------------------------------------------------------------- sources
+CITE_GROUP_RE = re.compile(r"\[(\d+(?:\s*(?:,|[-\u2013])\s*\d+)*)\]")
+
+
+def cited_ids(text: str) -> set[int]:
+    """Every source number cited in the text: [3], [4, 14], [4,14] and ranges like [5-7]."""
+    ids: set[int] = set()
+    for group in CITE_GROUP_RE.findall(text):
+        for part in re.split(r"\s*,\s*", group):
+            m = re.fullmatch(r"(\d+)\s*[-\u2013]\s*(\d+)", part)
+            if m and 0 < int(m.group(2)) - int(m.group(1)) < 20:
+                ids.update(range(int(m.group(1)), int(m.group(2)) + 1))
+            elif part.isdigit():
+                ids.add(int(part))
+            elif m:
+                ids.update((int(m.group(1)), int(m.group(2))))
+    return ids
+
+
 class SourceBook:
     """One numbered source list shared by the lead agent and every specialist."""
 
@@ -97,7 +115,7 @@ class SourceBook:
         return ids
 
     def render(self, text: str) -> str:
-        cited = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
+        cited = cited_ids(text)
         lines = [f"{i}. {s.label()}" for i, s in enumerate(self.sources, 1) if i in cited]
         return "\n".join(lines)
 
@@ -139,6 +157,10 @@ Rules that always apply:
 - Every figure in your answer must carry the citation id(s) the tool returned, like [3]. Figures you
   calculate cite the inputs' ids.
 - Indian conventions: ₹, crore and lakh; financial years run April–March (FY26 = Apr 2025–Mar 2026).
+- Say "latest price", not "closed at", unless the tool says the figure is a closing price.
+- Describe a stock as cheap, expensive or fairly valued against peers or its own history only if a tool
+  returned that comparison. If the tool warns the peers are weak, say so. No figure without a citation:
+  do not add "approximate" or "historical" numbers from memory.
 - Write for a reader with zero finance background: explain each ratio in one plain sentence the first
   time you use it.
 - NEVER tell the reader to buy, sell, hold, accumulate, exit or avoid anything; no target prices,
