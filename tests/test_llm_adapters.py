@@ -100,3 +100,56 @@ def test_gemini_uses_compatible_endpoint():
     url, body = reqs[0]
     assert url.startswith("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
     assert "max_tokens" in body
+
+
+def _gemini_conv(handler):
+    llm = OpenAICompatLLM("google", "gemini-3.8-flash", "key",
+                          "https://generativelanguage.googleapis.com/v1beta/openai/")
+    llm.client = llm.client.with_options(http_client=_ohttp.Client(transport=_ohttp.MockTransport(handler)))
+    return llm.conversation("SYS", TOOLS, "Price of INFY?")
+
+
+def test_gemini_thought_signature_is_sent_back():
+    """Gemini 3 rejects the next request (HTTP 400) unless the tool call's thought signature returns unchanged."""
+    requests = []
+    sig = {"google": {"thought_signature": "SIG-ABC"}}
+    replies = [
+        _openai_reply({"role": "assistant", "content": None, "tool_calls": [
+            {"id": "c1", "type": "function", "extra_content": sig,
+             "function": {"name": "quote", "arguments": '{"symbol": "INFY"}'}},
+            {"id": "c2", "type": "function",  # parallel call: no signature, none must be invented
+             "function": {"name": "quote", "arguments": '{"symbol": "TCS"}'}}]}, 1),
+        _openai_reply({"role": "assistant", "content": "Done [1]."}, 2),
+    ]
+
+    def handler(request):
+        requests.append(json.loads(request.content))
+        return _ohttp.Response(200, json=replies[len(requests) - 1])
+
+    conv = _gemini_conv(handler)
+    t1 = conv.send()
+    assert [c.args for c in t1.tool_calls] == [{"symbol": "INFY"}, {"symbol": "TCS"}]
+    conv.add_tool_results([("c1", '{"data": 1}'), ("c2", '{"data": 2}')])
+    assert conv.send().text == "Done [1]."
+    sent_calls = requests[1]["messages"][2]["tool_calls"]
+    assert sent_calls[0]["extra_content"] == sig
+    assert "extra_content" not in sent_calls[1]
+    # all calls first, then all results, in order
+    assert [m["role"] for m in requests[1]["messages"]] == ["system", "user", "assistant", "tool", "tool"]
+
+
+def test_plain_tool_calls_have_no_extra_content():
+    reqs = _run_openai("openai", None)
+    assert "extra_content" not in reqs[1][1]["messages"][2]["tool_calls"][0]
+
+
+def test_provider_error_message_is_shown():
+    import pytest
+
+    def handler(request):
+        return _ohttp.Response(400, json={"error": {"code": 400,
+                                                    "message": "Function call is missing a thought_signature"}})
+
+    conv = _gemini_conv(handler)
+    with pytest.raises(RuntimeError, match="HTTP 400.*gemini-3.8-flash.*thought_signature"):
+        conv.send()
