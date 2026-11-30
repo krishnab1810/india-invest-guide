@@ -3,7 +3,7 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "scripts/build_site.py", "data/**", "reports/**", "src/indiainvest/analytics/explain.py"]
+    paths: ["site/**", "scripts/build_site.py", "data/**", "reports/**", "src/indiainvest/analytics/explain.py", "src/indiainvest/web/**"]
   # Data refreshes and research reports are committed by the bot, which doesn't trigger push events,
   # so rebuild whenever those workflows finish.
   workflow_run:

@@ -49,6 +49,18 @@ GLOSSARY = {
     "expense_ratio": ("Expense ratio",
                       "The yearly fee a fund charges, taken out of the NAV automatically. 1% means ₹1 a "
                       "year for every ₹100 invested."),
+    "bond_yield": ("Bond yield",
+                   "The yearly return you would earn on a bond at its current price if you held it to maturity. "
+                   "When a bond's price falls its yield rises, and the other way round."),
+    "term_spread": ("Term spread (yield gap)",
+                    "The 10-year government bond yield minus the 3-month rate. A negative gap has often come "
+                    "before slowdowns, but it is a pattern, not a rule."),
+    "real_yield": ("Yield after inflation",
+                   "A bond yield minus inflation. It shows roughly how much your money grows in buying power, "
+                   "not just in rupees."),
+    "correlation": ("Correlation",
+                    "How closely two things move together, from −1 (always opposite) to +1 (always together). "
+                    "Near 0 means they have moved mostly independently. It describes the past and can change."),
 }
 
 
