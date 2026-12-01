@@ -89,6 +89,20 @@ run [Ollama](https://ollama.com) and set `LLM_PROVIDER=ollama LLM_MODEL=<model>`
   marks each answer: no buy/sell language, valid citations, required sections, and whether every cited
   number can be traced to the data the tools returned. Run it from **Actions → Evaluate the research team**.
 
+## Your own portfolio (private)
+
+Any NSE stock, not just the 50 on the website. It runs on your own computer, so your holdings never
+reach this public repository:
+
+1. Make a file `my_holdings.csv` with three columns: `symbol`, `quantity`, `avg_price`
+   (a broker export with columns like `Instrument`, `Qty.`, `Avg. cost` also works).
+2. Run `pip install -r requirements.txt`, then `python scripts/my_holdings.py my_holdings.csv`.
+3. Open `private/portfolio_report_<date>.md`.
+
+The report covers total value and profit or loss, how concentrated the portfolio is, sector mix, and for each stock
+its returns, volatility, worst fall, beta and distance from its 52-week high. It describes; it does not say
+what to buy, sell or hold. `private/` and `my_holdings*.csv` are git-ignored.
+
 ## How the data pipeline works
 
 ```

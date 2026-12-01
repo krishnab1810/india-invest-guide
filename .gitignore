@@ -11,3 +11,8 @@ venv/
 
 # Built website (published by GitHub Pages)
 _site/
+
+# Personal holdings and reports (never commit these)
+private/
+my_holdings*.csv
+holdings*.csv
