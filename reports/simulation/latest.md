@@ -1,6 +1,6 @@
 # Research simulation
 
-_Run 01 Dec 2026, 02:25 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 02 Dec 2026, 03:30 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
 **8 of 8 scenarios passed.**
 
@@ -19,10 +19,10 @@ _Run 01 Dec 2026, 02:25 IST. Real data, no AI model: each scenario follows a res
 
 Quote, profile, peers and news for one company.
 
-- ✅ price is positive: ₹1382.5999755859375
-- ✅ quote and profile prices agree (±5%): quote ₹1382.6 vs profile ₹1383.4
-- ✅ market cap available: ₹1,872,082 cr (computed from price × shares)
-- ✅ P/E is blank or positive: P/E 22.798286
+- ✅ price is positive: ₹1383.4000244140625
+- ✅ quote and profile prices agree (±5%): quote ₹1383.4 vs profile ₹1369.1
+- ✅ market cap available: ₹1,852,731 cr (computed from price × shares)
+- ✅ P/E is blank or positive: P/E 22.562624
 - ✅ peer table includes the company: 4 rows
 - ✅ news found: 12 headlines
 - ✅ ownership data present: 0.51862997
@@ -31,13 +31,13 @@ Quote, profile, peers and news for one company.
 
 ```json
 {
-  "price": 1382.599976,
-  "pe": 22.798286,
-  "market_cap_crore": 1872082.26,
+  "price": 1383.400024,
+  "pe": 22.562624,
+  "market_cap_crore": 1852730.83,
   "sector": "Energy",
   "peers": 4,
   "held_by_promoters_insiders": 0.51863,
-  "held_by_institutions": 0.28528,
+  "held_by_institutions": 0.28494,
   "pe_vs_peers": "more expensive than peers"
 }
 ```
@@ -52,10 +52,10 @@ Statements, performance, technicals and macro for a bank.
 - ✅ balance sheet available: 4
 - ✅ latest net income present: 70479.34
 - ✅ statement currency stated: INR
-- ✅ beta in a plausible range (0–3): 1.0793382921005445
+- ✅ beta in a plausible range (0–3): 1.0766866053783601
 - ✅ 5-year history available
-- ✅ RSI between 0 and 100: 70.98587828675852
-- ✅ USD/INR plausible (60–130): 92.29000091552734
+- ✅ RSI between 0 and 100: 73.64702587260035
+- ✅ USD/INR plausible (60–130): 92.48999786376953
 - ✅ RBI repo rate plausible (2–10%): 0.055
 
 <details><summary>Key numbers</summary>
@@ -64,12 +64,12 @@ Statements, performance, technicals and macro for a bank.
 {
   "net_income_latest": 70479.34,
   "units": "₹ crore (EPS in ₹, shares as count)",
-  "cagr_3y": 0.053332,
-  "beta_3y": 1.079338,
+  "cagr_3y": 0.054181,
+  "beta_3y": 1.076687,
   "max_drawdown_5y": -0.317356,
-  "rsi_14": 70.985878,
+  "rsi_14": 73.647026,
   "roe": 0.11005,
-  "pb": 2.21432
+  "pb": 2.198491
 }
 ```
 </details>
@@ -100,8 +100,8 @@ Free cash flow → growth → cost of equity → DCF with sensitivity.
     724.870768,
     1979.758979
   ],
-  "price": 2546.1,
-  "price_vs_value": 1.44559
+  "price": 2586.4,
+  "price_vs_value": 1.484299
 }
 ```
 </details>
@@ -112,8 +112,8 @@ Statements reported in USD, converted to rupees.
 
 - ✅ reporting currency detected: USD
 - ✅ warning given when not INR: This company reports in USD, not rupees. Convert with USD/IN
-- ✅ converted revenue is large-cap scale (> ₹10,000 cr): ₹186,038 cr
-- ✅ price-to-sales plausible (0.2–30): 2.5786459713966527
+- ✅ converted revenue is large-cap scale (> ₹10,000 cr): ₹186,441 cr
+- ✅ price-to-sales plausible (0.2–30): 2.5563417811150124
 
 <details><summary>Key numbers</summary>
 
@@ -121,10 +121,10 @@ Statements reported in USD, converted to rupees.
 {
   "reporting_currency": "USD",
   "revenue_reported": 20158.0,
-  "usd_inr": 92.290001,
-  "revenue_inr_crore": 186038.183846,
-  "market_cap_crore": 479726.613299,
-  "price_to_sales": 2.578646
+  "usd_inr": 92.489998,
+  "revenue_inr_crore": 186441.337694,
+  "market_cap_crore": 476607.781274,
+  "price_to_sales": 2.556342
 }
 ```
 </details>
@@ -134,9 +134,9 @@ Statements reported in USD, converted to rupees.
 Search, profile and rank two funds.
 
 - ✅ fund found: parag parikh flexi: 1 matches
-- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6423251760573768
+- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.645159283948895
 - ✅ fund found: hdfc flexi cap: 1 matches
-- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8619173178272829
+- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8617938865815522
 - ✅ ranking returns funds
 - ✅ both funds in the same category: Flexi Cap Fund / Flexi Cap Fund
 - ✅ live profile matches nightly ranking: Parag Parikh Flexi Cap Fund (3Y CAGR within 1 pt): difference 0.00 pts
@@ -149,17 +149,17 @@ Search, profile and rank two funds.
   "funds": [
     {
       "name": "Parag Parikh Flexi Cap Fund",
-      "cagr_3y": 0.130461,
-      "cagr_5y": 0.124355,
-      "sharpe_3y": 0.657315,
+      "cagr_3y": 0.134277,
+      "cagr_5y": 0.129566,
+      "sharpe_3y": 0.690785,
       "max_drawdown_5y": -0.175669,
       "category_rank": 9.0
     },
     {
       "name": "HDFC Flexi Cap Fund",
-      "cagr_3y": 0.176293,
-      "cagr_5y": 0.186225,
-      "sharpe_3y": 0.904331,
+      "cagr_3y": 0.175062,
+      "cagr_5y": 0.192208,
+      "sharpe_3y": 0.891694,
       "max_drawdown_5y": -0.13321,
       "category_rank": 2.0
     }
@@ -193,9 +193,9 @@ RBI, inflation, growth, market gauges and news.
     "2025",
     7.566662
   ],
-  "india_vix": 16.549999,
-  "brent": 88.370003,
-  "top_headline": "RBI MPC meeting begins; inflation, growth outlook in focus"
+  "india_vix": 16.16,
+  "brent": 92.040001,
+  "top_headline": "RBI’s ‘Samvad 2026’ kicks off, focuses on monetary policy, AI and financial stability"
 }
 ```
 </details>
@@ -204,9 +204,9 @@ RBI, inflation, growth, market gauges and news.
 
 Gold in rupees vs gold ETFs, government bond yields, liquid funds.
 
-- ✅ gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000): ₹108504.21330533481
+- ✅ gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000): ₹107957.28366402986
 - ✅ gold ETF has 3 years of history
-- ✅ gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year): 0.1 pts
+- ✅ gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year): 0.0 pts
 - ✅ 10-year G-sec yield plausible (4–10%): 0.0738
 - ✅ bond data is recent (within 6 months): 2026-10
 - ✅ liquid funds are steady (median volatility under 2%): 0.001689
@@ -215,13 +215,13 @@ Gold in rupees vs gold ETFs, government bond yields, liquid funds.
 
 ```json
 {
-  "gold_per_10g": 108504.213305,
-  "gold_cagr_3y": 0.257214,
-  "etf_cagr_3y": 0.257824,
+  "gold_per_10g": 107957.283664,
+  "gold_cagr_3y": 0.24457,
+  "etf_cagr_3y": 0.244401,
   "gsec_10y": 0.0738,
   "gsec_month": "2026-10",
   "term_spread": 0.0177,
-  "liquid_median_cagr_1y": 0.065309
+  "liquid_median_cagr_1y": 0.06524
 }
 ```
 </details>
@@ -242,55 +242,55 @@ Valuation and quality across Nifty and mid-cap banks.
   "banks": [
     {
       "symbol": "HDFCBANK",
-      "pb": 2.21432,
+      "pb": 2.198491,
       "roe": 0.11005,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "BANKBARODA",
-      "pb": 0.837206,
+      "pb": 0.820936,
       "roe": 0.11885,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "PNB",
-      "pb": 1.067773,
+      "pb": 1.072344,
       "roe": 0.15059,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "FEDERALBNK",
-      "pb": 2.180554,
+      "pb": 2.096242,
       "roe": 0.13272,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "IDFCFIRSTB",
-      "pb": 1.543359,
+      "pb": 1.524971,
       "roe": 0.06255,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "AXISBANK",
-      "pb": 1.872372,
+      "pb": 1.898485,
       "roe": 0.13885,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "ICICIBANK",
-      "pb": 3.096534,
+      "pb": 3.024684,
       "roe": 0.1649,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "KOTAKBANK",
-      "pb": 2.609417,
+      "pb": 2.65099,
       "roe": 0.11835,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "SBIN",
-      "pb": 1.60056,
+      "pb": 1.560975,
       "roe": 0.14672,
       "pb_label": "in line with peers"
     }
