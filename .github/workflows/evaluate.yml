@@ -13,6 +13,10 @@ on:
         default: auto
         type: choice
         options: [auto, anthropic, openai, google, openrouter]
+      model:
+        description: "Model name (blank = provider default; for google the lighter gemini-3.5-flash-lite is used, it is overloaded less often)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -28,6 +32,7 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       ONLY: ${{ inputs.only }}
       PROVIDER: ${{ inputs.provider }}
+      MODEL: ${{ inputs.model }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,6 +46,8 @@ jobs:
         run: |
           ARGS=()
           if [ "$PROVIDER" != "auto" ]; then ARGS+=(--provider "$PROVIDER"); fi
+          if [ -z "$MODEL" ] && { [ "$PROVIDER" = "google" ] || { [ "$PROVIDER" = "auto" ] && [ -n "$GEMINI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY$OPENAI_API_KEY$OPENROUTER_API_KEY" ]; }; }; then MODEL=gemini-3.5-flash-lite; fi
+          if [ -n "$MODEL" ]; then ARGS+=(--model "$MODEL"); fi
           if [ -n "$ONLY" ]; then read -ra IDS <<< "$ONLY"; ARGS+=(--only "${IDS[@]}"); fi
           python scripts/evaluate.py "${ARGS[@]}"
       - name: Show results on the run page

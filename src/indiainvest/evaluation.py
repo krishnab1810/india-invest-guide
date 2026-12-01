@@ -23,6 +23,13 @@ NUM_RE = re.compile(r"(?<![\w.])[-−]?\d[\d,]*(?:\.\d+)?")
 CITE_RE = re.compile(r"\[(\d+)\]")
 
 
+def error_grade(q: dict, message: str) -> "Grade":
+    """A question whose AI call failed (e.g. the provider was overloaded): scored 0, never skipped."""
+    g = Grade(q["id"], q["question"])
+    g.checks["AI provider answered"] = (False, message[:300])
+    return g
+
+
 @dataclass
 class Grade:
     id: str
