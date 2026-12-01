@@ -34,6 +34,10 @@ def main() -> int:
     questions = ev.load_questions(ROOT / "evals" / "questions.json")
     if args.only:
         questions = [q for q in questions if any(k in q["id"] for k in args.only)]
+    if not questions:
+        ids = ", ".join(q["id"] for q in ev.load_questions(ROOT / "evals" / "questions.json"))
+        print(f"No question matches {args.only}. Use words from these ids: {ids}", file=sys.stderr)
+        return 2
     llm = from_env(args.provider, args.model)
     out = REPORTS_DIR / "evals"
     out.mkdir(parents=True, exist_ok=True)

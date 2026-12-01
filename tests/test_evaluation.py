@@ -63,3 +63,12 @@ def test_question_file_is_valid():
     assert len({q["id"] for q in qs}) == len(qs)
     for q in qs:
         assert q["question"] and isinstance(q.get("expect", {}), dict)
+
+
+def test_evaluate_script_stops_with_a_clear_message_when_no_question_matches():
+    import subprocess, sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    r = subprocess.run([sys.executable, str(root / "scripts" / "evaluate.py"), "--only", "no-such-words"],
+                       capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+    assert r.returncode == 2 and "snapshot-reliance" in r.stderr
