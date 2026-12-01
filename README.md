@@ -74,7 +74,7 @@ python scripts/ask.py "Full analysis of Infosys"
 python scripts/ask.py --interactive
 ```
 
-Gemini uses `gemini-3.8-flash` by default (`gemini-2.5-flash` is closed to new Google accounts; check Google's current free-tier limits). For OpenAI or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
+Gemini uses `gemini-3.5-flash-lite` by default, which is overloaded less often than `gemini-3.8-flash` (`gemini-2.5-flash` is closed to new Google accounts; check Google's current free-tier limits). For OpenAI or OpenRouter also set `LLM_MODEL` to the model you want. For a free local model,
 run [Ollama](https://ollama.com) and set `LLM_PROVIDER=ollama LLM_MODEL=<model>`.
 
 ### Testing the team
