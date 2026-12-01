@@ -83,7 +83,7 @@ def asset_type_comparison(stocks: pd.DataFrame, funds: pd.DataFrame,
     rows = []
     if not stocks.empty:
         r = stocks[cols].median().to_dict()
-        r.update({"group": "Median stock (tracked large caps)", "count": len(stocks)})
+        r.update({"group": "Median stock (tracked Nifty 500 companies)", "count": len(stocks)})
         rows.append(r)
     if not funds.empty:
         for cat, g in funds.groupby("category"):
