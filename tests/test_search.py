@@ -66,3 +66,22 @@ def test_index_skips_pages_that_were_not_built():
     titles = [e[1] for e in search_index.build_index(ctx)]
     assert "Tata Consultancy (TCS)" in titles and "A Fund" in titles
     assert not any("Xyz" in t or t == "B Fund" for t in titles)
+
+
+def test_sensex_is_tracked_charted_and_searchable():
+    import json
+    from indiainvest.agents.tools.macro import MARKET_TICKERS
+    from indiainvest.agents.tools import REGISTRY
+    cfg = json.loads((ROOT / "config" / "settings.json").read_text())
+    assert cfg["indices"]["^BSESN"] == "Sensex" and "^NSEI" in cfg["indices"]
+    assert MARKET_TICKERS["^BSESN"] == "Sensex" and "^BSESN" in REGISTRY["quote"].description
+    assert any("sensex" in kw for *_, kw in search_index.TOPICS)
+
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    idx = pd.bdate_range("2021-12-01", "2026-11-27")
+    prices = pd.DataFrame({t: pd.Series(range(100, 100 + len(idx)), index=idx, dtype=float)
+                           for t in ("^NSEI", "^BSESN", "^NSEBANK", "^CRSLDX")})
+    html = mod.market_charts({"raw": {"prices": prices}})
+    assert "Sensex" in html

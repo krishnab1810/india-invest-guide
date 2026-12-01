@@ -13,7 +13,7 @@ from ...data import equity
 from .base import Source, ToolResult, tool
 
 MARKET_TICKERS = {
-    "^NSEI": "Nifty 50", "^NSEBANK": "Nifty Bank", "^CRSLDX": "Nifty 500",
+    "^NSEI": "Nifty 50", "^BSESN": "Sensex", "^NSEBANK": "Nifty Bank", "^CRSLDX": "Nifty 500",
     "^INDIAVIX": "India VIX (expected volatility)", "INR=X": "USD/INR",
     "BZ=F": "Brent crude (USD/bbl)", "GC=F": "Gold (USD/oz)", "^TNX": "US 10-year yield (%)",
 }
@@ -39,7 +39,7 @@ def india_policy() -> ToolResult:
     return ToolResult(facts, srcs)
 
 
-@tool("market_indicators", "Market-wide gauges: Nifty 50, Nifty Bank, Nifty 500, India VIX, USD/INR, "
+@tool("market_indicators", "Market-wide gauges: Nifty 50, Sensex, Nifty Bank, Nifty 500, India VIX, USD/INR, "
       "Brent crude, gold and the US 10-year yield, with 1-month and 1-year changes.",
       {}, group="macro")
 def market_indicators() -> ToolResult:

@@ -37,7 +37,7 @@ def _history(symbol: str, years: int = 6) -> pd.Series:
 
 @tool("quote", "Latest price of an NSE stock or index, with day, 1-month and 1-year change and the "
       "52-week range. Use NSE symbols like RELIANCE, TCS, HDFCBANK, or indices ^NSEI (Nifty 50), "
-      "^NSEBANK (Nifty Bank), ^CRSLDX (Nifty 500).",
+      "^NSEBANK (Nifty Bank), ^CRSLDX (Nifty 500), ^BSESN (BSE Sensex).",
       {"symbol": {"type": "string", "description": "NSE symbol or index ticker"}}, ["symbol"])
 def quote(symbol: str) -> ToolResult:
     s = _history(symbol, years=2)
