@@ -31,12 +31,12 @@ REPO = "https://github.com/krishnab1810/india-invest-guide"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
-       ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
+       ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("ipo.html", "IPOs"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
        ("learn.html", "Learn"),
        ("about.html", "About")]
 
 
-from indiainvest.web import commodities_bonds, detail, search_index  # noqa: E402
+from indiainvest.web import commodities_bonds, detail, ipo, search_index  # noqa: E402
 from indiainvest.web.charts import line_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -197,6 +197,8 @@ bumpy the ride was, and whether they are priced above or below their sector peer
 gold ETF: year-by-year returns and how each has moved compared with shares.</p></div>
 <div><h3><a href="bonds.html">Bonds</a></h3><p>India's 10-year and 3-month rates, what rising yields do to bond
 prices and bond funds, and a calculator to try it yourself.</p></div>
+<div><h3><a href="ipo.html">IPOs</a></h3><p>How an IPO works in India, who can bid, mainboard versus SME, what to
+read in the prospectus, and a calculator for lot size and listing-day gains.</p></div>
 <div><h3><a href="research.html">Research</a></h3><p>Reports written by an AI research team that
 checks live data, cites every number and lays out the bull and bear case.</p></div>
 <div><h3><a href="learn.html">Learn</a></h3><p>Plain-English explanations of every number on the
@@ -675,7 +677,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "search.js"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
 
     status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
@@ -716,6 +718,7 @@ def main() -> int:
         "stocks.html": ("Stocks", stocks_page),
         "commodities.html": ("Commodities", commodities_bonds.commodities_page),
         "bonds.html": ("Bonds", commodities_bonds.bonds_page),
+        "ipo.html": ("IPOs", ipo.ipo_page),
         "market.html": ("Market", market_page),
         "calculators.html": ("Calculators", calculators_page),
         "research.html": ("Research", research_page),
@@ -727,6 +730,8 @@ def main() -> int:
                             "year-by-year performance and how they move with Indian shares.",
         "bonds.html": "India's 10-year government bond yield and 3-month rate, how yields move bond prices, "
                       "bond funds by category, and a bond price calculator.",
+        "ipo.html": "How IPOs work in India: the steps, who can bid, mainboard versus SME, what to read in the "
+                    "prospectus, and a lot-size and listing-day calculator.",
     }
     for name, (title, fn) in pages.items():
         (OUT / name).write_text(page(name, title, fn(ctx), updated, description=descriptions.get(name, "")),

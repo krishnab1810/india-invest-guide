@@ -209,3 +209,7 @@ td.wrapcell { white-space: normal; min-width: 12rem; max-width: 20rem; color: va
 
 /* Phones: let long labels wrap instead of pushing the page sideways */
 @media (max-width: 600px) { .facts { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Tables of words, not numbers: left-aligned, wrapping text */
+table.textual th, table.textual td { text-align: left; white-space: normal; vertical-align: top; min-width: 8rem; }
+table.textual td:first-child { font-weight: 600; min-width: 9rem; }
