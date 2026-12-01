@@ -1,7 +1,7 @@
 """Indian equity data: NSE stock lists, prices and company fundamentals.
 
 Sources
-- NSE archives: list of all listed equities and Nifty 50 constituents.
+- NSE archives: list of all listed equities and the Nifty 50 and Nifty 500 constituents.
 - Yahoo Finance via the `yfinance` library: daily prices and key ratios.
   NSE symbols use the '.NS' suffix on Yahoo (RELIANCE -> RELIANCE.NS).
 """
@@ -18,6 +18,10 @@ NSE_EQUITY_LIST_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_
 NIFTY50_URLS = [
     "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
     "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+]
+NIFTY500_URLS = [
+    "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+    "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
 ]
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -75,18 +79,28 @@ def fetch_nse_equity_list() -> pd.DataFrame:
 
 def fetch_nifty50_constituents() -> pd.DataFrame:
     """Nifty 50 members with their industry. Tries NSE, then niftyindices.com."""
+    return _fetch_constituents(NIFTY50_URLS, "Nifty 50", minimum=40)
+
+
+def fetch_nifty500_constituents() -> pd.DataFrame:
+    """Nifty 500 members (about 96% of India's listed market value) with their industry."""
+    return _fetch_constituents(NIFTY500_URLS, "Nifty 500", minimum=400)
+
+
+def _fetch_constituents(urls: list[str], label: str, minimum: int) -> pd.DataFrame:
     last_err: Exception | None = None
-    for url in NIFTY50_URLS:
+    for url in urls:
         try:
             df = _get_csv(url)
-            if "Symbol" in df.columns:
+            if "Symbol" in df.columns and len(df) >= minimum:     # a truncated file must not shrink the site
                 return df
+            last_err = RuntimeError(f"{url} returned {len(df)} rows")
         except Exception as err:
             last_err = err
-    raise RuntimeError(f"Could not download Nifty 50 list: {last_err}")
+    raise RuntimeError(f"Could not download the {label} list: {last_err}")
 
 
-def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
+def fetch_prices(tickers: list[str], years: int = 6, chunk: int = 100) -> pd.DataFrame:
     """Adjusted daily closing prices, one column per ticker (Yahoo symbols)."""
     import yfinance as yf
 
@@ -104,7 +118,10 @@ def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
         close.index = pd.to_datetime(close.index).tz_localize(None)
         return close
 
-    close = download(tickers)
+    chunks = [download(tickers[i:i + chunk]) for i in range(0, len(tickers), chunk)]
+    chunks = [c for c in chunks if not c.empty]
+    close = pd.concat(chunks, axis=1) if chunks else pd.DataFrame()
+    close = close.loc[:, ~close.columns.duplicated()]
     missing = [t for t in tickers if t not in close or close[t].dropna().empty]
     if missing:                      # one retry for anything that came back empty
         time.sleep(2)
@@ -115,6 +132,22 @@ def fetch_prices(tickers: list[str], years: int = 6) -> pd.DataFrame:
     if close.empty:
         return close
     return close.sort_index().dropna(how="all")
+
+
+def collect_statements(symbols: list[str], fetch, budget_seconds: float, pause: float = 0.2,
+                       clock=time.monotonic, sleep=time.sleep) -> tuple[dict, int, int]:
+    """Income-statement summaries for many companies, stopping at a time budget so a slow Yahoo
+    cannot hold up the nightly run. Returns (summaries, failed, skipped_for_time)."""
+    start, out, failed = clock(), {}, 0
+    for i, sym in enumerate(symbols):
+        if clock() - start > budget_seconds:
+            return out, failed, len(symbols) - i
+        try:
+            out[sym] = fetch(sym)
+        except Exception:
+            failed += 1
+        sleep(pause)
+    return out, failed, 0
 
 
 def shares_from_balance_sheet(ticker) -> float | None:
