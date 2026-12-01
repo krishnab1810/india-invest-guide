@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "sample"
-STOCKS = ["RELIANCE.NS", "HDFCBANK.NS", "TCS.NS", "INFY.NS", "ASIANPAINT.NS", "^NSEI", "^NSEBANK", "^CRSLDX"]
+STOCKS = ["RELIANCE.NS", "HDFCBANK.NS", "TCS.NS", "INFY.NS", "ASIANPAINT.NS", "^NSEI", "^BSESN", "^NSEBANK", "^CRSLDX"]
 
 
 def main() -> int:

@@ -423,11 +423,11 @@ def market_charts(ctx) -> str:
     raw = ctx.get("raw", {})
     prices, com = raw.get("prices", pd.DataFrame()), raw.get("commodity_prices", pd.DataFrame())
     out = []
-    idx = {name: weekly(prices[t]) for t, name in (("^NSEI", "Nifty 50"), ("^NSEBANK", "Nifty Bank"),
-                                                     ("^CRSLDX", "Nifty 500")) if t in prices}
+    idx = {name: weekly(prices[t]) for t, name in (("^NSEI", "Nifty 50"), ("^BSESN", "Sensex"),
+                                                     ("^NSEBANK", "Nifty Bank"), ("^CRSLDX", "Nifty 500")) if t in prices}
     if idx:
         out.append("<h3>Share market indices</h3>")
-        out.append(line_chart(idx, label="Nifty 50, Nifty Bank and Nifty 500 over five years", rebase=True,
+        out.append(line_chart(idx, label="Nifty 50, Sensex, Nifty Bank and Nifty 500 over five years", rebase=True,
                               note="All start at 100 five years ago. Price indices, excluding dividends."))
     gold = {k: weekly(com[k]) for k in ("Gold (₹ per 10 g)", "Silver (₹ per kg)", "Nifty 50") if k in com}
     if "^NSEI" in prices and gold:

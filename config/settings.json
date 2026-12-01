@@ -33,7 +33,8 @@
   "indices": {
     "^NSEI": "Nifty 50",
     "^CRSLDX": "Nifty 500",
-    "^NSEBANK": "Nifty Bank"
+    "^NSEBANK": "Nifty Bank",
+    "^BSESN": "Sensex"
   },
   "mutual_funds": {
     "_comment": "Every Direct-plan Growth-option fund in these SEBI categories is tracked. 'categories' are equity; only equity funds are compared with the Nifty 50.",

@@ -21,7 +21,7 @@ and explains every number in plain language for investors starting from zero.
 - Valuation and quality ratios (P/E, P/B, ROE, margins, debt/equity)
 - Each stock's P/E and P/B relative to its sector peers
 
-**Comparison**: the typical stock vs the typical fund in each category vs the Nifty indices.
+**Comparison**: the typical stock vs the typical fund in each category vs the Nifty 50, Nifty 500, Nifty Bank and BSE Sensex indices.
 
 ## AI research team
 
