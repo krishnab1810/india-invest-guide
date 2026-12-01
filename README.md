@@ -121,6 +121,13 @@ Public data sources ──► scripts/update_data.py ──► data/*.csv ──
 - **"Cheaper than peers"** compares a stock's P/E with the median of the tracked stocks in its sector.
   It describes the price; it is not a signal to buy.
 
+## Renaming the website or moving it to its own domain
+
+Edit `config/site.json`: `name` (shown in the header, page titles and legal pages), `url` (the public web
+address, used for share previews and the sitemap), `contact_email` and `goatcounter_code` (optional private
+visitor counter). Merging the change rebuilds the site. To serve it from your own domain, set the domain
+in the repository's Pages settings and point the domain's DNS records at GitHub Pages.
+
 ## Run it yourself
 
 ```bash

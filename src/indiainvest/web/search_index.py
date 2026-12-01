@@ -10,7 +10,9 @@ import pandas as pd
 
 from indiainvest.analytics.explain import GLOSSARY
 
-SITE_URL = "https://krishnab1810.github.io/india-invest-guide/"
+from .site import SITE
+
+SITE_URL = SITE["url"] or "https://example.invalid/"
 
 # Pages and things people look for that have no detail page of their own.
 TOPICS = [

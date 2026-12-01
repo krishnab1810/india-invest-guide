@@ -27,8 +27,9 @@ from indiainvest.analytics.explain import DISCLAIMER, GLOSSARY  # noqa: E402
 
 DATA = ROOT / "data"
 OUT = ROOT / "_site"
-REPO = "https://github.com/krishnab1810/india-invest-guide"
 IST = timezone(timedelta(hours=5, minutes=30))
+
+LEGAL = [("disclaimer.html", "Disclaimer"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
        ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("ipo.html", "IPOs"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
@@ -36,7 +37,8 @@ NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "
        ("about.html", "About")]
 
 
-from indiainvest.web import commodities_bonds, detail, ipo, search_index  # noqa: E402
+from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index
+from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html  # noqa: E402
 from indiainvest.web.charts import line_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -47,29 +49,41 @@ def read_csv(path: Path) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ layout
-def page(filename: str, title: str, body: str, updated: str, depth: int = 0, description: str = "") -> str:
+def page(filename: str, title: str, body: str, updated: str, depth: int = 0, description: str = "",
+         path: str | None = None) -> str:
     up = "../" * depth
     nav = "".join(
         f'<li><a href="{up}{href}"{" aria-current=\"page\"" if href == filename else ""}>{label}</a></li>'
         for href, label in NAV)
     desc = esc(description or "Indian stocks and mutual funds, explained from public data for "
                               "investors starting from zero.")
+    path = path or (filename if depth == 0 else "")
+    site_url = SITE["url"]
+    share = ""
+    if site_url and path:
+        share = (f'<link rel="canonical" href="{esc(site_url + path)}">\n'
+                 f'<meta property="og:url" content="{esc(site_url + path)}">\n')
+    social = (f'<meta property="og:site_name" content="{esc(SITE["name"])}">\n'
+              f'<meta property="og:title" content="{esc(title)} | {esc(SITE["name"])}">\n'
+              f'<meta property="og:description" content="{desc}">\n'
+              '<meta property="og:type" content="website">\n<meta property="og:locale" content="en_IN">\n'
+              '<meta name="twitter:card" content="summary">\n')
+    legal_links = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in LEGAL)
+    contact = contact_html()
     return f"""<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | India Invest Guide</title>
+<title>{esc(title)} | {esc(SITE["name"])}</title>
 <meta name="description" content="{desc}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martel:wght@700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+{share}{social}<link rel="preload" href="{up}fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231c2340'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e3a21a' font-family='Georgia'>₹</text></svg>">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="{up}index.html">India Invest <span>Guide</span></a>
+<a class="brand" href="{up}index.html">{brand_html()}</a>
 <nav aria-label="Main"><ul class="nav">{nav}</ul></nav>
 <form id="site-search" class="search" role="search" data-base="{up}" autocomplete="off">
 <input type="search" placeholder="Search stocks, funds, gold, bonds…  ( / )" aria-label="Search the whole site" aria-expanded="false" aria-controls="search-results">
@@ -80,13 +94,20 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 </div></main>
 <footer class="site-foot"><div class="wrap">
 <p>{esc(DISCLAIMER)}</p>
-<p>Data last updated {esc(updated)}. Source code and data on <a href="{REPO}">GitHub</a>.</p>
+<p>Data last updated {esc(updated)}. {legal_links}{" · " + contact if contact else ""}</p>
 </div></footer>
 <script src="{up}app.js"></script>
 <script src="{up}search.js"></script>
+{analytics_snippet()}
 </body>
 </html>
 """
+
+
+NOT_FOUND = """<div class="prose"><h1>Page not found</h1>
+<p class="lede">That page does not exist, or it has moved.</p>
+<p>Try the search box at the top (press <strong>/</strong>), or go to the <a href="index.html">home page</a>,
+<a href="funds.html">mutual funds</a> or <a href="stocks.html">stocks</a>.</p></div>"""
 
 
 def disclaimer_box() -> str:
@@ -177,9 +198,7 @@ def research_items(depth: int = 0) -> list[dict]:
 
 def research_list(items: list[dict], limit: int | None = None) -> str:
     if not items:
-        return ("<div class='empty'><p>No research reports yet. Reports appear here after a question is "
-                f"asked to the AI research team (<a href='{REPO}/actions/workflows/ask.yml'>run it on "
-                "GitHub</a>).</p></div>")
+        return "<div class='empty'><p>No research reports have been published yet. Check back soon.</p></div>"
     lis = "".join(f'<li><a href="research/{esc(i["slug"])}.html">{esc(i["title"])}</a>'
                   f'<div class="small muted">{esc(i["date"])}</div></li>' for i in items[:limit])
     return f'<ul class="report-list">{lis}</ul>'
@@ -539,18 +558,18 @@ def research_page(ctx) -> str:
     return f"""<div class="prose"><h1>Research</h1>
 <p class="lede">Reports written by an AI research team: a lead researcher who briefs specialists in
 company analysis, the economy, price history, risk and mutual funds. Every figure links to its source,
-and every report ends with the bull case, the bear case and what to watch, never a buy or sell call.</p>
+and every report ends with the bull case, the bear case and what to watch. None of it is a recommendation.</p>
 {research_list(ctx["research"])}</div>"""
 
 
 def about_page(ctx) -> str:
     return f"""<div class="prose"><h1>About this project</h1>
-<p class="lede">India Invest Guide turns public data about Indian stocks and mutual funds into
+<p class="lede">{esc(SITE["name"])} turns public data about Indian stocks and mutual funds into
 plain-English analysis for people starting from zero.</p>
 <h2>How it works</h2>
-<p>Every night a script downloads fresh data from AMFI, mfapi.in, NSE and Yahoo Finance, computes the
+<p>Every night the site downloads fresh data from AMFI, mfapi.in, NSE and Yahoo Finance, computes the
 same set of return and risk measures for every stock, fund and index, and rebuilds this website. The
-code runs on GitHub Actions and is open on <a href="{REPO}">GitHub</a>.</p>
+update runs automatically, so the figures you see are never more than a day old.</p>
 <p>On top of the data sits an AI research team. A lead agent plans each question, follows a written
 research method, and briefs five specialists (equity, macro, quant, risk and mutual funds), each with
 its own data tools. Every number in a report carries a citation, and an automatic check rewrites any
@@ -578,10 +597,12 @@ ratios, gold, silver, crude and ETFs), <a href="https://www.rbi.org.in">RBI</a> 
 <a href="https://fred.stlouisfed.org">FRED</a> (OECD bond yields for India), <a href="https://data.worldbank.org">World Bank</a>
 (long-run economic data) and Google News (headlines).</p>
 <h2>Credits</h2>
-<p>The agent design is inspired by <a href="https://github.com/TauricResearch/TradingAgents">TradingAgents</a>
-by Tauric Research (Xiao et al., 2024). This project is a separate implementation in Python for Indian
-securities only.</p>
-<p>Built by <a href="https://github.com/krishnab1810">krishnab1810</a>.</p></div>"""
+<p>The agent design is inspired by the TradingAgents research project by Tauric Research
+(Xiao et al., 2024, <a href="https://arxiv.org/abs/2412.20138">arXiv:2412.20138</a>). This website is a
+separate implementation for Indian securities only.</p>
+{('<p>' + esc(SITE["owner_line"]) + '</p>') if SITE["owner_line"] else ''}
+<p>Please read the <a href="disclaimer.html">Disclaimer</a>, <a href="privacy.html">Privacy</a> and
+<a href="terms.html">Terms</a> pages.{(' Contact: ' + contact_html() + '.') if SITE["contact_email"] else ''}</p></div>"""
 
 
 def report_page(item: dict) -> str:
@@ -630,7 +651,7 @@ def build_details(ctx: dict, updated: str) -> int:
         name = f.get("company") if f is not None and isinstance(f.get("company"), str) else sym
         body = detail.stock_page(sym, s, f, prices, raw["statements"], nifty)
         (OUT / "stocks" / f"{sym}.html").write_text(
-            page("stocks.html", f"{name} ({sym})", body, updated, depth=1,
+            page("stocks.html", f"{name} ({sym})", body, updated, depth=1, path=f"stocks/{sym}.html",
                  description=f"{name}: share price history, returns, valuation versus sector peers, revenue and profit."),
             encoding="utf-8")
         count += 1
@@ -664,7 +685,7 @@ def build_details(ctx: dict, updated: str) -> int:
         body = detail.fund_page(r, load_nav(base, code), bench, "Nifty 50 index fund",
                                 cat.loc[r["category"]] if r["category"] in cat.index else None, peers, ctx["fund_pages"])
         (OUT / "funds" / f"{code}.html").write_text(
-            page("funds.html", r["scheme_name"], body, updated, depth=1,
+            page("funds.html", r["scheme_name"], body, updated, depth=1, path=f"funds/{code}.html",
                  description=f"{r['scheme_name']}: returns, risk, worst fall and rank in its category."),
             encoding="utf-8")
         count += 1
@@ -679,6 +700,7 @@ def main() -> int:
     (OUT / "research").mkdir(parents=True)
     for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
+    shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
 
     status = json.loads((DATA / "last_updated.json").read_text()) if (DATA / "last_updated.json").exists() else {}
     updated = status.get("updated_at", datetime.now(IST).strftime("%d %b %Y"))
@@ -723,6 +745,9 @@ def main() -> int:
         "calculators.html": ("Calculators", calculators_page),
         "research.html": ("Research", research_page),
         "learn.html": ("Learn", learn_page),
+        "disclaimer.html": ("Disclaimer", legal.disclaimer_page),
+        "privacy.html": ("Privacy", legal.privacy_page),
+        "terms.html": ("Terms", legal.terms_page),
         "about.html": ("About", about_page),
     }
     descriptions = {
@@ -738,7 +763,9 @@ def main() -> int:
                                 encoding="utf-8")
     for item in ctx["research"]:
         (OUT / "research" / f"{item['slug']}.html").write_text(
-            page("research.html", item["title"], report_page(item), updated, depth=1), encoding="utf-8")
+            page("research.html", item["title"], report_page(item), updated, depth=1,
+                 path=f"research/{item['slug']}.html"), encoding="utf-8")
+    (OUT / "404.html").write_text(page("404.html", "Page not found", NOT_FOUND, updated, path=""), encoding="utf-8")
     index = search_index.build_index(ctx)
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     urls = sorted({e[3].split("#")[0] for e in index} | set(pages) | {f"research/{i['slug']}.html" for i in ctx["research"]})
