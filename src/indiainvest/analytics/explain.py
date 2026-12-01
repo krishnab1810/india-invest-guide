@@ -49,6 +49,21 @@ GLOSSARY = {
     "expense_ratio": ("Expense ratio",
                       "The yearly fee a fund charges, taken out of the NAV automatically. 1% means ₹1 a "
                       "year for every ₹100 invested."),
+    "ipo": ("IPO (initial public offering)",
+            "The first time a company sells its shares to the public. After it, the shares trade on the stock "
+            "exchange like any other."),
+    "price_band": ("Price band",
+                   "The range, such as ₹95 to ₹100, within which you may bid in an IPO. The final price is set "
+                   "inside the band after bidding closes."),
+    "ofs": ("Offer for sale (OFS)",
+            "Existing owners selling part of their shares in an IPO. The company itself receives none of that "
+            "money; only a fresh issue brings money into the company."),
+    "anchor_investor": ("Anchor investor",
+                        "A large institution that buys a block of shares at a fixed price the day before an IPO "
+                        "opens, and agrees not to sell them for 30 to 90 days."),
+    "gmp": ("Grey market premium (GMP)",
+            "An unofficial price people quote for an IPO's shares before they list. It is not regulated or "
+            "reported by the exchanges, and it has often been wrong about the listing price."),
     "bond_yield": ("Bond yield",
                    "The yearly return you would earn on a bond at its current price if you held it to maturity. "
                    "When a bond's price falls its yield rises, and the other way round."),
