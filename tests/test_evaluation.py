@@ -72,3 +72,19 @@ def test_evaluate_script_stops_with_a_clear_message_when_no_question_matches():
     r = subprocess.run([sys.executable, str(root / "scripts" / "evaluate.py"), "--only", "no-such-words"],
                        capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
     assert r.returncode == 2 and "snapshot-reliance" in r.stderr
+
+
+def test_provider_failure_is_reported_not_crashed():
+    from indiainvest import evaluation as ev
+    g = ev.error_grade({"id": "snapshot-reliance", "question": "Q?"}, "AI provider rejected the request (HTTP 503)")
+    assert not g.passed and g.score == 0
+    md = ev.render([g], "01 Dec 2026, 12:30 IST", "google / x")
+    assert "snapshot-reliance" in md or "Q?" in md
+    assert "0 of 1" in md
+    assert ev.to_json([g])
+
+
+def test_evaluate_workflow_offers_a_model_and_defaults_gemini_to_the_light_one():
+    from pathlib import Path
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "evaluate.yml").read_text()
+    assert "model:" in wf and "gemini-3.5-flash-lite" in wf and '--model "$MODEL"' in wf

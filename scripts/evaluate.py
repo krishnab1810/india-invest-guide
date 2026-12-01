@@ -47,7 +47,12 @@ def main() -> int:
     for q in questions:
         print(f"→ {q['question']}", flush=True)
         team = Team(llm)
-        res = team.research(q["question"])
+        try:
+            res = team.research(q["question"])
+        except RuntimeError as err:          # provider overloaded or rejected the request
+            print(f"  FAILED: {err}", flush=True)
+            grades.append(ev.error_grade(q, str(err)))
+            continue
         (out / "answers").mkdir(exist_ok=True)
         (out / "answers" / f"{q['id']}.md").write_text(res.markdown(llm.name, llm.model), encoding="utf-8")
         g = ev.grade(q, res.answer, res.sources, [t[2] for t in team.tool_log], len(team.book.sources),
