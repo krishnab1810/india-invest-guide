@@ -25,7 +25,7 @@ PROVIDERS = {
     "google": {"key": "GEMINI_API_KEY",
                "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
                # gemini-2.5-flash is closed to new users (404). Google recommends 3.8 Flash for new projects.
-               "model": "gemini-3.8-flash"},
+               "model": "gemini-3.5-flash-lite"},
     "openrouter": {"key": "OPENROUTER_API_KEY", "base_url": "https://openrouter.ai/api/v1", "model": None},
     "ollama": {"key": None, "base_url": "http://localhost:11434/v1", "model": None},
 }

@@ -215,7 +215,7 @@ def test_provider_selection(monkeypatch):
     assert llm.name == "anthropic" and llm.model == "claude-sonnet-5-5"
     monkeypatch.setenv("GEMINI_API_KEY", "g-test")
     g = from_env("google")
-    assert g.name == "google" and g.model == "gemini-3.8-flash"
+    assert g.name == "google" and g.model == "gemini-3.5-flash-lite"
     assert "generativelanguage" in str(g.client.base_url)
     monkeypatch.setenv("OPENAI_API_KEY", "o-test")
     with pytest.raises(RuntimeError, match="LLM_MODEL"):
