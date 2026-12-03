@@ -36,14 +36,14 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Median fund: Large & Mid Cap Fund | 37 | 5.8% | 13.7% | 14.1% | 15.0% | 0.48 | -18.5% |
 | Median fund: Large Cap Fund | 34 | 4.2% | 12.5% | 11.6% | 13.6% | 0.42 | -17.4% |
 | Median fund: Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | 2.25 | -0.0% |
-| Median fund: Mid Cap Fund | 33 | 7.0% | 15.5% | 15.7% | 16.3% | 0.56 | -20.9% |
+| Median fund: Mid Cap Fund | 33 | 6.3% | 15.1% | 15.6% | 16.3% | 0.53 | -20.9% |
 | Median fund: Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | 1.80 | -0.2% |
-| Median fund: Multi Asset Allocation | 37 | 5.2% | 14.2% | 13.6% | 10.2% | 0.78 | -10.8% |
-| Median fund: Multi Cap Fund | 32 | 8.0% | 14.2% | 14.9% | 15.1% | 0.52 | -19.4% |
-| Median fund: Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | -4.74 | 0.0% |
+| Median fund: Multi Asset Allocation | 37 | 4.9% | 13.8% | 13.6% | 10.2% | 0.76 | -10.8% |
+| Median fund: Multi Cap Fund | 32 | 7.4% | 13.5% | 14.8% | 15.0% | 0.49 | -19.4% |
+| Median fund: Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | -4.75 | 0.0% |
 | Median fund: Short Duration Fund | 24 | 4.6% | 7.2% | 6.5% | 1.0% | 0.74 | -0.9% |
-| Median fund: Small Cap Fund | 37 | 10.7% | 12.7% | 15.4% | 17.1% | 0.38 | -23.7% |
-| Median fund: Value Fund | 23 | 2.5% | 12.2% | 14.5% | 14.1% | 0.40 | -18.0% |
+| Median fund: Small Cap Fund | 37 | 10.9% | 12.6% | 15.5% | 17.1% | 0.36 | -23.7% |
+| Median fund: Value Fund | 23 | 2.0% | 11.7% | 14.4% | 14.1% | 0.37 | -18.0% |
 | Index: Nifty 50 | 1 | -1.1% | 8.5% | 8.6% | 13.7% | 0.15 | -16.5% |
 | Index: Nifty 500 | 1 | 1.4% | 10.2% | 10.4% | 14.7% | 0.25 | -18.8% |
 | Index: Nifty Bank | 1 | 7.5% | 12.7% | 12.0% | 16.6% | 0.37 | -18.3% |
@@ -59,11 +59,11 @@ Index levels exclude dividends, so they understate what investors actually earne
 |---|---|---|---|---|---|---|---|
 | Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | – | – |
 | Short Duration Fund | 24 | 4.6% | 7.2% | 6.5% | 1.0% | – | – |
-| Corporate Bond Fund | 21 | 4.0% | 7.0% | 6.3% | 1.1% | – | – |
-| Banking and PSU Fund | 21 | 4.0% | 6.9% | 6.2% | 1.1% | – | – |
+| Corporate Bond Fund | 21 | 4.1% | 7.0% | 6.3% | 1.1% | – | – |
+| Banking and PSU Fund | 21 | 4.1% | 6.9% | 6.2% | 1.1% | – | – |
 | Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | – | – |
-| Dynamic Bond | 23 | 3.7% | 6.7% | 6.0% | 2.1% | – | – |
-| Gilt Fund | 24 | 3.0% | 6.0% | 5.5% | 3.2% | – | – |
+| Dynamic Bond | 23 | 3.8% | 6.8% | 6.1% | 2.1% | – | – |
+| Gilt Fund | 24 | 3.2% | 6.1% | 5.5% | 3.2% | – | – |
 | Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | – | – |
 | Mid Cap Fund | 33 | 7.0% | 15.5% | 15.7% | 16.3% | 89% | 100% |
 | Multi Cap Fund | 32 | 8.0% | 14.2% | 14.9% | 15.1% | 96% | 100% |
@@ -90,131 +90,131 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | ICICI Prudential Aggressive Hybrid Fund | 13.6% | 15.3% | 0.70 | -11.2% | 85 |
-| 2 | Edelweiss Aggressive Hybrid Fund | 13.8% | 14.3% | 0.67 | -12.0% | 83 |
-| 3 | SBI AGGRESSIVE HYBRID FUND | 13.3% | 11.1% | 0.67 | -11.6% | 79 |
-| 4 | Navi Aggressive Hybrid Fund | 13.1% | 12.7% | 0.57 | -12.8% | 76 |
-| 5 | BARODA BNP PARIBAS AGGRESSIVE HYBRID FUND | 12.2% | – | 0.55 | -12.9% | 71 |
+| 1 | ICICI Prudential Aggressive Hybrid Fund | 13.2% | 15.0% | 0.65 | -11.2% | 85 |
+| 2 | Edelweiss Aggressive Hybrid Fund | 13.3% | 14.1% | 0.63 | -12.0% | 83 |
+| 3 | SBI AGGRESSIVE HYBRID FUND | 13.0% | 11.0% | 0.65 | -11.6% | 79 |
+| 4 | Navi Aggressive Hybrid Fund | 13.0% | 12.5% | 0.56 | -12.8% | 79 |
+| 5 | BARODA BNP PARIBAS AGGRESSIVE HYBRID FUND | 11.9% | – | 0.51 | -12.9% | 72 |
 
 ### Arbitrage Fund (39 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Arbitrage Fund | 7.5% | 7.2% | 0.92 | -0.4% | 88 |
-| 2 | Tata Arbitrage Fund | 7.5% | 7.0% | 0.97 | -0.4% | 85 |
-| 3 | Kotak Arbitrage Fund | 7.5% | 7.1% | 0.92 | -0.5% | 80 |
-| 4 | Edelweiss Arbitrage Fund | 7.4% | 7.0% | 0.86 | -0.4% | 76 |
-| 5 | ADITYA BIRLA SUN LIFE ARBITRAGE FUND | 7.5% | 6.9% | 0.88 | -0.5% | 72 |
+| 1 | Invesco India Arbitrage Fund | 7.4% | 7.1% | 0.76 | -0.4% | 89 |
+| 2 | Tata Arbitrage Fund | 7.4% | 6.9% | 0.78 | -0.4% | 85 |
+| 3 | Edelweiss Arbitrage Fund | 7.3% | 6.9% | 0.72 | -0.4% | 82 |
+| 4 | Kotak Arbitrage Fund | 7.4% | 7.0% | 0.73 | -0.5% | 79 |
+| 5 | ADITYA BIRLA SUN LIFE ARBITRAGE FUND | 7.3% | 6.8% | 0.71 | -0.5% | 74 |
 
 ### Balanced Advantage / Dynamic Asset Allocation (38 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | DSP Dynamic Asset Allocation Fund | 12.3% | 10.3% | 0.93 | -7.9% | 83 |
-| 2 | Axis Balanced Advantage Fund | 13.1% | 11.1% | 0.79 | -9.6% | 80 |
-| 3 | Mirae Asset Balanced Advantage Fund | 11.2% | – | 0.61 | -7.5% | 77 |
-| 4 | WhiteOak Capital Balanced Advantage Fund | 12.8% | – | 0.73 | -9.6% | 77 |
-| 5 | Aditya Birla Sun Life Balanced Advantage Fund | 13.2% | 11.7% | 0.78 | -8.7% | 76 |
+| 1 | DSP Dynamic Asset Allocation Fund | 11.8% | 10.2% | 0.86 | -7.9% | 83 |
+| 2 | Axis Balanced Advantage Fund | 12.7% | 10.9% | 0.75 | -9.6% | 80 |
+| 3 | Mirae Asset Balanced Advantage Fund | 11.0% | – | 0.57 | -7.5% | 77 |
+| 3 | WhiteOak Capital Balanced Advantage Fund | 12.5% | – | 0.70 | -9.6% | 77 |
+| 5 | Aditya Birla Sun Life Balanced Advantage Fund | 12.9% | 11.5% | 0.74 | -8.7% | 76 |
 
 ### Banking and PSU Fund (21 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | UTI Banking & PSU Debt Fund | 7.4% | 7.8% | 1.24 | -1.1% | 81 |
+| 1 | UTI Banking & PSU Debt Fund | 7.4% | 7.8% | 1.26 | -1.1% | 81 |
 | 2 | Franklin India Banking & PSU Debt Fund | 7.3% | 6.4% | 0.81 | -1.0% | 79 |
-| 3 | LIC MF Banking & PSU Debt Fund | 7.1% | 6.3% | 0.54 | -0.6% | 78 |
+| 3 | LIC MF Banking & PSU Debt Fund | 7.1% | 6.3% | 0.55 | -0.6% | 78 |
 | 4 | Bandhan Banking and PSU Debt Fund | 7.0% | 6.3% | 0.54 | -0.7% | 75 |
-| 5 | Kotak Banking and PSU Debt Fund | 7.1% | 6.4% | 0.46 | -1.1% | 68 |
+| 5 | ITI Banking & PSU Debt Fund | 6.9% | 6.3% | 0.43 | -0.4% | 69 |
 
 ### Conservative Hybrid Fund (18 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Parag Parikh Conservative Hybrid Fund | 8.8% | 9.2% | 0.83 | -2.7% | 87 |
-| 2 | ICICI Prudential Conservative Hybrid Fund | 8.9% | 8.7% | 0.73 | -3.1% | 86 |
-| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.8% | 8.4% | 1.14 | -2.1% | 78 |
-| 4 | SBI CONSERVATIVE HYBRID FUND | 8.4% | 8.2% | 0.50 | -3.6% | 68 |
-| 5 | Aditya Birla Sun Life Conservative Hybrid Fund | 8.8% | 8.3% | 0.68 | -4.9% | 66 |
+| 1 | Parag Parikh Conservative Hybrid Fund | 8.7% | 9.1% | 0.80 | -2.7% | 87 |
+| 2 | ICICI Prudential Conservative Hybrid Fund | 8.9% | 8.6% | 0.72 | -3.1% | 86 |
+| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.8% | 8.3% | 1.10 | -2.1% | 78 |
+| 4 | SBI CONSERVATIVE HYBRID FUND | 8.3% | 8.2% | 0.50 | -3.6% | 70 |
+| 5 | DSP Conservative Hybrid Fund | 8.5% | 8.2% | 0.60 | -4.5% | 67 |
 
 ### Corporate Bond Fund (21 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Franklin India Corporate Bond Fund | 7.8% | 6.7% | 1.04 | -0.8% | 86 |
-| 2 | AXIS Corporate Bond Fund | 7.4% | 6.7% | 0.83 | -0.9% | 82 |
-| 3 | HSBC Corporate Bond Fund | 7.1% | – | 0.56 | -0.7% | 75 |
+| 1 | Franklin India Corporate Bond Fund | 7.8% | 6.7% | 1.03 | -0.8% | 86 |
+| 2 | AXIS Corporate Bond Fund | 7.5% | 6.7% | 0.84 | -0.9% | 82 |
+| 3 | HSBC Corporate Bond Fund | 7.2% | – | 0.58 | -0.7% | 75 |
 | 4 | Nippon India Corporate Bond Fund | 7.3% | 6.7% | 0.66 | -0.9% | 75 |
-| 5 | BARODA BNP PARIBAS CORPORATE BOND FUND | 7.6% | – | 1.00 | -2.3% | 68 |
+| 5 | BARODA BNP PARIBAS CORPORATE BOND FUND | 7.7% | – | 1.02 | -2.3% | 68 |
 
 ### Dynamic Bond (23 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Aditya Birla Sun Life Dynamic Term Fund | 7.6% | 7.2% | 0.53 | -1.2% | 87 |
-| 2 | 360 ONE Dynamic Term Fund | 7.8% | 6.7% | 0.75 | -2.1% | 82 |
-| 3 | SBI DYNAMIC TERM FUND | 7.4% | 6.9% | 0.46 | -1.6% | 82 |
-| 4 | ICICI Prudential Dynamic Term Fund | 7.2% | 6.9% | 0.43 | -1.8% | 74 |
-| 5 | Kotak Dynamic Term Fund | 7.6% | 6.5% | 0.46 | -2.4% | 72 |
+| 1 | Aditya Birla Sun Life Dynamic Term Fund | 7.6% | 7.2% | 0.54 | -1.2% | 87 |
+| 2 | 360 ONE Dynamic Term Fund | 7.9% | 6.7% | 0.78 | -2.1% | 83 |
+| 3 | SBI DYNAMIC TERM FUND | 7.4% | 6.9% | 0.47 | -1.6% | 81 |
+| 4 | ICICI Prudential Dynamic Term Fund | 7.3% | 6.9% | 0.43 | -1.8% | 74 |
+| 5 | Kotak Dynamic Term Fund | 7.7% | 6.5% | 0.48 | -2.4% | 73 |
 
 ### ELSS (38 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital ELSS Tax Saver Fund | 16.5% | – | 0.70 | -16.4% | 94 |
-| 2 | Baroda BNP Paribas ELSS Tax Saver Fund | 14.5% | – | 0.54 | -17.3% | 80 |
-| 3 | DSP ELSS Tax Saver Fund | 14.9% | 14.6% | 0.58 | -16.9% | 80 |
-| 4 | HSBC ELSS Tax saver Fund | 16.2% | – | 0.58 | -19.2% | 79 |
-| 5 | HDFC ELSS - Tax Saver Fund | 14.0% | 15.9% | 0.59 | -14.8% | 79 |
+| 1 | WhiteOak Capital ELSS Tax Saver Fund | 16.1% | – | 0.67 | -16.4% | 94 |
+| 2 | HSBC ELSS Tax saver Fund | 15.9% | – | 0.56 | -19.2% | 81 |
+| 3 | Baroda BNP Paribas ELSS Tax Saver Fund | 14.1% | – | 0.51 | -17.3% | 79 |
+| 4 | DSP ELSS Tax Saver Fund | 14.2% | 14.3% | 0.54 | -16.9% | 78 |
+| 5 | HDFC ELSS - Tax Saver Fund | 13.6% | 15.6% | 0.55 | -14.8% | 77 |
 
 ### Flexi Cap Fund (46 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Bajaj Finserv Flexi Cap Fund | 17.7% | – | 0.82 | -17.5% | 89 |
-| 2 | HDFC Flexi Cap Fund | 17.5% | 19.2% | 0.89 | -13.3% | 83 |
-| 3 | Helios Flexi Cap Fund | 18.3% | – | 0.72 | -18.2% | 82 |
-| 4 | Invesco India Flexi Cap Fund | 18.1% | – | 0.73 | -19.4% | 81 |
-| 5 | ITI Flexi Cap Fund | 19.3% | – | 0.77 | -21.4% | 80 |
+| 1 | Bajaj Finserv Flexi Cap Fund | 17.4% | – | 0.80 | -17.5% | 89 |
+| 2 | Helios Flexi Cap Fund | 18.0% | – | 0.70 | -18.2% | 83 |
+| 3 | HDFC Flexi Cap Fund | 17.0% | 18.8% | 0.85 | -13.3% | 82 |
+| 4 | Invesco India Flexi Cap Fund | 17.4% | – | 0.69 | -19.4% | 80 |
+| 5 | ITI Flexi Cap Fund | 18.9% | – | 0.75 | -21.4% | 80 |
 
 ### Focused Fund (28 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | ICICI Prudential Focused Fund | 18.2% | 17.3% | 0.84 | -16.8% | 82 |
-| 2 | HDFC Focused Fund | 17.1% | 19.6% | 0.87 | -14.0% | 81 |
-| 3 | Invesco India Focused Fund | 22.4% | 17.1% | 0.97 | -22.0% | 80 |
-| 4 | Kotak Focused Fund | 16.5% | 14.3% | 0.68 | -18.4% | 80 |
-| 5 | Canara Robeco Focused Fund | 15.3% | 14.0% | 0.63 | -18.1% | 76 |
+| 1 | ICICI Prudential Focused Fund | 17.7% | 17.0% | 0.80 | -16.8% | 82 |
+| 2 | HDFC Focused Fund | 16.5% | 19.2% | 0.83 | -14.0% | 81 |
+| 3 | Invesco India Focused Fund | 21.5% | 16.7% | 0.92 | -22.0% | 80 |
+| 4 | Kotak Focused Fund | 16.0% | 13.9% | 0.65 | -18.4% | 78 |
+| 5 | ITI Focused Fund | 16.3% | – | 0.60 | -18.4% | 77 |
 
 ### Gilt Fund (24 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Gilt Fund | 7.0% | 5.9% | 0.16 | -3.0% | 86 |
-| 2 | Bandhan Gilt   Fund | 8.1% | 6.4% | 0.47 | -4.1% | 82 |
-| 3 | SBI GILT FUND | 6.6% | 6.3% | 0.02 | -3.2% | 82 |
-| 4 | BARODA BNP PARIBAS GILT FUND | 6.5% | 5.6% | -0.00 | -2.6% | 78 |
-| 5 | ICICI Prudential Gilt Fund | 6.5% | 6.1% | -0.02 | -3.7% | 72 |
+| 1 | Axis Gilt Fund | 7.1% | 6.0% | 0.18 | -3.0% | 86 |
+| 2 | Bandhan Gilt   Fund | 8.2% | 6.4% | 0.49 | -4.1% | 82 |
+| 3 | SBI GILT FUND | 6.6% | 6.3% | 0.04 | -3.2% | 82 |
+| 4 | BARODA BNP PARIBAS GILT FUND | 6.5% | 5.6% | 0.01 | -2.6% | 78 |
+| 5 | UTI - Gilt Fund | 6.5% | 5.6% | -0.01 | -3.2% | 72 |
 
 ### Large & Mid Cap Fund (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Large & Mid Cap Fund | 23.7% | 20.1% | 1.01 | -19.9% | 86 |
-| 2 | Motilal Oswal Large and Midcap Fund | 19.8% | 19.1% | 0.68 | -26.1% | 79 |
-| 3 | Bandhan Large & Mid Cap Fund | 17.1% | 18.3% | 0.74 | -18.3% | 79 |
-| 4 | HSBC Large & Mid Cap Fund | 18.2% | 16.4% | 0.65 | -25.1% | 75 |
-| 5 | Edelweiss Large & Mid Cap Fund | 14.4% | 14.6% | 0.52 | -18.2% | 72 |
+| 1 | Invesco India Large & Mid Cap Fund | 22.8% | 19.6% | 0.96 | -19.9% | 86 |
+| 2 | Motilal Oswal Large and Midcap Fund | 19.7% | 19.2% | 0.68 | -26.1% | 79 |
+| 3 | Bandhan Large & Mid Cap Fund | 16.7% | 18.0% | 0.70 | -18.3% | 79 |
+| 4 | HSBC Large & Mid Cap Fund | 17.6% | 16.0% | 0.62 | -25.1% | 75 |
+| 5 | Edelweiss Large & Mid Cap Fund | 13.8% | 14.3% | 0.48 | -18.2% | 71 |
 
 ### Large Cap Fund (34 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital Large Cap Fund | 15.3% | – | 0.64 | -15.2% | 91 |
-| 2 | Invesco India Large Cap Fund | 16.3% | 13.5% | 0.67 | -19.7% | 79 |
-| 3 | BARODA BNP PARIBAS LARGE CAP FUND | 13.9% | – | 0.55 | -18.2% | 78 |
-| 4 | Nippon India Large Cap Fund | 13.7% | 15.6% | 0.52 | -15.4% | 76 |
-| 5 | Canara Robeco Large Cap Fund | 13.3% | 11.9% | 0.50 | -17.3% | 74 |
+| 1 | WhiteOak Capital Large Cap Fund | 14.8% | – | 0.61 | -15.2% | 91 |
+| 2 | BARODA BNP PARIBAS LARGE CAP FUND | 13.4% | – | 0.51 | -18.2% | 78 |
+| 3 | Invesco India Large Cap Fund | 15.5% | 13.0% | 0.62 | -19.7% | 77 |
+| 4 | Nippon India Large Cap Fund | 13.2% | 15.3% | 0.48 | -15.4% | 76 |
+| 5 | Taurus Large Cap Fund | 15.6% | 13.5% | 0.64 | -18.0% | 74 |
 
 ### Liquid Fund (48 funds)
 
@@ -230,81 +230,81 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital Mid Cap Fund | 19.5% | – | 0.81 | -19.3% | 91 |
-| 2 | Invesco India Mid Cap Fund | 24.1% | 21.1% | 1.01 | -20.1% | 88 |
-| 3 | Edelweiss Mid Cap Fund | 18.5% | 18.9% | 0.72 | -20.1% | 76 |
-| 4 | Axis Midcap Fund | 16.7% | 14.1% | 0.68 | -19.5% | 74 |
-| 5 | HSBC Midcap Fund | 20.9% | – | 0.76 | -26.0% | 73 |
+| 1 | WhiteOak Capital Mid Cap Fund | 19.2% | – | 0.79 | -19.3% | 91 |
+| 2 | Invesco India Mid Cap Fund | 23.2% | 20.6% | 0.95 | -20.1% | 88 |
+| 3 | Edelweiss Mid Cap Fund | 17.9% | 18.6% | 0.68 | -20.1% | 76 |
+| 4 | Axis Midcap Fund | 16.3% | 13.9% | 0.65 | -19.5% | 74 |
+| 5 | HSBC Midcap Fund | 20.5% | – | 0.73 | -26.0% | 73 |
 
 ### Money Market Fund (27 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | Tata Money Market Fund | 7.4% | 6.9% | 2.17 | -0.3% | 80 |
-| 2 | Axis Money Market Fund | 7.4% | 6.9% | 2.04 | -0.2% | 79 |
-| 3 | Nippon India Money Market Fund | 7.3% | 6.9% | 1.85 | -0.2% | 71 |
+| 2 | Axis Money Market Fund | 7.4% | 6.9% | 2.03 | -0.2% | 79 |
+| 3 | Nippon India Money Market Fund | 7.3% | 6.9% | 1.84 | -0.2% | 71 |
 | 4 | Bandhan Money  Market Fund | 7.3% | 6.8% | 1.99 | -0.2% | 70 |
-| 5 | Kotak Money Market Fund | 7.3% | 6.8% | 1.87 | -0.2% | 69 |
+| 5 | Kotak Money Market Fund | 7.3% | 6.8% | 1.86 | -0.2% | 69 |
 
 ### Multi Asset Allocation (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital Multi Asset Allocation Fund | 15.6% | – | 1.55 | -6.1% | 85 |
-| 2 | DSP Multi Asset Allocation Fund | 17.2% | – | 1.18 | -9.7% | 83 |
-| 3 | Nippon India Multi Asset Allocation Fund | 17.0% | 15.3% | 1.04 | -10.8% | 75 |
-| 4 | Quant Multi Asset Allocation Fund | 18.3% | 18.0% | 1.03 | -15.9% | 64 |
-| 5 | Aditya Birla Sun Life Multi Asset Allocation Fund | 16.1% | – | 0.90 | -12.8% | 64 |
+| 1 | WhiteOak Capital Multi Asset Allocation Fund | 15.4% | – | 1.51 | -6.1% | 85 |
+| 2 | DSP Multi Asset Allocation Fund | 16.9% | – | 1.15 | -9.7% | 83 |
+| 3 | Nippon India Multi Asset Allocation Fund | 16.6% | 15.2% | 1.00 | -10.8% | 75 |
+| 4 | Quant Multi Asset Allocation Fund | 17.8% | 17.6% | 0.99 | -15.9% | 64 |
+| 5 | Aditya Birla Sun Life Multi Asset Allocation Fund | 15.8% | – | 0.87 | -12.8% | 64 |
 
 ### Multi Cap Fund (32 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Multicap Fund | 19.5% | – | 0.86 | -18.1% | 90 |
-| 2 | WhiteOak Capital Multi Cap Fund | 17.7% | – | 0.76 | -16.9% | 90 |
-| 3 | LIC MF Multi Cap Fund | 17.6% | – | 0.70 | -19.3% | 81 |
-| 4 | BANK OF INDIA MULTI CAP FUND | 16.7% | – | 0.63 | -20.3% | 70 |
-| 5 | Kotak Multi Cap Fund | 16.5% | 18.8% | 0.62 | -21.0% | 70 |
+| 1 | Axis Multicap Fund | 19.3% | – | 0.85 | -18.1% | 90 |
+| 2 | WhiteOak Capital Multi Cap Fund | 17.4% | – | 0.75 | -16.9% | 90 |
+| 3 | LIC MF Multi Cap Fund | 17.4% | – | 0.69 | -19.3% | 81 |
+| 4 | BANK OF INDIA MULTI CAP FUND | 16.4% | – | 0.61 | -20.3% | 70 |
+| 5 | Kotak Multi Cap Fund | 15.9% | 18.5% | 0.58 | -21.0% | 70 |
 
 ### Overnight Fund (43 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | BANK OF INDIA OVERNIGHT FUND | 6.1% | 5.9% | -1.79 | 0.0% | 84 |
-| 2 | Axis Overnight Fund | 6.0% | 5.8% | -4.16 | 0.0% | 78 |
-| 3 | Tata Overnight Fund | 6.0% | 5.8% | -4.42 | 0.0% | 74 |
-| 4 | Bajaj Finserv Overnight Fund | 6.0% | – | -3.69 | 0.0% | 73 |
-| 5 | Nippon India Overnight Fund | 6.0% | 5.8% | -4.31 | 0.0% | 72 |
+| 1 | BANK OF INDIA OVERNIGHT FUND | 6.1% | 5.9% | -1.77 | 0.0% | 84 |
+| 2 | Axis Overnight Fund | 6.0% | 5.8% | -4.17 | 0.0% | 78 |
+| 3 | Tata Overnight Fund | 6.0% | 5.8% | -4.43 | 0.0% | 74 |
+| 4 | Nippon India Overnight Fund | 6.0% | 5.8% | -4.32 | 0.0% | 72 |
+| 5 | Bajaj Finserv Overnight Fund | 6.0% | – | -3.70 | 0.0% | 72 |
 
 ### Short Duration Fund (24 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Short Term Fund | 7.6% | 6.8% | 1.11 | -0.8% | 84 |
+| 1 | Axis Short Term Fund | 7.6% | 6.8% | 1.12 | -0.8% | 84 |
 | 2 | ICICI Prudential Short Term Fund | 7.5% | 7.1% | 1.00 | -0.7% | 83 |
-| 3 | Aditya Birla Sun Life Short Term Fund | 7.4% | 6.8% | 0.88 | -0.7% | 73 |
-| 4 | Mahindra Manulife Short Term Fund | 7.5% | 6.6% | 0.99 | -1.1% | 69 |
-| 5 | BANK OF INDIA SHORT TERM FUND | 7.5% | 10.8% | 0.68 | -0.8% | 68 |
+| 3 | Aditya Birla Sun Life Short Term Fund | 7.4% | 6.8% | 0.89 | -0.7% | 73 |
+| 4 | Mahindra Manulife Short Term Fund | 7.5% | 6.6% | 0.98 | -1.1% | 69 |
+| 5 | BANK OF INDIA SHORT TERM FUND | 7.5% | 10.9% | 0.69 | -0.8% | 68 |
 
 ### Small Cap Fund (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Small Cap Fund | 21.3% | 21.4% | 0.82 | -23.4% | 91 |
-| 2 | BANDHAN Small Cap Fund | 20.6% | 20.6% | 0.80 | -23.3% | 88 |
-| 3 | ITI Small Cap Fund | 20.7% | 20.2% | 0.73 | -24.2% | 83 |
-| 4 | BANK OF INDIA SMALL CAP FUND | 17.5% | 19.4% | 0.58 | -27.1% | 73 |
-| 5 | Mahindra Manulife Small Cap Fund | 17.2% | – | 0.58 | -26.0% | 72 |
+| 1 | Invesco India Small Cap Fund | 20.7% | 21.1% | 0.79 | -23.4% | 90 |
+| 2 | BANDHAN Small Cap Fund | 20.4% | 20.7% | 0.80 | -23.3% | 90 |
+| 3 | ITI Small Cap Fund | 20.7% | 20.3% | 0.73 | -24.2% | 83 |
+| 4 | BANK OF INDIA SMALL CAP FUND | 17.6% | 19.6% | 0.58 | -27.1% | 73 |
+| 5 | Mahindra Manulife Small Cap Fund | 17.0% | – | 0.57 | -26.0% | 72 |
 
 ### Value Fund (23 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | DSP Value Fund | 16.7% | 14.5% | 0.91 | -16.5% | 84 |
-| 2 | Axis Value Fund | 18.5% | 17.7% | 0.84 | -20.2% | 83 |
-| 3 | ICICI Prudential Value Fund (erstwhile Value Discovery Fund) | 13.4% | 16.4% | 0.59 | -14.0% | 80 |
-| 4 | HDFC Value Fund | 16.2% | 15.5% | 0.69 | -18.4% | 74 |
-| 5 | LIC MF Value Fund | 17.0% | – | 0.60 | -25.2% | 70 |
+| 1 | DSP Value Fund | 16.2% | 14.7% | 0.85 | -16.5% | 89 |
+| 2 | Axis Value Fund | 18.0% | 17.3% | 0.81 | -20.2% | 82 |
+| 3 | ICICI Prudential Value Fund (erstwhile Value Discovery Fund) | 12.9% | 16.2% | 0.55 | -14.0% | 78 |
+| 4 | HDFC Value Fund | 15.6% | 15.2% | 0.65 | -18.4% | 73 |
+| 5 | LIC MF Value Fund | 17.0% | – | 0.60 | -25.2% | 71 |
 
 ## 5. Large-cap stocks: performance
 
