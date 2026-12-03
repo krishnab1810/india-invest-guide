@@ -115,7 +115,7 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
             val = fund.get(key)
             show = pct if key == "roe" else (lambda v: num(v, 1))
             vrows += f"<tr><td class='text'>{label}</td><td>{show(val)}</td><td>{show(med)}</td></tr>"
-        parts.append(f"<h2>Compared with its sector</h2><p>Medians of the Nifty 50 companies in {esc(sector)}. "
+        parts.append(f"<h2>Compared with its sector</h2><p>Medians of the tracked companies in {esc(sector)}. "
                      "A higher P/E than peers can reflect faster expected growth or a pricier share; the "
                      "numbers alone don't say which.</p><table class='compact'><thead><tr><th class='text'>Measure</th>"
                      f"<th>{esc(sym)}</th><th>Sector median</th></tr></thead><tbody>{vrows}</tbody></table>")

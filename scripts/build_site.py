@@ -210,7 +210,7 @@ def home(ctx) -> str:
     body += """<h2>What's on this site</h2><div class="cols three">
 <div><h3><a href="funds.html">Mutual funds</a></h3><p>Every direct-plan equity, debt and hybrid fund in
 22 SEBI categories, ranked on returns, risk and consistency. Sort and search all of them.</p></div>
-<div><h3><a href="stocks.html">Stocks</a></h3><p>The Nifty 50 companies: how they have performed, how
+<div><h3><a href="stocks.html">Stocks</a></h3><p>About 500 of India’s largest listed companies: how they have performed, how
 bumpy the ride was, and whether they are priced above or below their sector peers.</p></div>
 <div><h3><a href="commodities.html">Commodities</a></h3><p>Gold, silver and crude oil in rupees, the rupee itself and a
 gold ETF: year-by-year returns and how each has moved compared with shares.</p></div>
@@ -324,7 +324,7 @@ def stocks_page(ctx) -> str:
             f'{td_pct(r.get("roe"), False)}{td(r.get("debt_to_equity"), num(r.get("debt_to_equity")))}'
             "</tr>")
     return f"""<h1>Stocks</h1>
-<p class="lede">The Nifty 50 companies: past returns, how rough the ride was, and how their price compares
+<p class="lede">About 500 of India’s largest listed companies (the Nifty 500): past returns, how rough the ride was, and how their price compares
 with sector peers. "Cheaper than peers" describes the price; it is not a reason to buy.</p>
 <div class="table-tools"><label>Sector<select data-filter-for="stocks" data-field="sector">
 <option value="">All sectors</option>{opts}</select></label>
@@ -584,7 +584,7 @@ answer that slips into buy or sell language.</p>
 <li>Funds are compared with a Nifty 50 index fund, which includes dividends, rather than the price
 index, which leaves them out and would flatter active funds.</li>
 <li>Funds with under 3 years of history are not ranked, so a fund that only lived through a rising market cannot top a table.</li>
-<li>Peer valuation compares a stock's P/E with the median of the Nifty 50 members in its sector.</li>
+<li>Peer valuation compares a stock's P/E with the median of the tracked companies in its sector.</li>
 </ul>
 <h2>What this site will not do</h2>
 <p>It never tells anyone to buy, sell or hold a security, and it gives no target prices or allocation

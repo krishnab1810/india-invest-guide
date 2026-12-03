@@ -45,14 +45,23 @@ def update_equities(settings: dict, status: dict) -> dict:
     # Universe
     universe = None
     if eq.get("use_nifty50_constituents"):
-        try:
-            n50 = equity.fetch_nifty50_constituents()
-            universe = pd.DataFrame({"symbol": n50["Symbol"].str.strip(),
-                                     "company": n50.get("Company Name"),
-                                     "nse_industry": n50.get("Industry")})
-            status["nifty50_list"] = "ok"
-        except Exception as err:
-            status["nifty50_list"] = f"fell back to watchlist ({type(err).__name__})"
+        # Try the wider list first, then the Nifty 50, then the fixed watchlist.
+        order = [("nifty500", equity.fetch_nifty500_constituents), ("nifty50", equity.fetch_nifty50_constituents)]
+        if eq.get("universe", "nifty500") == "nifty50":
+            order = order[1:]
+        for label, fetch in order:
+            try:
+                members = fetch()
+                universe = pd.DataFrame({"symbol": members["Symbol"].str.strip(),
+                                         "company": members.get("Company Name"),
+                                         "nse_industry": members.get("Industry")})
+                universe = universe.drop_duplicates("symbol").reset_index(drop=True)
+                status["stock_list"] = f"{label} ok ({len(universe)} stocks)"
+                break
+            except Exception as err:
+                status["stock_list"] = f"{label} failed ({type(err).__name__}); trying the next list"
+        else:
+            status["stock_list"] = "fell back to watchlist"
     if universe is None:
         universe = pd.DataFrame({"symbol": eq["watchlist"]})
     extra = [s for s in eq.get("extra_symbols", []) if s not in set(universe["symbol"])]
@@ -104,16 +113,12 @@ def update_equities(settings: dict, status: dict) -> dict:
         traceback.print_exc()
 
     # Income statement summaries for the website's company pages (kept out of git, see data/raw).
-    stmts, missing = {}, 0
-    for sym in symbols:
-        try:
-            stmts[sym] = equity.statement_summary(sym)
-        except Exception:
-            missing += 1
-        time.sleep(0.2)
+    stmts, missing, skipped = equity.collect_statements(symbols, equity.statement_summary,
+                                                        budget_seconds=eq.get("statements_budget_minutes", 40) * 60)
     (config.RAW_DIR / "statements.json").write_text(json.dumps(stmts), encoding="utf-8")
-    status["statements"] = "ok" if not missing else f"{missing} companies missing"
-    log(f"Statements: {len(stmts)} companies")
+    status["statements"] = ("ok" if not (missing or skipped)
+                            else f"{missing} companies missing, {skipped} skipped for time")
+    log(f"Statements: {len(stmts)} companies ({missing} failed, {skipped} skipped for time)")
     return out
 
 

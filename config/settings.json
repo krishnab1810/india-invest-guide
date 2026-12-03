@@ -5,6 +5,9 @@
   "history_years": 6,
   "equity": {
     "use_nifty50_constituents": true,
+    "universe": "nifty500",
+    "_universe_note": "nifty500 or nifty50. The wider list falls back to the Nifty 50 and then the watchlist if NSE cannot be reached.",
+    "statements_budget_minutes": 40,
     "_fallback_note": "If the Nifty 50 list can't be downloaded from NSE, the watchlist below is used instead.",
     "watchlist": [
       "RELIANCE",

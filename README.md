@@ -16,7 +16,7 @@ and explains every number in plain language for investors starting from zero.
 - 3-year rolling returns: how consistent the fund was, whatever the start date
 - Percentile ranking within its category, and the share of each category that beat the index
 
-**Equities**: Nifty 50 stocks:
+**Equities**: the Nifty 500 (about 500 of the largest listed companies, roughly 96% of India’s listed market value):
 - The same return and risk metrics as funds, so stocks and funds compare directly
 - Valuation and quality ratios (P/E, P/B, ROE, margins, debt/equity)
 - Each stock's P/E and P/B relative to its sector peers

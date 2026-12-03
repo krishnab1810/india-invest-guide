@@ -182,7 +182,7 @@ def _choose_peer_basis(df: pd.DataFrame, sym: str) -> tuple[pd.DataFrame, str, s
         "competitors.")
 
 
-@tool("peers", "Compare a stock's valuation and quality ratios with sector peers among Nifty 50 stocks, "
+@tool("peers", "Compare a stock's valuation and quality ratios with sector peers among the tracked Nifty 500 stocks, "
       "plus any extra symbols you name (useful for mid and small caps).",
       {"symbol": {"type": "string"},
        "extra_symbols": {"type": "array", "items": {"type": "string"},
