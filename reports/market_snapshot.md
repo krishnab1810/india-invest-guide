@@ -1,19 +1,19 @@
 # Indian Equity & Mutual Fund Snapshot
 
-_Last updated: 01 Dec 2026, 20:15 IST (auto-generated)._
+_Last updated: 04 Dec 2026, 02:28 IST (auto-generated)._
 
 > This is educational analysis built from public data. It is not investment advice and not a recommendation to buy, sell or hold any security. Past returns do not predict future returns. Data can be delayed or wrong; check official sources before acting.
 
-**Data issues in this run:** stock_list: nifty500 ok (501 stocks); nav_history: 1 funds failed to download
+**Data issues in this run:** stock_list: nifty500 ok (501 stocks); nav_history: 2 funds failed to download
 
 ## 1. Market indices
 
 | Index | Level | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Worst fall (5Y) |
 |---|---|---|---|---|---|---|
-| Nifty 50 | 25,893 | -1.1% | 8.5% | 8.6% | 13.7% | -16.5% |
-| Nifty 500 | 24,249 | 1.4% | 10.2% | 10.4% | 14.7% | -18.8% |
-| Nifty Bank | 64,168 | 7.5% | 12.7% | 12.0% | 16.6% | -18.3% |
-| Sensex | 84,483 | -1.4% | 7.8% | 7.9% | 13.8% | -16.6% |
+| Nifty 50 | 25,670 | -1.4% | 8.2% | 8.1% | 13.7% | -16.5% |
+| Nifty 500 | 24,054 | 1.0% | 9.9% | 9.9% | 14.6% | -18.8% |
+| Nifty Bank | 63,786 | 7.6% | 12.5% | 11.8% | 16.5% | -18.3% |
+| Sensex | 83,631 | -1.8% | 7.4% | 7.4% | 13.8% | -16.6% |
 
 Index levels exclude dividends, so they understate what investors actually earned by roughly 1–1.5% a year.
 
@@ -21,33 +21,33 @@ Index levels exclude dividends, so they understate what investors actually earne
 
 | Group | Count | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Sharpe | Worst fall (5Y) |
 |---|---|---|---|---|---|---|---|
-| Median stock (tracked large caps) | 501 | -2.2% | 12.0% | 16.3% | 36.2% | 0.16 | -45.3% |
-| Median fund: Aggressive Hybrid Fund | 32 | 4.3% | 11.9% | 11.6% | 10.9% | 0.48 | -14.2% |
-| Median fund: Arbitrage Fund | 39 | 6.9% | 7.4% | 6.8% | 1.2% | 0.72 | -0.4% |
-| Median fund: Balanced Advantage / Dynamic Asset Allocation | 38 | 4.8% | 10.3% | 10.3% | 8.6% | 0.48 | -9.7% |
-| Median fund: Banking and PSU Fund | 21 | 4.0% | 6.9% | 6.2% | 1.1% | 0.35 | -1.0% |
-| Median fund: Conservative Hybrid Fund | 18 | 3.9% | 8.2% | 8.1% | 3.7% | 0.42 | -4.3% |
-| Median fund: Corporate Bond Fund | 21 | 4.0% | 7.0% | 6.3% | 1.1% | 0.46 | -1.0% |
-| Median fund: Dynamic Bond | 23 | 3.7% | 6.7% | 6.0% | 2.1% | 0.11 | -2.3% |
-| Median fund: ELSS | 38 | 4.2% | 12.4% | 13.0% | 14.3% | 0.41 | -18.3% |
-| Median fund: Flexi Cap Fund | 46 | 6.8% | 13.7% | 12.7% | 14.4% | 0.48 | -18.9% |
-| Median fund: Focused Fund | 28 | 6.6% | 13.9% | 13.1% | 14.8% | 0.47 | -19.6% |
-| Median fund: Gilt Fund | 24 | 3.0% | 6.0% | 5.5% | 3.2% | -0.18 | -3.7% |
-| Median fund: Large & Mid Cap Fund | 37 | 5.8% | 13.7% | 14.1% | 15.0% | 0.48 | -18.5% |
-| Median fund: Large Cap Fund | 34 | 4.2% | 12.5% | 11.6% | 13.6% | 0.42 | -17.4% |
-| Median fund: Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | 2.25 | -0.0% |
-| Median fund: Mid Cap Fund | 33 | 6.3% | 15.1% | 15.6% | 16.3% | 0.53 | -20.9% |
-| Median fund: Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | 1.80 | -0.2% |
-| Median fund: Multi Asset Allocation | 37 | 4.9% | 13.8% | 13.6% | 10.2% | 0.76 | -10.8% |
-| Median fund: Multi Cap Fund | 32 | 7.4% | 13.5% | 14.8% | 15.0% | 0.49 | -19.4% |
-| Median fund: Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | -4.75 | 0.0% |
-| Median fund: Short Duration Fund | 24 | 4.6% | 7.2% | 6.5% | 1.0% | 0.74 | -0.9% |
-| Median fund: Small Cap Fund | 37 | 10.9% | 12.6% | 15.5% | 17.1% | 0.36 | -23.7% |
-| Median fund: Value Fund | 23 | 2.0% | 11.7% | 14.4% | 14.1% | 0.37 | -18.0% |
-| Index: Nifty 50 | 1 | -1.1% | 8.5% | 8.6% | 13.7% | 0.15 | -16.5% |
-| Index: Nifty 500 | 1 | 1.4% | 10.2% | 10.4% | 14.7% | 0.25 | -18.8% |
-| Index: Nifty Bank | 1 | 7.5% | 12.7% | 12.0% | 16.6% | 0.37 | -18.3% |
-| Index: Sensex | 1 | -1.4% | 7.8% | 7.9% | 13.8% | 0.09 | -16.6% |
+| Median stock (tracked Nifty 500 companies) | 501 | -2.8% | 11.8% | 15.9% | 36.2% | 0.14 | -45.3% |
+| Median fund: Aggressive Hybrid Fund | 31 | 3.5% | 11.2% | 10.8% | 10.8% | 0.42 | -14.1% |
+| Median fund: Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | 0.61 | -0.5% |
+| Median fund: Balanced Advantage / Dynamic Asset Allocation | 38 | 4.2% | 9.8% | 9.9% | 8.6% | 0.42 | -9.7% |
+| Median fund: Banking and PSU Fund | 21 | 4.0% | 6.9% | 6.2% | 1.1% | 0.36 | -1.0% |
+| Median fund: Conservative Hybrid Fund | 18 | 3.7% | 8.2% | 8.0% | 3.7% | 0.38 | -4.3% |
+| Median fund: Corporate Bond Fund | 21 | 4.0% | 7.0% | 6.2% | 1.1% | 0.46 | -1.0% |
+| Median fund: Dynamic Bond | 23 | 3.7% | 6.8% | 6.1% | 2.1% | 0.13 | -2.3% |
+| Median fund: ELSS | 38 | 3.8% | 11.9% | 12.3% | 14.3% | 0.37 | -18.3% |
+| Median fund: Flexi Cap Fund | 46 | 6.0% | 12.9% | 12.1% | 14.4% | 0.43 | -18.9% |
+| Median fund: Focused Fund | 28 | 5.8% | 12.8% | 12.4% | 14.8% | 0.43 | -19.6% |
+| Median fund: Gilt Fund | 24 | 3.1% | 6.0% | 5.5% | 3.2% | -0.17 | -3.7% |
+| Median fund: Large & Mid Cap Fund | 37 | 4.7% | 12.9% | 13.3% | 14.9% | 0.44 | -18.5% |
+| Median fund: Large Cap Fund | 34 | 2.9% | 11.6% | 10.9% | 13.6% | 0.36 | -17.4% |
+| Median fund: Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | 2.29 | -0.0% |
+| Median fund: Mid Cap Fund | 33 | 5.8% | 14.8% | 15.2% | 16.3% | 0.51 | -20.9% |
+| Median fund: Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | 1.81 | -0.2% |
+| Median fund: Multi Asset Allocation | 37 | 4.9% | 13.5% | 13.3% | 10.2% | 0.74 | -10.8% |
+| Median fund: Multi Cap Fund | 32 | 7.2% | 13.3% | 14.5% | 15.0% | 0.47 | -19.4% |
+| Median fund: Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | -4.72 | 0.0% |
+| Median fund: Short Duration Fund | 24 | 4.5% | 7.2% | 6.4% | 1.0% | 0.73 | -0.9% |
+| Median fund: Small Cap Fund | 37 | 10.9% | 12.4% | 15.3% | 17.1% | 0.35 | -23.7% |
+| Median fund: Value Fund | 23 | 1.5% | 11.4% | 13.9% | 14.0% | 0.34 | -18.0% |
+| Index: Nifty 50 | 1 | -1.4% | 8.2% | 8.1% | 13.7% | 0.12 | -16.5% |
+| Index: Nifty 500 | 1 | 1.0% | 9.9% | 9.9% | 14.6% | 0.23 | -18.8% |
+| Index: Nifty Bank | 1 | 7.6% | 12.5% | 11.8% | 16.5% | 0.36 | -18.3% |
+| Index: Sensex | 1 | -1.8% | 7.4% | 7.4% | 13.8% | 0.07 | -16.6% |
 
 **Sharpe ratio:** Extra return earned above a risk-free government bill, per unit of volatility. Above 1 is good; below 0 means a safe bill would have done better.
 
@@ -58,27 +58,27 @@ Index levels exclude dividends, so they understate what investors actually earne
 | Category | Funds | Median 1Y | Median 3Y | Median 5Y | Median volatility | % beating Nifty 50 (3Y) | % beating Nifty 50 (5Y) |
 |---|---|---|---|---|---|---|---|
 | Money Market Fund | 27 | 6.4% | 7.3% | 6.7% | 0.4% | – | – |
-| Short Duration Fund | 24 | 4.6% | 7.2% | 6.5% | 1.0% | – | – |
-| Corporate Bond Fund | 21 | 4.1% | 7.0% | 6.3% | 1.1% | – | – |
-| Banking and PSU Fund | 21 | 4.1% | 6.9% | 6.2% | 1.1% | – | – |
+| Short Duration Fund | 24 | 4.5% | 7.2% | 6.4% | 1.0% | – | – |
+| Corporate Bond Fund | 21 | 4.0% | 7.0% | 6.2% | 1.1% | – | – |
+| Banking and PSU Fund | 21 | 4.0% | 6.9% | 6.2% | 1.1% | – | – |
 | Liquid Fund | 48 | 6.5% | 6.9% | 6.5% | 0.2% | – | – |
-| Dynamic Bond | 23 | 3.8% | 6.8% | 6.1% | 2.1% | – | – |
-| Gilt Fund | 24 | 3.2% | 6.1% | 5.5% | 3.2% | – | – |
+| Dynamic Bond | 23 | 3.7% | 6.8% | 6.1% | 2.1% | – | – |
+| Gilt Fund | 24 | 3.1% | 6.0% | 5.5% | 3.2% | – | – |
 | Overnight Fund | 43 | 5.3% | 6.0% | 5.8% | 0.1% | – | – |
-| Mid Cap Fund | 33 | 7.0% | 15.5% | 15.7% | 16.3% | 89% | 100% |
-| Multi Cap Fund | 32 | 8.0% | 14.2% | 14.9% | 15.1% | 96% | 100% |
-| Focused Fund | 28 | 6.6% | 13.9% | 13.1% | 14.8% | 85% | 91% |
-| Large & Mid Cap Fund | 37 | 5.8% | 13.7% | 14.1% | 15.0% | 96% | 96% |
-| Flexi Cap Fund | 46 | 6.8% | 13.7% | 12.7% | 14.4% | 86% | 89% |
-| Small Cap Fund | 37 | 10.7% | 12.7% | 15.4% | 17.1% | 77% | 95% |
-| Large Cap Fund | 34 | 4.2% | 12.5% | 11.6% | 13.6% | 100% | 85% |
-| ELSS | 38 | 4.2% | 12.4% | 13.0% | 14.3% | 81% | 90% |
-| Value Fund | 23 | 2.5% | 12.2% | 14.5% | 14.1% | 85% | 94% |
-| Multi Asset Allocation | 37 | 5.2% | 14.2% | 13.6% | 10.2% | – | – |
-| Aggressive Hybrid Fund | 32 | 4.3% | 11.9% | 11.6% | 10.9% | – | – |
-| Balanced Advantage / Dynamic Asset Allocation | 38 | 4.8% | 10.3% | 10.3% | 8.6% | – | – |
-| Conservative Hybrid Fund | 18 | 3.9% | 8.2% | 8.1% | 3.7% | – | – |
-| Arbitrage Fund | 39 | 6.9% | 7.4% | 6.8% | 1.2% | – | – |
+| Mid Cap Fund | 33 | 5.8% | 14.8% | 15.2% | 16.3% | 93% | 100% |
+| Multi Cap Fund | 32 | 7.2% | 13.3% | 14.5% | 15.0% | 96% | 100% |
+| Large & Mid Cap Fund | 37 | 4.7% | 12.9% | 13.3% | 14.9% | 96% | 96% |
+| Flexi Cap Fund | 46 | 6.0% | 12.9% | 12.1% | 14.4% | 95% | 93% |
+| Focused Fund | 28 | 5.8% | 12.8% | 12.4% | 14.8% | 85% | 91% |
+| Small Cap Fund | 37 | 10.9% | 12.4% | 15.3% | 17.1% | 81% | 95% |
+| ELSS | 38 | 3.8% | 11.9% | 12.3% | 14.3% | 84% | 90% |
+| Large Cap Fund | 34 | 2.9% | 11.6% | 10.9% | 13.6% | 100% | 85% |
+| Value Fund | 23 | 1.5% | 11.4% | 13.9% | 14.0% | 85% | 94% |
+| Multi Asset Allocation | 37 | 4.9% | 13.5% | 13.3% | 10.2% | – | – |
+| Aggressive Hybrid Fund | 31 | 3.5% | 11.2% | 10.8% | 10.8% | – | – |
+| Balanced Advantage / Dynamic Asset Allocation | 38 | 4.2% | 9.8% | 9.9% | 8.6% | – | – |
+| Conservative Hybrid Fund | 18 | 3.7% | 8.2% | 8.0% | 3.7% | – | – |
+| Arbitrage Fund | 39 | 6.7% | 7.3% | 6.8% | 1.2% | – | – |
 
 Benchmark: **UTI Nifty 50 Index Fund** (an index fund, so its returns include dividends and a small cost, which makes it a fair yardstick).
 
@@ -86,731 +86,731 @@ Benchmark: **UTI Nifty 50 Index Fund** (an index fund, so its returns include di
 
 Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall and consistency of 3-year rolling returns. Funds with under 3 years of history are not scored. A high score describes the past; it does not predict the future.
 
-### Aggressive Hybrid Fund (32 funds)
+### Aggressive Hybrid Fund (31 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | ICICI Prudential Aggressive Hybrid Fund | 13.2% | 15.0% | 0.65 | -11.2% | 85 |
-| 2 | Edelweiss Aggressive Hybrid Fund | 13.3% | 14.1% | 0.63 | -12.0% | 83 |
-| 3 | SBI AGGRESSIVE HYBRID FUND | 13.0% | 11.0% | 0.65 | -11.6% | 79 |
-| 4 | Navi Aggressive Hybrid Fund | 13.0% | 12.5% | 0.56 | -12.8% | 79 |
-| 5 | BARODA BNP PARIBAS AGGRESSIVE HYBRID FUND | 11.9% | – | 0.51 | -12.9% | 72 |
+| 1 | ICICI Prudential Aggressive Hybrid Fund | 12.9% | 14.7% | 0.63 | -11.2% | 87 |
+| 2 | Edelweiss Aggressive Hybrid Fund | 13.1% | 13.8% | 0.61 | -12.0% | 84 |
+| 3 | SBI AGGRESSIVE HYBRID FUND | 12.8% | 10.7% | 0.63 | -11.6% | 81 |
+| 4 | Navi Aggressive Hybrid Fund | 12.8% | 12.1% | 0.54 | -12.8% | 80 |
+| 5 | Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2) | 31.2% | 17.7% | 0.34 | 0.0% | 71 |
 
 ### Arbitrage Fund (39 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Arbitrage Fund | 7.4% | 7.1% | 0.76 | -0.4% | 89 |
-| 2 | Tata Arbitrage Fund | 7.4% | 6.9% | 0.78 | -0.4% | 85 |
-| 3 | Edelweiss Arbitrage Fund | 7.3% | 6.9% | 0.72 | -0.4% | 82 |
-| 4 | Kotak Arbitrage Fund | 7.4% | 7.0% | 0.73 | -0.5% | 79 |
-| 5 | ADITYA BIRLA SUN LIFE ARBITRAGE FUND | 7.3% | 6.8% | 0.71 | -0.5% | 74 |
+| 1 | Invesco India Arbitrage Fund | 7.5% | 7.2% | 0.84 | -0.4% | 89 |
+| 2 | Tata Arbitrage Fund | 7.5% | 6.9% | 0.86 | -0.4% | 85 |
+| 3 | Edelweiss Arbitrage Fund | 7.4% | 7.0% | 0.79 | -0.4% | 82 |
+| 4 | Kotak Arbitrage Fund | 7.5% | 7.0% | 0.81 | -0.5% | 79 |
+| 5 | ADITYA BIRLA SUN LIFE ARBITRAGE FUND | 7.4% | 6.9% | 0.78 | -0.5% | 74 |
 
 ### Balanced Advantage / Dynamic Asset Allocation (38 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | DSP Dynamic Asset Allocation Fund | 11.8% | 10.2% | 0.86 | -7.9% | 83 |
-| 2 | Axis Balanced Advantage Fund | 12.7% | 10.9% | 0.75 | -9.6% | 80 |
-| 3 | Mirae Asset Balanced Advantage Fund | 11.0% | – | 0.57 | -7.5% | 77 |
-| 3 | WhiteOak Capital Balanced Advantage Fund | 12.5% | – | 0.70 | -9.6% | 77 |
-| 5 | Aditya Birla Sun Life Balanced Advantage Fund | 12.9% | 11.5% | 0.74 | -8.7% | 76 |
+| 1 | DSP Dynamic Asset Allocation Fund | 11.6% | 10.0% | 0.84 | -7.9% | 84 |
+| 2 | Axis Balanced Advantage Fund | 12.5% | 10.7% | 0.73 | -9.6% | 80 |
+| 3 | Mirae Asset Balanced Advantage Fund | 10.8% | – | 0.56 | -7.5% | 79 |
+| 4 | WhiteOak Capital Balanced Advantage Fund | 12.4% | – | 0.69 | -9.6% | 77 |
+| 5 | Aditya Birla Sun Life Balanced Advantage Fund | 12.7% | 11.3% | 0.72 | -8.7% | 76 |
 
 ### Banking and PSU Fund (21 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | UTI Banking & PSU Debt Fund | 7.4% | 7.8% | 1.26 | -1.1% | 81 |
+| 1 | UTI Banking & PSU Debt Fund | 7.5% | 7.8% | 1.26 | -1.1% | 81 |
 | 2 | Franklin India Banking & PSU Debt Fund | 7.3% | 6.4% | 0.81 | -1.0% | 79 |
-| 3 | LIC MF Banking & PSU Debt Fund | 7.1% | 6.3% | 0.55 | -0.6% | 78 |
+| 3 | LIC MF Banking & PSU Debt Fund | 7.1% | 6.3% | 0.54 | -0.6% | 77 |
 | 4 | Bandhan Banking and PSU Debt Fund | 7.0% | 6.3% | 0.54 | -0.7% | 75 |
-| 5 | ITI Banking & PSU Debt Fund | 6.9% | 6.3% | 0.43 | -0.4% | 69 |
+| 5 | ITI Banking & PSU Debt Fund | 6.9% | 6.3% | 0.43 | -0.4% | 70 |
 
 ### Conservative Hybrid Fund (18 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Parag Parikh Conservative Hybrid Fund | 8.7% | 9.1% | 0.80 | -2.7% | 87 |
-| 2 | ICICI Prudential Conservative Hybrid Fund | 8.9% | 8.6% | 0.72 | -3.1% | 86 |
-| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.8% | 8.3% | 1.10 | -2.1% | 78 |
-| 4 | SBI CONSERVATIVE HYBRID FUND | 8.3% | 8.2% | 0.50 | -3.6% | 70 |
-| 5 | DSP Conservative Hybrid Fund | 8.5% | 8.2% | 0.60 | -4.5% | 67 |
+| 1 | Parag Parikh Conservative Hybrid Fund | 8.7% | 9.0% | 0.78 | -2.7% | 87 |
+| 2 | ICICI Prudential Conservative Hybrid Fund | 8.8% | 8.5% | 0.70 | -3.1% | 85 |
+| 3 | Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1) | 8.7% | 8.3% | 1.09 | -2.1% | 79 |
+| 4 | SBI CONSERVATIVE HYBRID FUND | 8.3% | 8.1% | 0.47 | -3.6% | 67 |
+| 5 | DSP Conservative Hybrid Fund | 8.4% | 8.1% | 0.58 | -4.5% | 65 |
 
 ### Corporate Bond Fund (21 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Franklin India Corporate Bond Fund | 7.8% | 6.7% | 1.03 | -0.8% | 86 |
-| 2 | AXIS Corporate Bond Fund | 7.5% | 6.7% | 0.84 | -0.9% | 82 |
-| 3 | HSBC Corporate Bond Fund | 7.2% | – | 0.58 | -0.7% | 75 |
-| 4 | Nippon India Corporate Bond Fund | 7.3% | 6.7% | 0.66 | -0.9% | 75 |
-| 5 | BARODA BNP PARIBAS CORPORATE BOND FUND | 7.7% | – | 1.02 | -2.3% | 68 |
+| 1 | Franklin India Corporate Bond Fund | 7.7% | 6.7% | 1.02 | -0.8% | 86 |
+| 2 | AXIS Corporate Bond Fund | 7.4% | 6.7% | 0.83 | -0.9% | 82 |
+| 3 | HSBC Corporate Bond Fund | 7.2% | – | 0.57 | -0.7% | 75 |
+| 4 | Nippon India Corporate Bond Fund | 7.3% | 6.7% | 0.65 | -0.9% | 75 |
+| 5 | BARODA BNP PARIBAS CORPORATE BOND FUND | 7.7% | – | 1.01 | -2.3% | 68 |
 
 ### Dynamic Bond (23 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | Aditya Birla Sun Life Dynamic Term Fund | 7.6% | 7.2% | 0.54 | -1.2% | 87 |
-| 2 | 360 ONE Dynamic Term Fund | 7.9% | 6.7% | 0.78 | -2.1% | 83 |
-| 3 | SBI DYNAMIC TERM FUND | 7.4% | 6.9% | 0.47 | -1.6% | 81 |
+| 2 | 360 ONE Dynamic Term Fund | 7.9% | 6.7% | 0.80 | -2.1% | 83 |
+| 3 | SBI DYNAMIC TERM FUND | 7.4% | 6.9% | 0.47 | -1.6% | 80 |
 | 4 | ICICI Prudential Dynamic Term Fund | 7.3% | 6.9% | 0.43 | -1.8% | 74 |
-| 5 | Kotak Dynamic Term Fund | 7.7% | 6.5% | 0.48 | -2.4% | 73 |
+| 5 | Kotak Dynamic Term Fund | 7.7% | 6.5% | 0.49 | -2.4% | 74 |
 
 ### ELSS (38 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital ELSS Tax Saver Fund | 16.1% | – | 0.67 | -16.4% | 94 |
-| 2 | HSBC ELSS Tax saver Fund | 15.9% | – | 0.56 | -19.2% | 81 |
-| 3 | Baroda BNP Paribas ELSS Tax Saver Fund | 14.1% | – | 0.51 | -17.3% | 79 |
-| 4 | DSP ELSS Tax Saver Fund | 14.2% | 14.3% | 0.54 | -16.9% | 78 |
-| 5 | HDFC ELSS - Tax Saver Fund | 13.6% | 15.6% | 0.55 | -14.8% | 77 |
+| 1 | WhiteOak Capital ELSS Tax Saver Fund | 15.9% | – | 0.66 | -16.4% | 94 |
+| 2 | HSBC ELSS Tax saver Fund | 15.6% | – | 0.54 | -19.2% | 81 |
+| 3 | Baroda BNP Paribas ELSS Tax Saver Fund | 13.8% | – | 0.49 | -17.3% | 79 |
+| 4 | DSP ELSS Tax Saver Fund | 13.9% | 13.9% | 0.51 | -16.9% | 77 |
+| 5 | HDFC ELSS - Tax Saver Fund | 13.3% | 15.2% | 0.53 | -14.8% | 77 |
 
 ### Flexi Cap Fund (46 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Bajaj Finserv Flexi Cap Fund | 17.4% | – | 0.80 | -17.5% | 89 |
-| 2 | Helios Flexi Cap Fund | 18.0% | – | 0.70 | -18.2% | 83 |
-| 3 | HDFC Flexi Cap Fund | 17.0% | 18.8% | 0.85 | -13.3% | 82 |
-| 4 | Invesco India Flexi Cap Fund | 17.4% | – | 0.69 | -19.4% | 80 |
-| 5 | ITI Flexi Cap Fund | 18.9% | – | 0.75 | -21.4% | 80 |
+| 1 | Bajaj Finserv Flexi Cap Fund | 17.2% | – | 0.78 | -17.5% | 89 |
+| 2 | Helios Flexi Cap Fund | 17.8% | – | 0.69 | -18.2% | 84 |
+| 3 | HDFC Flexi Cap Fund | 16.7% | 18.4% | 0.83 | -13.3% | 82 |
+| 4 | Invesco India Flexi Cap Fund | 17.2% | – | 0.68 | -19.4% | 81 |
+| 5 | ITI Flexi Cap Fund | 18.6% | – | 0.73 | -21.4% | 80 |
 
 ### Focused Fund (28 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | ICICI Prudential Focused Fund | 17.7% | 17.0% | 0.80 | -16.8% | 82 |
-| 2 | HDFC Focused Fund | 16.5% | 19.2% | 0.83 | -14.0% | 81 |
-| 3 | Invesco India Focused Fund | 21.5% | 16.7% | 0.92 | -22.0% | 80 |
-| 4 | Kotak Focused Fund | 16.0% | 13.9% | 0.65 | -18.4% | 78 |
-| 5 | ITI Focused Fund | 16.3% | – | 0.60 | -18.4% | 77 |
+| 1 | ICICI Prudential Focused Fund | 17.5% | 16.6% | 0.79 | -16.8% | 82 |
+| 2 | HDFC Focused Fund | 16.4% | 18.9% | 0.82 | -14.0% | 81 |
+| 3 | Invesco India Focused Fund | 21.3% | 16.4% | 0.91 | -22.0% | 80 |
+| 4 | Kotak Focused Fund | 15.6% | 13.5% | 0.62 | -18.4% | 78 |
+| 5 | ITI Focused Fund | 16.0% | – | 0.58 | -18.4% | 76 |
 
 ### Gilt Fund (24 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Gilt Fund | 7.1% | 6.0% | 0.18 | -3.0% | 86 |
+| 1 | Axis Gilt Fund | 7.0% | 6.0% | 0.17 | -3.0% | 86 |
 | 2 | Bandhan Gilt   Fund | 8.2% | 6.4% | 0.49 | -4.1% | 82 |
-| 3 | SBI GILT FUND | 6.6% | 6.3% | 0.04 | -3.2% | 82 |
-| 4 | BARODA BNP PARIBAS GILT FUND | 6.5% | 5.6% | 0.01 | -2.6% | 78 |
+| 3 | SBI GILT FUND | 6.6% | 6.3% | 0.03 | -3.2% | 82 |
+| 4 | BARODA BNP PARIBAS GILT FUND | 6.5% | 5.6% | 0.00 | -2.6% | 78 |
 | 5 | UTI - Gilt Fund | 6.5% | 5.6% | -0.01 | -3.2% | 72 |
 
 ### Large & Mid Cap Fund (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Large & Mid Cap Fund | 22.8% | 19.6% | 0.96 | -19.9% | 86 |
-| 2 | Motilal Oswal Large and Midcap Fund | 19.7% | 19.2% | 0.68 | -26.1% | 79 |
-| 3 | Bandhan Large & Mid Cap Fund | 16.7% | 18.0% | 0.70 | -18.3% | 79 |
-| 4 | HSBC Large & Mid Cap Fund | 17.6% | 16.0% | 0.62 | -25.1% | 75 |
-| 5 | Edelweiss Large & Mid Cap Fund | 13.8% | 14.3% | 0.48 | -18.2% | 71 |
+| 1 | Invesco India Large & Mid Cap Fund | 22.7% | 19.3% | 0.95 | -19.9% | 86 |
+| 2 | Motilal Oswal Large and Midcap Fund | 19.6% | 18.9% | 0.67 | -26.1% | 80 |
+| 3 | Bandhan Large & Mid Cap Fund | 16.3% | 17.6% | 0.68 | -18.3% | 78 |
+| 4 | HSBC Large & Mid Cap Fund | 17.3% | 15.6% | 0.61 | -25.1% | 75 |
+| 5 | Edelweiss Large & Mid Cap Fund | 13.6% | 13.9% | 0.46 | -18.2% | 73 |
 
 ### Large Cap Fund (34 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital Large Cap Fund | 14.8% | – | 0.61 | -15.2% | 91 |
-| 2 | BARODA BNP PARIBAS LARGE CAP FUND | 13.4% | – | 0.51 | -18.2% | 78 |
-| 3 | Invesco India Large Cap Fund | 15.5% | 13.0% | 0.62 | -19.7% | 77 |
-| 4 | Nippon India Large Cap Fund | 13.2% | 15.3% | 0.48 | -15.4% | 76 |
-| 5 | Taurus Large Cap Fund | 15.6% | 13.5% | 0.64 | -18.0% | 74 |
+| 1 | WhiteOak Capital Large Cap Fund | 14.6% | – | 0.59 | -15.2% | 92 |
+| 2 | BARODA BNP PARIBAS LARGE CAP FUND | 13.1% | – | 0.49 | -18.2% | 78 |
+| 3 | Invesco India Large Cap Fund | 15.3% | 12.7% | 0.60 | -19.7% | 77 |
+| 4 | Nippon India Large Cap Fund | 12.9% | 14.9% | 0.46 | -15.4% | 77 |
+| 5 | Taurus Large Cap Fund | 15.4% | 13.1% | 0.63 | -18.0% | 74 |
 
 ### Liquid Fund (48 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Liquid Fund | 7.0% | 6.5% | 2.57 | -0.0% | 82 |
-| 2 | Sundaram Liquid Fund (Formerly Known as Principal Cash Management Fund) | 6.9% | – | 2.61 | -0.0% | 80 |
-| 3 | Aditya Birla Sun Life Liquid Fund | 7.0% | 6.5% | 2.71 | -0.0% | 77 |
-| 4 | Franklin India Liquid Fund | 6.9% | 6.5% | 2.70 | -0.0% | 77 |
-| 5 | Edelweiss Liquid Fund | 7.0% | 6.5% | 3.10 | -0.1% | 75 |
+| 1 | Axis Liquid Fund | 7.0% | 6.5% | 2.61 | -0.0% | 82 |
+| 2 | Sundaram Liquid Fund (Formerly Known as Principal Cash Management Fund) | 6.9% | – | 2.65 | -0.0% | 80 |
+| 3 | Franklin India Liquid Fund | 7.0% | 6.5% | 2.75 | -0.0% | 77 |
+| 4 | Aditya Birla Sun Life Liquid Fund | 7.0% | 6.5% | 2.75 | -0.0% | 77 |
+| 5 | Edelweiss Liquid Fund | 7.0% | 6.5% | 3.15 | -0.1% | 75 |
 
 ### Mid Cap Fund (33 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | WhiteOak Capital Mid Cap Fund | 19.2% | – | 0.79 | -19.3% | 91 |
-| 2 | Invesco India Mid Cap Fund | 23.2% | 20.6% | 0.95 | -20.1% | 88 |
-| 3 | Edelweiss Mid Cap Fund | 17.9% | 18.6% | 0.68 | -20.1% | 76 |
-| 4 | Axis Midcap Fund | 16.3% | 13.9% | 0.65 | -19.5% | 74 |
-| 5 | HSBC Midcap Fund | 20.5% | – | 0.73 | -26.0% | 73 |
+| 1 | WhiteOak Capital Mid Cap Fund | 19.0% | – | 0.78 | -19.3% | 91 |
+| 2 | Invesco India Mid Cap Fund | 23.0% | 20.3% | 0.94 | -20.1% | 88 |
+| 3 | Edelweiss Mid Cap Fund | 17.6% | 18.2% | 0.66 | -20.1% | 76 |
+| 4 | Axis Midcap Fund | 16.1% | 13.5% | 0.64 | -19.5% | 74 |
+| 5 | HSBC Midcap Fund | 20.1% | – | 0.72 | -26.0% | 73 |
 
 ### Money Market Fund (27 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Tata Money Market Fund | 7.4% | 6.9% | 2.17 | -0.3% | 80 |
-| 2 | Axis Money Market Fund | 7.4% | 6.9% | 2.03 | -0.2% | 79 |
-| 3 | Nippon India Money Market Fund | 7.3% | 6.9% | 1.84 | -0.2% | 71 |
-| 4 | Bandhan Money  Market Fund | 7.3% | 6.8% | 1.99 | -0.2% | 70 |
-| 5 | Kotak Money Market Fund | 7.3% | 6.8% | 1.86 | -0.2% | 69 |
+| 1 | Tata Money Market Fund | 7.4% | 6.9% | 2.19 | -0.3% | 80 |
+| 2 | Axis Money Market Fund | 7.4% | 6.9% | 2.05 | -0.2% | 79 |
+| 3 | Bandhan Money  Market Fund | 7.4% | 6.8% | 2.01 | -0.2% | 71 |
+| 4 | Nippon India Money Market Fund | 7.3% | 6.9% | 1.86 | -0.2% | 70 |
+| 5 | Kotak Money Market Fund | 7.3% | 6.8% | 1.88 | -0.2% | 69 |
 
 ### Multi Asset Allocation (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | WhiteOak Capital Multi Asset Allocation Fund | 15.4% | – | 1.51 | -6.1% | 85 |
-| 2 | DSP Multi Asset Allocation Fund | 16.9% | – | 1.15 | -9.7% | 83 |
-| 3 | Nippon India Multi Asset Allocation Fund | 16.6% | 15.2% | 1.00 | -10.8% | 75 |
-| 4 | Quant Multi Asset Allocation Fund | 17.8% | 17.6% | 0.99 | -15.9% | 64 |
-| 5 | Aditya Birla Sun Life Multi Asset Allocation Fund | 15.8% | – | 0.87 | -12.8% | 64 |
+| 2 | DSP Multi Asset Allocation Fund | 16.7% | – | 1.12 | -9.7% | 83 |
+| 3 | Nippon India Multi Asset Allocation Fund | 16.4% | 15.0% | 0.98 | -10.8% | 75 |
+| 4 | Quant Multi Asset Allocation Fund | 17.7% | 17.3% | 0.97 | -15.9% | 64 |
+| 5 | Aditya Birla Sun Life Multi Asset Allocation Fund | 15.6% | – | 0.85 | -12.8% | 64 |
 
 ### Multi Cap Fund (32 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Multicap Fund | 19.3% | – | 0.85 | -18.1% | 90 |
-| 2 | WhiteOak Capital Multi Cap Fund | 17.4% | – | 0.75 | -16.9% | 90 |
-| 3 | LIC MF Multi Cap Fund | 17.4% | – | 0.69 | -19.3% | 81 |
-| 4 | BANK OF INDIA MULTI CAP FUND | 16.4% | – | 0.61 | -20.3% | 70 |
-| 5 | Kotak Multi Cap Fund | 15.9% | 18.5% | 0.58 | -21.0% | 70 |
+| 1 | Axis Multicap Fund | 19.1% | – | 0.83 | -18.1% | 90 |
+| 2 | WhiteOak Capital Multi Cap Fund | 17.2% | – | 0.74 | -16.9% | 90 |
+| 3 | LIC MF Multi Cap Fund | 17.0% | – | 0.67 | -19.3% | 81 |
+| 4 | BANK OF INDIA MULTI CAP FUND | 16.1% | – | 0.59 | -20.3% | 70 |
+| 5 | ITI Multi Cap Fund | 16.4% | 16.5% | 0.60 | -23.1% | 69 |
 
 ### Overnight Fund (43 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | BANK OF INDIA OVERNIGHT FUND | 6.1% | 5.9% | -1.77 | 0.0% | 84 |
-| 2 | Axis Overnight Fund | 6.0% | 5.8% | -4.17 | 0.0% | 78 |
-| 3 | Tata Overnight Fund | 6.0% | 5.8% | -4.43 | 0.0% | 74 |
-| 4 | Nippon India Overnight Fund | 6.0% | 5.8% | -4.32 | 0.0% | 72 |
-| 5 | Bajaj Finserv Overnight Fund | 6.0% | – | -3.70 | 0.0% | 72 |
+| 1 | BANK OF INDIA OVERNIGHT FUND | 6.1% | 5.9% | -1.74 | 0.0% | 84 |
+| 2 | Axis Overnight Fund | 6.0% | 5.8% | -4.14 | 0.0% | 78 |
+| 3 | Tata Overnight Fund | 6.0% | 5.8% | -4.39 | 0.0% | 74 |
+| 4 | Bajaj Finserv Overnight Fund | 6.0% | – | -3.67 | 0.0% | 73 |
+| 5 | Nippon India Overnight Fund | 6.0% | 5.8% | -4.28 | 0.0% | 73 |
 
 ### Short Duration Fund (24 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Axis Short Term Fund | 7.6% | 6.8% | 1.12 | -0.8% | 84 |
-| 2 | ICICI Prudential Short Term Fund | 7.5% | 7.1% | 1.00 | -0.7% | 83 |
-| 3 | Aditya Birla Sun Life Short Term Fund | 7.4% | 6.8% | 0.89 | -0.7% | 73 |
-| 4 | Mahindra Manulife Short Term Fund | 7.5% | 6.6% | 0.98 | -1.1% | 69 |
-| 5 | BANK OF INDIA SHORT TERM FUND | 7.5% | 10.9% | 0.69 | -0.8% | 68 |
+| 1 | Axis Short Term Fund | 7.6% | 6.8% | 1.10 | -0.8% | 84 |
+| 2 | ICICI Prudential Short Term Fund | 7.5% | 7.0% | 1.00 | -0.7% | 83 |
+| 3 | Aditya Birla Sun Life Short Term Fund | 7.4% | 6.8% | 0.88 | -0.7% | 73 |
+| 4 | Mahindra Manulife Short Term Fund | 7.4% | 6.6% | 0.97 | -1.1% | 69 |
+| 5 | BANK OF INDIA SHORT TERM FUND | 7.5% | 10.8% | 0.68 | -0.8% | 68 |
 
 ### Small Cap Fund (37 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
-| 1 | Invesco India Small Cap Fund | 20.7% | 21.1% | 0.79 | -23.4% | 90 |
-| 2 | BANDHAN Small Cap Fund | 20.4% | 20.7% | 0.80 | -23.3% | 90 |
-| 3 | ITI Small Cap Fund | 20.7% | 20.3% | 0.73 | -24.2% | 83 |
-| 4 | BANK OF INDIA SMALL CAP FUND | 17.6% | 19.6% | 0.58 | -27.1% | 73 |
-| 5 | Mahindra Manulife Small Cap Fund | 17.0% | – | 0.57 | -26.0% | 72 |
+| 1 | Invesco India Small Cap Fund | 20.6% | 20.8% | 0.78 | -23.4% | 90 |
+| 2 | BANDHAN Small Cap Fund | 20.2% | 20.2% | 0.79 | -23.3% | 89 |
+| 3 | ITI Small Cap Fund | 20.5% | 20.0% | 0.72 | -24.2% | 83 |
+| 4 | BANK OF INDIA SMALL CAP FUND | 17.5% | 19.2% | 0.58 | -27.1% | 73 |
+| 5 | Mahindra Manulife Small Cap Fund | 16.8% | – | 0.56 | -26.0% | 72 |
 
 ### Value Fund (23 funds)
 
 | Rank | Fund | 3Y CAGR | 5Y CAGR | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|---|
 | 1 | DSP Value Fund | 16.2% | 14.7% | 0.85 | -16.5% | 89 |
-| 2 | Axis Value Fund | 18.0% | 17.3% | 0.81 | -20.2% | 82 |
-| 3 | ICICI Prudential Value Fund (erstwhile Value Discovery Fund) | 12.9% | 16.2% | 0.55 | -14.0% | 78 |
-| 4 | HDFC Value Fund | 15.6% | 15.2% | 0.65 | -18.4% | 73 |
-| 5 | LIC MF Value Fund | 17.0% | – | 0.60 | -25.2% | 71 |
+| 2 | Axis Value Fund | 17.8% | 16.9% | 0.79 | -20.2% | 82 |
+| 3 | ICICI Prudential Value Fund (erstwhile Value Discovery Fund) | 12.6% | 15.7% | 0.52 | -14.0% | 78 |
+| 4 | HDFC Value Fund | 15.3% | 14.8% | 0.63 | -18.4% | 73 |
+| 5 | LIC MF Value Fund | 16.6% | – | 0.58 | -25.2% | 71 |
 
 ## 5. Large-cap stocks: performance
 
 | Stock | Price | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Beta | Worst fall (5Y) |
 |---|---|---|---|---|---|---|---|
-| CUPID | 431.5 | 518.2% | 272.5% | 191.2% | 50.7% | 0.73 | -57.9% |
-| GVT&D | 4,455.0 | 59.4% | 120.6% | 107.5% | 44.8% | 0.81 | -40.5% |
-| ACUTAAS | 4,115.0 | 132.2% | 95.8% | 55.6% | 45.6% | 1.00 | -28.8% |
-| POWERINDIA | 33,150.0 | 49.5% | 91.4% | 65.1% | 50.0% | 0.86 | -40.3% |
-| WOCKPHARMA | 2,445.2 | 66.1% | 90.9% | 43.6% | 54.1% | 1.17 | -63.3% |
-| LAURUSLABS | 2,519.3 | 145.1% | 88.4% | 38.1% | 33.2% | 0.92 | -52.4% |
-| FORCEMOT | 21,600.0 | 18.8% | 86.5% | 76.2% | 54.7% | 1.47 | -37.4% |
-| MCX | 3,990.0 | 95.9% | 86.0% | 67.0% | 40.2% | 1.28 | -35.6% |
-| SANSERA | 4,966.2 | 183.9% | 78.7% | 45.3% | 36.3% | 1.09 | -40.2% |
-| GALLANTT | 544.0 | -7.5% | 77.9% | 52.3% | 53.6% | 1.09 | -45.5% |
-| BSE | 4,080.0 | 41.7% | 70.5% | 87.8% | 50.0% | 1.22 | -58.7% |
-| TDPOWERSYS | 677.3 | 71.2% | 70.3% | 77.9% | 51.5% | 1.04 | -35.6% |
-| CEMPRO | 1,317.1 | 53.6% | 69.0% | 78.0% | 50.9% | 1.15 | -45.3% |
-| NETWEB | 4,206.5 | 30.8% | 67.5% | – | 54.8% | 1.01 | -54.7% |
-| PTCIL | 26,200.0 | 43.5% | 67.2% | – | 47.3% | 0.92 | -41.7% |
-| WELCORP | 2,361.8 | 174.9% | 65.3% | 72.0% | 42.5% | 1.05 | -38.3% |
-| STLTECH | 642.8 | 510.5% | 63.1% | 19.1% | 56.9% | 1.05 | -80.0% |
-| SHRIPISTON | 4,361.1 | 68.1% | 61.4% | 59.5% | 40.3% | 1.05 | -35.2% |
-| NEULANDLAB | 21,270.0 | 28.5% | 58.4% | 65.0% | 48.5% | 0.73 | -46.3% |
-| ANANDRATHI | 2,442.0 | 67.6% | 56.2% | – | 29.0% | 0.44 | -26.9% |
-| GLENMARK | 2,915.0 | 50.3% | 54.6% | 42.6% | 30.7% | 0.78 | -33.7% |
-| NATIONALUM | 306.9 | 20.3% | 54.6% | 33.8% | 44.1% | 1.40 | -47.7% |
-| GABRIEL | 1,499.0 | 44.7% | 54.4% | 63.3% | 49.9% | 1.13 | -37.4% |
-| BBOX | 935.2 | 73.3% | 53.3% | 40.3% | 48.3% | 1.03 | -58.8% |
-| AEGISLOG | 1,280.6 | 67.8% | 52.6% | 42.3% | 52.1% | 0.68 | -38.4% |
-| CHOICEIN | 772.9 | -2.8% | 52.4% | – | 29.7% | 1.08 | -31.3% |
-| SCHNEIDER | 1,136.6 | 58.6% | 49.5% | 61.2% | 47.9% | 1.18 | -43.9% |
-| SOLARINDS | 20,265.0 | 53.1% | 48.6% | 48.4% | 37.6% | 0.90 | -33.1% |
-| DIVISLAB | 12,134.0 | 89.7% | 48.1% | 21.4% | 26.6% | 0.64 | -42.0% |
-| CARTRADE | 2,503.7 | -18.3% | 47.7% | 22.7% | 52.2% | 1.00 | -64.1% |
-| TARIL | 299.7 | 13.4% | 47.7% | 86.3% | 57.0% | 1.24 | -62.9% |
-| ETERNAL | 373.6 | 23.9% | 47.6% | 19.8% | 37.2% | 1.14 | -72.5% |
-| MTARTECH | 7,047.5 | 173.7% | 46.4% | 25.6% | 49.9% | 0.80 | -56.3% |
-| NUVAMA | 1,841.0 | 24.7% | 45.0% | – | 44.5% | 1.34 | -32.4% |
-| SHYAMMETL | 1,390.2 | 70.3% | 44.4% | 36.2% | 34.6% | 1.04 | -31.4% |
-| KIRLOSENG | 1,705.9 | 53.2% | 43.8% | 57.7% | 44.7% | 0.95 | -59.1% |
-| PRIVISCL | 3,682.4 | 17.2% | 43.3% | 17.5% | 37.2% | 0.56 | -60.6% |
-| RADICO | 4,598.0 | 43.2% | 43.3% | 33.4% | 33.3% | 0.66 | -41.6% |
-| BEL | 419.5 | 1.1% | 42.8% | 45.4% | 32.0% | 1.22 | -26.9% |
-| LLOYDSME | 1,505.8 | 23.5% | 42.4% | – | 39.2% | 1.23 | -33.0% |
-| NAVINFLUOR | 10,609.0 | 84.9% | 42.1% | 23.6% | 33.3% | 0.83 | -39.5% |
-| SYRMA | 1,616.0 | 99.0% | 42.0% | – | 48.3% | 1.23 | -43.7% |
-| THANGAMAYL | 3,846.4 | 14.9% | 41.7% | 42.5% | 51.0% | 0.79 | -48.4% |
-| GODFRYPHLP | 1,873.0 | -32.7% | 41.6% | 38.1% | 56.9% | 1.12 | -54.0% |
-| NAVA | 526.8 | 2.9% | 41.5% | 60.3% | 43.9% | 1.24 | -44.7% |
-| KARURVYSYA | 353.8 | 40.5% | 41.1% | 56.6% | 34.2% | 1.00 | -24.3% |
-| GRSE | 2,229.2 | -18.0% | 39.9% | 58.8% | 55.9% | 1.46 | -54.9% |
-| MOTHERSON | 166.2 | 43.3% | 39.6% | 23.8% | 35.1% | 1.40 | -50.6% |
-| HFCL | 178.1 | 150.5% | 38.9% | 20.4% | 52.0% | 1.56 | -62.2% |
-| APARINDS | 14,570.0 | 62.9% | 38.8% | 86.6% | 46.0% | 0.88 | -58.7% |
-| OFSS | 9,700.0 | 22.4% | 38.7% | 24.0% | 39.1% | 1.01 | -49.0% |
-| BHEL | 446.4 | 53.9% | 38.1% | 49.9% | 40.9% | 1.48 | -46.1% |
-| BOSCHLTD | 53,800.0 | 49.0% | 36.0% | 28.7% | 26.8% | 0.88 | -32.5% |
-| ZENTEC | 1,909.3 | 36.9% | 35.4% | 56.3% | 46.6% | 0.98 | -62.3% |
-| FEDERALBNK | 363.0 | 41.9% | 35.3% | 33.7% | 26.1% | 0.84 | -20.1% |
-| ABCAPITAL | 421.0 | 18.2% | 35.3% | 30.8% | 34.2% | 1.50 | -37.3% |
-| DEEPAKFERT | 1,519.3 | 12.7% | 35.3% | 33.4% | 46.0% | 1.19 | -54.9% |
-| VIJAYA | 1,548.2 | 54.7% | 35.3% | 22.1% | 40.0% | 0.48 | -49.8% |
-| INDIANB | 927.2 | 6.7% | 35.3% | 49.4% | 33.7% | 1.19 | -21.8% |
-| NAM-INDIA | 984.7 | 17.2% | 35.1% | 25.3% | 40.6% | 1.49 | -43.7% |
-| PGEL | 575.5 | -2.8% | 34.9% | 59.3% | 53.0% | 1.56 | -56.9% |
-| MAHABANK | 99.7 | 78.3% | 34.7% | 43.5% | 37.6% | 1.34 | -39.8% |
-| ASTERDM | 738.6 | 10.8% | 34.6% | 38.6% | 32.0% | 0.44 | -25.9% |
-| TORNTPHARM | 5,070.0 | 36.9% | 34.4% | 29.3% | 22.6% | 0.41 | -22.9% |
-| CRAFTSMAN | 12,210.0 | 73.6% | 34.0% | 40.3% | 37.4% | 0.78 | -40.4% |
-| SHRIRAMFIN | 920.6 | 9.6% | 34.0% | 28.4% | 36.0% | 1.68 | -32.1% |
-| HINDCOPPER | 415.2 | 23.0% | 33.8% | 30.0% | 50.9% | 1.73 | -52.8% |
-| OIL | 441.6 | 10.2% | 32.7% | 31.3% | 39.1% | 0.75 | -52.8% |
-| CUMMINSIND | 4,284.0 | -4.5% | 32.5% | 38.1% | 32.5% | 1.00 | -34.3% |
-| TVSMOTOR | 4,371.0 | 19.8% | 32.3% | 45.8% | 27.4% | 1.07 | -26.2% |
-| AETHER | 1,832.9 | 103.1% | 32.1% | – | 34.8% | 0.56 | -37.3% |
-| ADANIPORTS | 1,867.6 | 22.5% | 31.7% | 22.1% | 34.3% | 1.53 | -52.3% |
-| IFCI | 57.2 | 11.3% | 31.6% | 36.8% | 60.3% | 1.53 | -55.1% |
-| ADANIPOWER | 200.6 | 36.1% | 31.6% | 58.2% | 44.2% | 1.26 | -67.8% |
-| HAL | 5,410.0 | 20.6% | 31.4% | 54.8% | 34.6% | 1.22 | -44.5% |
-| PFOCUS | 239.5 | 36.8% | 31.2% | 27.0% | 57.5% | 0.82 | -44.3% |
-| DIXON | 13,300.0 | -8.6% | 30.8% | 21.3% | 39.6% | 1.35 | -53.7% |
-| ABSLAMC | 920.7 | 28.4% | 30.2% | 12.4% | 36.4% | 1.09 | -46.4% |
-| INDHOTEL | 918.0 | 23.1% | 29.6% | 38.3% | 29.6% | 1.24 | -35.6% |
-| AMBER | 6,806.5 | -3.8% | 29.5% | 17.4% | 46.3% | 1.19 | -54.3% |
-| PARADEEP | 138.1 | -12.9% | 29.5% | – | 47.2% | 0.92 | -55.2% |
-| 360ONE | 1,223.0 | 4.2% | 29.5% | 29.8% | 36.8% | 1.06 | -37.7% |
-| DATAPATTNS | 4,420.0 | 51.2% | 29.4% | – | 52.2% | 1.00 | -58.4% |
-| CHENNPETRO | 1,288.4 | 51.2% | 29.4% | 72.0% | 51.3% | 0.76 | -61.2% |
-| UNIONBANK | 215.9 | 44.1% | 29.4% | 41.4% | 35.7% | 1.35 | -38.9% |
-| ENGINERSIN | 308.5 | 61.1% | 29.4% | 37.9% | 48.7% | 1.51 | -48.6% |
-| M&M | 3,422.0 | -7.6% | 29.3% | 33.8% | 29.4% | 1.35 | -26.9% |
-| FORTIS | 825.2 | -8.7% | 29.3% | 23.7% | 29.9% | 0.66 | -35.0% |
-| REDINGTON | 319.1 | 15.6% | 29.0% | 20.6% | 45.4% | 0.93 | -38.0% |
-| EICHERMOT | 8,070.0 | 14.4% | 29.0% | 28.4% | 25.8% | 1.05 | -25.9% |
-| INDUSTOWER | 386.5 | 1.1% | 28.8% | 8.3% | 33.5% | 1.10 | -49.1% |
-| BHARTIARTL | 2,097.4 | 1.6% | 28.5% | 24.6% | 22.0% | 0.82 | -18.8% |
-| KALYANKJIL | 704.0 | 39.4% | 28.5% | 60.0% | 45.6% | 1.11 | -57.9% |
-| CUB | 230.0 | 9.4% | 28.4% | 17.0% | 34.4% | 0.97 | -41.0% |
-| GRANULES | 824.0 | 45.2% | 28.3% | 22.6% | 34.8% | 0.94 | -40.0% |
-| ASAHIINDIA | 1,193.0 | 13.0% | 28.2% | 20.7% | 34.7% | 0.83 | -35.9% |
-| UNOMINDA | 1,374.6 | 5.2% | 28.2% | 25.4% | 36.3% | 1.12 | -34.8% |
-| SBIN | 1,135.7 | 18.8% | 28.0% | 21.2% | 24.8% | 1.16 | -23.9% |
-| PAYTM | 1,816.0 | 32.8% | 27.8% | 2.1% | 51.3% | 1.11 | -80.8% |
-| INDIGO | 5,644.0 | -2.6% | 27.2% | 24.3% | 30.8% | 1.22 | -35.9% |
-| GESHIP | 1,627.3 | 49.8% | 27.1% | 45.4% | 35.9% | 0.67 | -43.0% |
-| KPIL | 1,338.6 | 14.2% | 27.0% | 29.7% | 35.9% | 1.04 | -40.3% |
-| HSCL | 545.6 | 24.9% | 27.0% | 65.4% | 40.3% | 1.05 | -40.3% |
-| IREDA | 126.6 | -10.1% | 26.9% | – | 48.9% | 1.37 | -65.2% |
-| NYKAA | 359.0 | 35.5% | 26.7% | -2.9% | 30.5% | 0.79 | -72.1% |
-| HINDZINC | 544.1 | 10.8% | 26.5% | 20.1% | 42.1% | 1.05 | -48.0% |
-| KIMS | 783.7 | 13.6% | 26.3% | 26.1% | 28.8% | 0.62 | -26.3% |
-| COCHINSHIP | 1,147.0 | -30.8% | 26.1% | 49.0% | 51.3% | 1.28 | -61.6% |
-| PNB | 150.1 | 23.3% | 25.9% | 34.1% | 31.6% | 1.32 | -37.7% |
-| PERSISTENT | 6,290.0 | -1.1% | 25.8% | 25.4% | 34.8% | 0.96 | -36.0% |
-| GLAND | 3,506.8 | 104.5% | 25.8% | -0.1% | 31.7% | 0.63 | -77.6% |
-| BEML | 2,388.4 | 32.5% | 25.7% | 25.9% | 49.8% | 1.44 | -53.3% |
-| HUDCO | 156.3 | -32.1% | 25.7% | 37.6% | 47.7% | 1.65 | -55.3% |
-| MINDACORP | 721.7 | 25.4% | 25.7% | 34.8% | 35.0% | 1.03 | -38.1% |
-| PPLPHARMA | 249.4 | 34.9% | 25.6% | – | 39.8% | 0.85 | -66.3% |
-| HBLENGINE | 752.8 | -13.2% | 25.4% | 68.0% | 49.4% | 1.34 | -43.9% |
-| MAZDOCK | 1,939.7 | -26.8% | 25.3% | 73.8% | 49.3% | 1.39 | -54.2% |
-| SARDAEN | 475.0 | -4.7% | 25.2% | 44.2% | 42.7% | 1.03 | -45.2% |
-| LTFOODS | 409.6 | -0.8% | 24.5% | 46.0% | 42.3% | 1.29 | -33.5% |
-| HINDPETRO | 383.9 | -10.7% | 24.4% | 18.7% | 37.5% | 1.44 | -36.1% |
-| PHOENIXLTD | 2,247.3 | 30.1% | 24.2% | 36.1% | 36.4% | 1.06 | -31.6% |
-| HDFCAMC | 2,641.0 | 1.9% | 24.1% | 18.1% | 31.3% | 1.39 | -34.0% |
-| LTF | 275.4 | -10.0% | 23.8% | 30.5% | 33.9% | 1.48 | -31.1% |
-| ZYDUSLIFE | 1,195.4 | 27.8% | 23.8% | 22.1% | 25.6% | 0.69 | -36.8% |
-| BDL | 1,136.0 | -25.5% | 23.4% | 41.9% | 44.8% | 1.21 | -51.5% |
-| SCI | 254.9 | 14.8% | 23.3% | 12.9% | 50.2% | 1.48 | -58.4% |
-| COFORGE | 2,082.0 | 9.9% | 23.2% | 15.4% | 36.7% | 0.97 | -46.7% |
-| KFINTECH | 973.6 | -10.0% | 23.1% | – | 45.3% | 1.22 | -49.6% |
-| AVANTIFEED | 709.5 | -9.6% | 22.9% | 7.6% | 49.7% | 1.28 | -55.7% |
-| WELSPUNLIV | 283.0 | 99.4% | 22.3% | 15.4% | 46.1% | 1.25 | -59.9% |
-| ASHOKLEY | 148.1 | -5.5% | 22.3% | 22.1% | 33.4% | 1.51 | -33.5% |
-| PETRONET | 332.4 | 26.5% | 22.0% | 13.0% | 30.0% | 1.03 | -34.0% |
-| MARICO | 942.7 | 31.7% | 22.0% | 13.8% | 22.7% | 0.47 | -16.7% |
-| AUROPHARMA | 1,852.1 | 52.9% | 21.8% | 23.5% | 28.1% | 0.66 | -44.6% |
-| CGPOWER | 817.8 | 22.4% | 21.8% | 40.6% | 36.0% | 0.93 | -38.0% |
-| GLAXO | 2,866.5 | 17.8% | 21.8% | 14.5% | 34.8% | 0.59 | -37.8% |
-| SAIL | 160.6 | 20.4% | 21.5% | 11.9% | 41.1% | 1.53 | -42.2% |
-| MUTHOOTFIN | 2,515.0 | -33.5% | 21.5% | 13.1% | 33.1% | 0.97 | -41.5% |
-| BLUESTARCO | 1,751.0 | -0.6% | 21.5% | 30.8% | 36.1% | 0.90 | -37.6% |
-| HINDALCO | 910.3 | 12.9% | 21.5% | 17.3% | 29.4% | 1.02 | -49.9% |
-| BAJAJHLDNG | 12,649.0 | 13.7% | 21.3% | 21.3% | 31.8% | 0.94 | -39.5% |
-| ICICIBANK | 1,646.0 | 19.4% | 21.2% | 18.7% | 20.3% | 0.97 | -20.7% |
-| BAJAJ-AUTO | 10,234.0 | 14.1% | 21.1% | 28.7% | 25.9% | 0.87 | -42.3% |
-| AJANTPHARM | 3,339.5 | 31.5% | 21.0% | 20.7% | 30.6% | 0.44 | -30.1% |
-| CANBK | 132.0 | -9.4% | 20.9% | 30.4% | 31.8% | 1.34 | -35.2% |
-| PRESTIGE | 1,813.7 | 9.4% | 20.6% | 32.8% | 41.4% | 1.47 | -48.4% |
-| ANANTRAJ | 456.9 | -20.1% | 20.2% | 48.1% | 49.6% | 1.52 | -56.6% |
-| ABB | 7,340.0 | 43.7% | 19.9% | 30.4% | 33.9% | 1.11 | -47.5% |
-| RBLBANK | 394.0 | 28.7% | 19.6% | 15.9% | 37.3% | 1.31 | -61.2% |
-| SONACOMS | 942.5 | 86.4% | 19.5% | 5.4% | 34.2% | 0.99 | -51.2% |
-| SIEMENS | 3,708.6 | 12.6% | 19.5% | 24.7% | 32.9% | 1.11 | -41.9% |
-| CEATLTD | 3,584.0 | -5.7% | 19.4% | 26.5% | 35.9% | 1.01 | -30.3% |
-| MANAPPURAM | 265.1 | -5.2% | 19.4% | 11.8% | 37.3% | 1.21 | -52.6% |
-| COROMANDEL | 1,956.8 | -17.8% | 19.3% | 22.4% | 31.6% | 0.92 | -37.5% |
-| LUPIN | 2,152.3 | 4.1% | 19.1% | 20.5% | 24.9% | 0.59 | -38.5% |
-| FLUOROCHEM | 4,789.5 | 41.1% | 19.0% | 18.5% | 34.1% | 0.74 | -38.0% |
-| GRAPHITE | 813.7 | 49.6% | 18.9% | 17.1% | 42.5% | 1.19 | -54.1% |
-| BANKINDIA | 165.2 | 15.9% | 18.9% | 29.1% | 34.8% | 1.26 | -40.6% |
-| GODREJIND | 1,087.4 | 3.3% | 18.9% | 13.7% | 40.5% | 0.91 | -44.9% |
-| JSWSTEEL | 1,333.4 | 14.8% | 18.7% | 17.1% | 25.3% | 1.17 | -31.2% |
-| JINDALSTEL | 1,143.8 | 9.3% | 18.5% | 27.3% | 29.7% | 1.14 | -46.2% |
-| ACE | 1,356.8 | 38.6% | 18.4% | 45.6% | 43.8% | 1.23 | -53.2% |
-| TECHM | 924.5 | 25.0% | 18.3% | 6.7% | 27.2% | 0.81 | -46.6% |
-| FSL | 278.0 | -18.2% | 18.3% | 12.8% | 45.5% | 1.09 | -48.6% |
-| TEGA | 1,618.2 | -16.3% | 18.1% | – | 39.9% | 0.83 | -44.9% |
-| GMRAIRPORT | 100.0 | -7.1% | 18.0% | 23.6% | 34.9% | 1.38 | -31.9% |
-| APOLLOHOSP | 9,110.0 | 25.3% | 18.0% | 10.6% | 21.8% | 0.57 | -37.0% |
-| BIRET | 319.8 | 2.8% | 17.8% | 9.6% | 17.0% | 0.17 | -25.4% |
-| NH | 1,983.4 | 4.0% | 17.7% | 27.9% | 30.7% | 0.60 | -28.9% |
-| BPCL | 302.6 | -12.1% | 17.5% | 15.0% | 31.0% | 1.30 | -34.6% |
-| JSWINFRA | 353.1 | 30.7% | 17.4% | – | 36.5% | 1.18 | -36.8% |
-| CAPLIPOINT | 2,068.9 | 8.8% | 17.3% | 22.5% | 40.2% | 0.89 | -42.0% |
-| HEROMOTOCO | 5,450.0 | -10.4% | 17.1% | 21.5% | 26.4% | 0.92 | -42.2% |
-| CHOLAFIN | 1,801.8 | 4.6% | 17.1% | 26.6% | 33.4% | 1.35 | -28.7% |
-| BHARATFORG | 1,819.8 | 27.5% | 17.0% | 21.9% | 32.4% | 1.23 | -46.5% |
-| CASTROLIND | 191.6 | 6.6% | 16.9% | 14.0% | 34.0% | 0.83 | -38.4% |
-| SUNPHARMA | 1,913.4 | 6.8% | 16.9% | 21.9% | 19.9% | 0.54 | -19.1% |
-| MAXHEALTH | 1,034.8 | -7.9% | 16.8% | 22.6% | 34.0% | 0.69 | -37.2% |
-| TATAINVEST | 649.7 | -12.3% | 16.7% | 37.5% | 42.9% | 0.77 | -48.9% |
-| KIRLOSBROS | 1,560.4 | -7.1% | 16.7% | 34.5% | 48.5% | 1.30 | -48.2% |
-| GRASIM | 3,153.6 | 15.8% | 16.6% | 14.0% | 23.2% | 1.06 | -33.0% |
-| CDSL | 1,462.6 | -8.0% | 16.5% | 16.3% | 38.5% | 1.36 | -46.2% |
-| NBCC | 76.3 | -34.6% | 16.3% | 23.4% | 46.7% | 1.59 | -48.5% |
-| ENDURANCE | 2,608.2 | -2.6% | 16.2% | 9.5% | 32.6% | 0.77 | -38.9% |
-| ADANIENSOL | 1,340.5 | 34.2% | 16.2% | -5.7% | 47.8% | 1.48 | -85.4% |
-| EMBASSY | 420.1 | 4.6% | 16.1% | 9.7% | 18.7% | 0.12 | -23.3% |
-| GAIL | 190.9 | 12.6% | 16.0% | 22.2% | 32.2% | 1.34 | -39.5% |
-| BIOCON | 372.2 | -5.5% | 15.8% | 0.3% | 32.4% | 0.96 | -51.1% |
-| EIHOTEL | 358.9 | -4.1% | 15.4% | 24.8% | 36.2% | 0.95 | -44.0% |
-| PNBHOUSING | 1,179.6 | 30.8% | 15.3% | 20.1% | 38.7% | 1.21 | -46.8% |
-| BAJFINANCE | 1,086.0 | 7.0% | 15.0% | 9.6% | 28.3% | 1.25 | -32.7% |
-| IPCALAB | 1,734.1 | 22.5% | 15.0% | 11.2% | 30.4% | 0.34 | -38.3% |
-| NHPC | 80.1 | 5.7% | 14.9% | 24.6% | 34.0% | 1.10 | -37.0% |
-| JKCEMENT | 5,491.0 | -4.7% | 14.9% | 11.4% | 29.3% | 0.90 | -43.9% |
-| BANKBARODA | 277.5 | -3.1% | 14.7% | 29.8% | 30.8% | 1.32 | -32.2% |
-| LALPATHLAB | 1,999.2 | 32.3% | 14.5% | 2.2% | 28.0% | 0.41 | -53.7% |
-| BALRAMCHIN | 691.7 | 55.7% | 14.4% | 16.8% | 38.2% | 0.84 | -40.8% |
-| KOTAKBANK | 519.7 | 21.2% | 14.2% | 6.0% | 23.0% | 0.92 | -23.2% |
-| MEDANTA | 1,441.5 | 15.7% | 14.1% | – | 33.2% | 0.63 | -35.3% |
-| ZYDUSWELL | 451.8 | 4.8% | 13.8% | 3.2% | 33.1% | 0.49 | -36.0% |
-| POLYCAB | 7,579.0 | 2.9% | 13.7% | 27.3% | 35.3% | 0.97 | -37.9% |
-| J&KBANK | 153.2 | 42.9% | 13.3% | 34.1% | 42.3% | 1.39 | -44.1% |
-| SOBHA | 1,365.5 | -10.4% | 13.2% | 10.1% | 41.5% | 1.17 | -58.7% |
-| CCL | 935.7 | -4.4% | 13.1% | 19.8% | 34.7% | 0.44 | -36.6% |
-| IOC | 143.6 | -7.2% | 13.1% | 18.9% | 30.0% | 1.23 | -38.5% |
-| CESC | 127.4 | -23.4% | 13.0% | 13.3% | 35.7% | 1.13 | -39.6% |
-| ULTRACEMCO | 12,606.0 | 10.3% | 13.0% | 12.4% | 23.2% | 1.13 | -34.2% |
-| JSL | 734.2 | -2.2% | 12.9% | 35.4% | 35.2% | 1.08 | -55.2% |
-| AFFLE | 1,632.0 | -3.7% | 12.9% | 7.9% | 34.8% | 0.88 | -40.9% |
-| NLCINDIA | 234.1 | -0.3% | 12.9% | 35.6% | 44.9% | 1.13 | -38.6% |
-| MANKIND | 2,748.9 | 23.3% | 12.8% | – | 30.3% | 0.54 | -35.7% |
-| VOLTAS | 1,184.1 | -12.7% | 12.8% | -0.2% | 33.6% | 0.95 | -50.5% |
-| POWERGRID | 271.5 | 3.5% | 12.6% | 17.7% | 25.9% | 0.94 | -29.6% |
-| USHAMART | 458.0 | 9.1% | 12.5% | 41.6% | 38.7% | 0.93 | -34.4% |
-| UNITDSPR | 1,465.0 | 2.5% | 12.5% | 11.5% | 24.7% | 0.68 | -26.9% |
-| MRPL | 164.2 | 5.4% | 12.5% | 31.1% | 51.4% | 1.03 | -64.2% |
-| JMFINANCIL | 110.3 | -26.5% | 12.3% | 12.3% | 46.1% | 1.42 | -48.1% |
-| JUBLINGREA | 597.0 | -14.5% | 12.2% | 2.8% | 41.6% | 0.93 | -42.8% |
-| KPRMILL | 1,208.6 | 16.4% | 12.2% | 19.3% | 38.3% | 0.53 | -37.6% |
-| OBEROIRLTY | 1,957.0 | 21.5% | 12.0% | 19.1% | 32.0% | 1.24 | -38.9% |
-| LODHA | 1,270.9 | 13.0% | 11.7% | 11.5% | 41.2% | 1.51 | -57.3% |
-| SCHAEFFLER | 3,887.1 | 0.3% | 11.6% | 21.6% | 30.5% | 0.78 | -39.2% |
-| GRAVITA | 1,509.0 | -15.2% | 11.5% | 51.3% | 48.5% | 1.37 | -51.2% |
-| MFSL | 1,411.4 | -17.6% | 11.4% | 7.8% | 28.5% | 0.79 | -43.0% |
-| POLICYBZR | 1,190.0 | -36.1% | 11.4% | -0.4% | 46.6% | 1.04 | -69.4% |
-| CAMS | 733.5 | -4.5% | 11.3% | 5.5% | 36.0% | 1.18 | -40.3% |
-| COALINDIA | 393.8 | 10.6% | 11.2% | 31.6% | 26.6% | 0.84 | -30.8% |
-| TITAN | 4,710.0 | 21.3% | 10.9% | 15.2% | 23.1% | 0.83 | -28.6% |
-| EXIDEIND | 389.5 | 3.0% | 10.6% | 19.8% | 33.9% | 1.14 | -49.9% |
-| NAUKRI | 1,220.0 | -9.9% | 10.6% | 1.0% | 31.9% | 1.10 | -48.4% |
-| CHOLAHLDNG | 1,382.2 | -27.0% | 10.4% | 14.7% | 37.3% | 1.07 | -42.0% |
-| ONGC | 223.2 | -3.0% | 10.3% | 16.2% | 29.1% | 0.89 | -35.3% |
-| ANURAS | 1,353.1 | 10.0% | 10.2% | 11.6% | 27.3% | 0.48 | -48.4% |
-| TATASTEEL | 163.0 | -1.3% | 10.1% | 11.8% | 28.7% | 1.29 | -35.6% |
-| SBILIFE | 1,885.0 | -4.3% | 10.0% | 10.3% | 22.3% | 0.81 | -28.1% |
-| LT | 4,132.4 | 2.4% | 10.0% | 19.5% | 25.6% | 1.31 | -28.9% |
-| AUBANK | 981.5 | 3.4% | 9.9% | 11.9% | 31.3% | 0.83 | -38.6% |
-| MARUTI | 13,600.0 | -14.7% | 9.8% | 14.4% | 23.4% | 0.92 | -34.8% |
-| ANGELONE | 385.0 | 42.7% | 9.7% | 32.7% | 47.3% | 1.56 | -48.3% |
-| HONASA | 524.0 | 84.0% | 9.6% | – | 42.6% | 0.70 | -62.9% |
-| NTPC | 327.4 | 2.9% | 9.6% | 25.0% | 25.5% | 1.04 | -32.3% |
-| KEI | 3,755.6 | -8.4% | 9.5% | 27.2% | 39.7% | 0.96 | -47.9% |
-| DLF | 805.0 | 14.4% | 9.5% | 17.0% | 31.9% | 1.59 | -46.1% |
-| VTL | 525.8 | 23.2% | 9.3% | 6.8% | 36.2% | 0.67 | -55.4% |
-| LICHSGFIN | 610.7 | 13.1% | 9.2% | 12.3% | 30.5% | 1.26 | -41.8% |
-| TECHNOE | 903.1 | -23.8% | 9.2% | 31.9% | 46.9% | 1.23 | -53.1% |
-| SUNDARMFIN | 4,261.0 | -9.8% | 9.1% | 14.4% | 34.5% | 0.90 | -34.5% |
-| TORNTPOWER | 1,181.7 | -8.4% | 8.9% | 19.1% | 37.1% | 0.92 | -40.0% |
-| LICI | 411.0 | -4.6% | 8.6% | – | 30.4% | 1.11 | -39.2% |
-| AXISBANK | 1,410.4 | 10.6% | 8.6% | 15.8% | 24.1% | 1.12 | -28.0% |
-| POONAWALLA | 520.8 | 7.4% | 8.5% | 22.8% | 37.6% | 1.11 | -45.4% |
-| VEDL | 243.5 | -52.7% | 8.4% | 7.0% | 51.6% | 1.27 | -70.8% |
-| NMDC | 68.3 | -5.3% | 8.4% | 21.5% | 33.4% | 1.22 | -42.7% |
-| PIDILITIND | 1,600.1 | 9.7% | 8.4% | 8.3% | 21.4% | 0.69 | -27.3% |
-| IDBI | 76.4 | -23.7% | 8.3% | 11.9% | 45.0% | 1.37 | -47.0% |
-| INDIACEM | 315.0 | -18.5% | 7.6% | 11.6% | 38.6% | 1.02 | -41.7% |
-| EIDPARRY | 665.5 | -34.6% | 7.5% | 8.2% | 32.4% | 0.91 | -51.4% |
-| CIPLA | 1,455.6 | -3.5% | 7.5% | 10.3% | 22.3% | 0.52 | -28.3% |
-| ABBOTINDIA | 27,815.0 | -4.5% | 7.3% | 9.7% | 22.9% | 0.38 | -28.5% |
-| TATACONSUM | 1,133.4 | -1.8% | 7.1% | 8.9% | 24.1% | 0.65 | -29.0% |
-| GICRE | 343.8 | -8.0% | 7.0% | 22.5% | 38.9% | 1.06 | -36.1% |
-| DRREDDY | 1,378.3 | 10.1% | 6.9% | 9.1% | 22.1% | 0.50 | -24.2% |
-| GILLETTE | 7,250.5 | -13.0% | 6.7% | 7.8% | 29.2% | 0.47 | -36.7% |
-| TATAPOWER | 330.1 | -14.8% | 6.7% | 8.7% | 28.6% | 1.12 | -36.0% |
-| FINCABLES | 1,216.4 | 63.3% | 6.7% | 17.4% | 42.7% | 0.88 | -56.7% |
-| ICICIGI | 1,730.4 | -12.4% | 6.6% | 4.5% | 24.7% | 0.67 | -36.4% |
-| CHAMBLFERT | 363.0 | -15.6% | 6.5% | 0.7% | 37.1% | 1.19 | -49.6% |
-| HCLTECH | 1,433.6 | -8.7% | 6.5% | 8.8% | 27.0% | 0.82 | -44.8% |
-| JSWENERGY | 505.2 | 3.1% | 6.3% | 11.4% | 37.9% | 1.14 | -45.5% |
-| MRF | 132,945.0 | -12.6% | 6.2% | 12.7% | 22.6% | 0.74 | -31.8% |
-| RVNL | 192.9 | -39.6% | 5.9% | 44.1% | 48.9% | 1.50 | -71.0% |
-| TRENT | 3,325.0 | -21.0% | 5.9% | 26.7% | 42.1% | 1.18 | -73.3% |
-| ADANIGREEN | 1,215.0 | 16.9% | 5.8% | -1.8% | 49.9% | 1.64 | -84.4% |
-| ECLERX | 1,542.2 | -34.2% | 5.5% | 16.7% | 41.0% | 0.86 | -46.4% |
-| GMDCLTD | 458.7 | -15.5% | 5.4% | 51.4% | 48.6% | 1.46 | -50.6% |
-| HDFCBANK | 868.0 | -11.9% | 5.2% | 4.3% | 21.2% | 1.08 | -31.7% |
-| DELHIVERY | 460.6 | 10.3% | 5.0% | – | 33.6% | 0.91 | -65.6% |
-| RELIANCE | 1,369.1 | -12.2% | 5.0% | 4.1% | 22.4% | 1.09 | -27.2% |
-| LINDEINDIA | 6,825.0 | 16.2% | 4.9% | 21.8% | 35.2% | 0.75 | -42.7% |
-| UTIAMC | 847.5 | -23.4% | 4.8% | -0.8% | 32.6% | 0.88 | -44.3% |
-| IRFC | 82.2 | -28.0% | 4.6% | 32.2% | 42.4% | 1.37 | -64.6% |
-| ALKEM | 5,180.0 | -6.7% | 4.6% | 9.6% | 24.0% | 0.62 | -27.7% |
-| RAINBOW | 1,250.3 | -5.7% | 4.5% | – | 31.2% | 0.35 | -34.1% |
-| M&MFIN | 289.9 | -19.4% | 4.3% | 15.3% | 33.6% | 1.29 | -36.7% |
-| LEMONTREE | 127.9 | -21.7% | 4.2% | 23.2% | 34.1% | 1.06 | -43.6% |
-| KAYNES | 2,721.0 | -49.2% | 3.8% | – | 51.9% | 1.39 | -64.5% |
-| MPHASIS | 2,468.0 | -10.5% | 3.6% | -1.7% | 31.2% | 1.01 | -50.3% |
-| ADANIENT | 2,618.0 | 15.8% | 3.5% | 9.2% | 39.7% | 1.67 | -71.3% |
-| SIGNATURE | 861.3 | -23.9% | 3.4% | – | 35.7% | 1.14 | -56.6% |
-| NESTLEIND | 1,302.6 | 4.4% | 3.2% | 7.1% | 21.2% | 0.54 | -24.2% |
-| TRITURBINE | 462.9 | -11.4% | 3.2% | 20.2% | 44.8% | 0.94 | -47.2% |
-| BAJAJFINSV | 1,839.1 | -11.6% | 3.0% | 1.2% | 24.0% | 1.16 | -40.5% |
-| MGL | 1,085.2 | -6.7% | 3.0% | 6.2% | 34.8% | 1.10 | -52.2% |
-| JKTYRE | 373.9 | -16.1% | 3.0% | 24.0% | 36.7% | 1.27 | -52.2% |
-| PCBL | 271.5 | -15.1% | 2.8% | 22.9% | 44.4% | 1.32 | -58.5% |
-| FACT | 791.7 | -9.4% | 2.8% | 47.5% | 48.7% | 1.34 | -48.4% |
-| SRF | 2,588.3 | -11.1% | 2.7% | 5.5% | 28.2% | 0.92 | -29.5% |
-| RRKABEL | 1,755.4 | 26.0% | 2.6% | – | 37.5% | 0.67 | -52.9% |
-| ELGIEQUIP | 559.3 | 12.3% | 2.4% | 15.3% | 38.9% | 1.01 | -47.6% |
-| HOMEFIRST | 975.1 | -11.7% | 2.4% | 3.9% | 39.2% | 0.84 | -38.8% |
-| TATACOMM | 1,719.5 | -5.5% | 2.3% | 7.6% | 29.9% | 0.93 | -42.9% |
-| ZENSARTECH | 541.4 | -25.4% | 2.3% | 5.7% | 39.8% | 1.08 | -61.3% |
-| TIMKEN | 3,108.7 | -1.3% | 2.1% | 9.4% | 32.0% | 0.71 | -51.8% |
-| MOTILALOFS | 1,224.9 | 29.1% | 1.8% | 5.3% | 64.5% | 1.68 | -75.8% |
-| THERMAX | 2,715.9 | -6.5% | 1.7% | 9.9% | 38.7% | 0.65 | -52.6% |
-| BRITANNIA | 5,007.6 | -12.4% | 1.7% | 8.9% | 21.0% | 0.49 | -29.0% |
-| MSUMI | 41.2 | -10.4% | 1.6% | – | 28.6% | 0.83 | -39.6% |
-| JINDALSAW | 239.2 | 44.9% | 1.4% | 37.9% | 46.6% | 1.43 | -58.3% |
-| NATCOPHARM | 806.2 | -10.3% | 1.4% | -0.2% | 36.5% | 0.82 | -53.0% |
-| WIPRO | 195.7 | -18.9% | 1.3% | -7.6% | 27.4% | 0.92 | -52.4% |
-| GODREJPROP | 1,930.1 | -7.5% | 1.2% | -0.3% | 38.1% | 1.68 | -56.5% |
-| SUNTV | 651.0 | 20.3% | 1.1% | 7.3% | 33.6% | 0.60 | -48.3% |
-| JPPOWER | 13.2 | -29.6% | 0.9% | 24.3% | 49.8% | 1.06 | -53.5% |
-| IDFCFIRSTB | 87.9 | 9.2% | 0.9% | 13.8% | 29.3% | 1.12 | -46.7% |
-| PFC | 330.5 | -3.7% | 0.9% | 36.0% | 38.2% | 1.63 | -39.4% |
-| RKFORGE | 809.3 | 51.5% | 0.9% | 35.0% | 39.1% | 1.01 | -55.7% |
-| STARHEALTH | 572.7 | 19.1% | 0.7% | – | 25.1% | 0.42 | -62.2% |
-| HEGAM | 331.8 | -36.1% | 0.6% | -0.0% | 61.5% | 1.19 | -73.1% |
-| MMTC | 52.4 | -12.2% | 0.6% | 5.8% | 49.4% | 1.27 | -60.0% |
-| ABREL | 1,291.9 | -26.9% | 0.5% | 11.3% | 43.9% | 1.38 | -67.0% |
-| CANFINHOME | 791.6 | -11.5% | 0.4% | 7.0% | 29.2% | 0.97 | -37.8% |
-| UPL | 567.2 | -23.7% | 0.2% | -2.9% | 31.0% | 1.07 | -44.7% |
-| APOLLOTYRE | 428.2 | -16.0% | 0.1% | 17.0% | 28.2% | 0.99 | -33.7% |
-| POLYMED | 1,586.9 | -17.7% | 0.0% | 8.9% | 40.7% | 0.79 | -61.9% |
-| VBL | 432.1 | -10.3% | 0.0% | 29.8% | 32.4% | 0.89 | -43.1% |
-| JIOFIN | 223.4 | -26.5% | -0.2% | – | 32.4% | 1.38 | -48.2% |
-| BRIGADE | 619.3 | -7.8% | -0.3% | 11.0% | 37.8% | 1.17 | -55.5% |
-| ARE&M | 738.0 | -21.4% | -0.4% | 4.6% | 36.7% | 1.09 | -60.1% |
-| ITI | 263.3 | -14.6% | -0.5% | 19.0% | 54.3% | 0.89 | -60.4% |
-| ELECON | 455.1 | -7.0% | -0.6% | 35.1% | 47.7% | 1.43 | -51.3% |
-| NUVOCO | 362.9 | 1.7% | -0.6% | -7.1% | 30.9% | 0.89 | -50.8% |
-| APLAPOLLO | 1,587.4 | -8.1% | -0.8% | 11.9% | 32.9% | 0.97 | -35.0% |
-| CRISIL | 3,929.8 | -11.2% | -1.0% | 6.2% | 30.5% | 0.41 | -43.2% |
-| BALKRISIND | 2,414.5 | 5.7% | -1.3% | 2.9% | 31.3% | 1.09 | -40.4% |
-| GODREJCP | 934.4 | -15.5% | -1.3% | 1.1% | 26.8% | 0.62 | -44.0% |
-| SHREECEM | 25,460.0 | -3.4% | -1.5% | -0.1% | 22.6% | 0.84 | -34.4% |
-| LTTS | 4,403.5 | 0.7% | -1.6% | -2.6% | 32.4% | 0.90 | -49.9% |
-| PVRINOX | 1,650.9 | 50.6% | -1.7% | 4.1% | 31.2% | 0.81 | -61.3% |
-| KSB | 641.5 | -13.5% | -1.8% | 21.4% | 32.6% | 0.68 | -40.5% |
-| IIFL | 570.6 | -2.1% | -1.9% | 13.2% | 46.9% | 1.31 | -57.5% |
-| IRB | 17.2 | -19.4% | -2.0% | 10.5% | 40.1% | 1.23 | -58.4% |
-| SUZLON | 36.6 | -31.9% | -2.4% | 41.0% | 39.8% | 1.23 | -60.0% |
-| KAJARIACER | 1,224.3 | 15.8% | -2.5% | 2.7% | 29.1% | 0.73 | -49.4% |
-| CARBORUNIV | 1,063.5 | 21.1% | -2.5% | 4.0% | 34.6% | 0.87 | -58.1% |
-| YESBANK | 17.7 | -21.0% | -2.8% | 7.3% | 37.3% | 1.09 | -51.8% |
-| RECLTD | 300.1 | -12.0% | -2.9% | 33.2% | 39.2% | 1.71 | -50.9% |
-| AIAENG | 3,249.8 | -15.4% | -3.3% | 12.0% | 27.2% | 0.58 | -38.5% |
-| HINDUNILVR | 2,176.0 | -10.0% | -3.4% | 0.3% | 21.1% | 0.54 | -37.6% |
-| INFY | 1,176.7 | -21.4% | -3.5% | -4.4% | 27.3% | 0.86 | -48.2% |
-| DMART | 3,583.0 | -9.6% | -3.5% | -5.3% | 27.4% | 0.49 | -41.9% |
-| RAILTEL | 246.5 | -26.4% | -3.5% | 17.2% | 49.0% | 1.62 | -61.7% |
-| IDEA | 11.8 | 19.1% | -3.7% | -1.6% | 54.4% | 1.58 | -66.8% |
-| PATANJALI | 399.9 | -29.0% | -3.8% | 6.2% | 31.3% | 0.96 | -49.2% |
-| ESCORTS | 2,771.7 | -26.7% | -3.8% | 9.3% | 30.1% | 0.96 | -43.7% |
-| PAGEIND | 31,970.0 | -13.0% | -3.8% | -2.1% | 25.7% | 0.65 | -41.3% |
-| NSLNISP | 38.8 | -7.5% | -3.9% | – | 42.5% | 1.34 | -53.4% |
-| ICICILIFE | 492.2 | -20.5% | -4.0% | -3.6% | 25.8% | 0.82 | -48.3% |
-| AMBUJACEM | 386.6 | -28.5% | -4.0% | 1.6% | 30.4% | 1.43 | -50.5% |
-| HDFCLIFE | 592.2 | -22.5% | -4.3% | -2.8% | 23.9% | 0.81 | -36.7% |
-| EMAMILTD | 425.3 | -17.1% | -4.3% | -1.9% | 32.5% | 0.62 | -55.5% |
-| RITES | 186.9 | -15.9% | -4.3% | 10.7% | 44.0% | 1.30 | -53.4% |
-| BLS | 226.4 | -31.2% | -4.4% | 37.5% | 45.7% | 1.48 | -58.3% |
-| HAVELLS | 1,118.7 | -21.4% | -4.6% | -3.3% | 25.4% | 0.86 | -50.9% |
-| CONCORDBIO | 557.2 | -21.8% | -4.6% | – | 43.7% | 0.69 | -60.7% |
-| RPOWER | 17.9 | -54.0% | -5.0% | 7.2% | 53.5% | 1.35 | -76.9% |
-| SUMICHEM | 341.8 | -27.6% | -5.3% | -0.9% | 36.1% | 0.87 | -51.8% |
-| COLPAL | 1,802.0 | -14.0% | -5.4% | 7.2% | 25.2% | 0.66 | -56.7% |
-| ASIANPAINT | 2,586.4 | -8.8% | -5.6% | -2.9% | 21.8% | 0.75 | -39.0% |
-| CIEINDIA | 388.5 | -5.3% | -5.9% | 11.6% | 28.0% | 0.86 | -41.8% |
-| RAMCOCEM | 823.5 | -19.3% | -6.2% | -2.4% | 26.2% | 0.96 | -44.3% |
-| IEX | 110.7 | -22.4% | -6.2% | -13.2% | 39.0% | 1.20 | -63.0% |
-| OLECTRA | 986.3 | -21.1% | -6.3% | 4.7% | 44.6% | 1.30 | -58.7% |
-| TCS | 2,625.1 | -12.6% | -6.3% | -3.3% | 24.7% | 0.75 | -53.4% |
-| BERGEPAINT | 472.2 | -14.4% | -6.3% | -4.7% | 26.1% | 0.64 | -38.8% |
-| ZFCVINDIA | 2,193.4 | -11.1% | -6.5% | 10.4% | 34.6% | 0.58 | -44.2% |
-| LTM | 4,365.0 | -27.7% | -6.5% | -7.5% | 30.0% | 0.92 | -50.2% |
-| IGL | 152.0 | -21.3% | -6.5% | -6.8% | 32.9% | 0.93 | -50.0% |
-| HONAUT | 29,640.0 | -16.3% | -6.6% | -4.9% | 28.3% | 0.66 | -54.9% |
-| NCC | 129.8 | -22.9% | -6.8% | 14.3% | 40.6% | 1.56 | -67.0% |
-| DABUR | 417.5 | -17.2% | -6.8% | -5.0% | 23.0% | 0.60 | -44.6% |
-| AARTIIND | 444.3 | 17.0% | -6.9% | -13.9% | 37.5% | 1.32 | -68.9% |
-| ITC | 308.2 | -20.0% | -7.2% | 12.0% | 19.7% | 0.64 | -45.0% |
-| CENTRALBK | 33.9 | -9.9% | -7.4% | 10.4% | 39.5% | 1.45 | -59.8% |
-| IOB | 31.2 | -19.7% | -7.7% | 8.2% | 40.7% | 1.37 | -64.0% |
-| ATGL | 549.7 | -9.4% | -7.8% | -19.5% | 48.4% | 1.13 | -88.0% |
-| SBICARD | 574.2 | -34.3% | -7.8% | -9.5% | 25.8% | 0.92 | -48.2% |
-| UBL | 1,284.2 | -22.6% | -7.9% | -2.6% | 23.9% | 0.46 | -48.6% |
-| INTELLECT | 568.7 | -48.2% | -8.0% | -1.5% | 44.6% | 1.06 | -59.1% |
-| TITAGARH | 759.5 | -7.6% | -8.0% | 54.4% | 44.3% | 1.36 | -69.0% |
-| AAVAS | 1,103.1 | -27.3% | -8.2% | -17.1% | 30.0% | 0.72 | -66.7% |
-| ATUL | 5,025.0 | -12.9% | -8.6% | -10.1% | 27.7% | 0.80 | -52.0% |
-| JUBLFOOD | 428.5 | -29.5% | -8.6% | -10.2% | 30.9% | 0.90 | -48.0% |
-| CROMPTON | 214.2 | -17.4% | -8.8% | -12.6% | 30.3% | 0.92 | -59.0% |
-| SUPREMEIND | 3,299.7 | 0.0% | -8.8% | 8.3% | 34.4% | 0.95 | -49.4% |
-| JBMA | 470.9 | -23.1% | -8.8% | 20.2% | 46.2% | 1.26 | -60.6% |
-| BANDHANBNK | 165.7 | 11.4% | -9.1% | -9.1% | 39.6% | 1.40 | -61.3% |
-| INOXWIND | 54.0 | -59.4% | -9.1% | 12.2% | 49.8% | 1.65 | -79.4% |
-| TATACHEM | 696.8 | -11.0% | -9.2% | -3.3% | 34.9% | 0.86 | -54.5% |
-| COHANCE | 498.0 | -9.9% | -9.6% | 0.9% | 42.2% | 0.57 | -79.0% |
-| DEVYANI | 128.9 | -3.6% | -9.7% | -3.6% | 36.1% | 0.89 | -57.9% |
-| DEEPAKNTR | 1,534.6 | -0.3% | -11.2% | -6.2% | 30.7% | 0.94 | -58.4% |
-| TIINDIA | 2,295.0 | -17.9% | -11.2% | 7.1% | 35.8% | 0.93 | -55.8% |
-| TRIDENT | 24.0 | -12.6% | -11.5% | -12.3% | 35.1% | 1.00 | -67.8% |
-| SJVN | 55.3 | -27.5% | -11.8% | 18.1% | 42.9% | 1.47 | -67.9% |
-| IRCON | 110.4 | -29.8% | -12.2% | 22.6% | 48.4% | 1.66 | -70.3% |
-| UCOBANK | 24.7 | -18.3% | -12.3% | 14.5% | 39.4% | 1.40 | -67.3% |
-| IRCTC | 457.5 | -32.7% | -12.4% | -10.0% | 27.6% | 1.15 | -60.1% |
-| SAMMAANCAP | 120.0 | -21.3% | -12.5% | -11.3% | 43.9% | 1.25 | -65.3% |
-| INDUSINDBK | 961.0 | 13.6% | -12.7% | 1.2% | 34.8% | 1.17 | -61.9% |
-| DALBHARAT | 1,476.3 | -26.1% | -12.9% | -3.8% | 28.1% | 1.04 | -46.0% |
-| ACC | 1,239.1 | -32.7% | -12.9% | -10.5% | 27.0% | 1.23 | -59.0% |
-| NIACL | 148.9 | -11.4% | -12.9% | 1.4% | 50.6% | 1.45 | -60.6% |
-| APTUS | 182.9 | -34.0% | -13.3% | -8.7% | 33.5% | 0.79 | -53.7% |
-| CYIENT | 1,239.7 | 7.7% | -13.3% | 6.4% | 36.8% | 1.04 | -67.2% |
-| ASTRAL | 1,257.7 | -12.4% | -13.8% | -5.2% | 29.3% | 0.79 | -49.0% |
-| INDIAMART | 1,557.9 | -31.2% | -14.1% | -14.9% | 29.6% | 0.73 | -57.4% |
-| JWL | 213.7 | -25.2% | -14.3% | 46.4% | 51.2% | 1.48 | -76.1% |
-| SYNGENE | 455.2 | -29.3% | -15.0% | -4.8% | 30.4% | 0.68 | -63.3% |
-| TATATECH | 710.6 | 6.1% | -15.4% | – | 29.3% | 0.89 | -60.2% |
-| CREDITACC | 986.9 | -26.6% | -16.3% | 14.2% | 41.8% | 0.90 | -53.5% |
-| WHIRLPOOL | 811.2 | -17.6% | -16.6% | -16.5% | 38.5% | 0.74 | -69.9% |
-| CONCOR | 426.0 | -14.4% | -17.3% | -6.3% | 34.0% | 1.31 | -63.8% |
-| SWANCORP | 234.5 | -48.2% | -17.3% | 14.6% | 47.0% | 1.33 | -71.2% |
-| TEJASNET | 450.4 | -12.3% | -17.7% | 0.3% | 54.1% | 1.40 | -79.5% |
-| FIVESTAR | 386.0 | -33.9% | -19.1% | – | 39.6% | 0.86 | -61.3% |
-| KEC | 294.0 | -57.2% | -20.1% | -6.5% | 40.6% | 1.14 | -76.0% |
-| AWL | 168.8 | -33.5% | -20.7% | – | 34.8% | 0.87 | -80.4% |
-| BSOFT | 301.0 | -20.0% | -20.7% | -7.8% | 36.4% | 1.21 | -67.3% |
-| RHIM | 357.4 | -22.5% | -21.6% | 1.9% | 36.2% | 0.83 | -61.6% |
-| TATAELXSI | 3,870.0 | -23.1% | -21.8% | -7.1% | 31.5% | 0.95 | -70.6% |
-| CLEAN | 671.0 | -26.1% | -22.2% | -20.7% | 32.5% | 0.73 | -74.9% |
-| PIIND | 1,670.0 | -50.5% | -23.7% | -10.4% | 29.3% | 0.72 | -66.5% |
-| BATAINDIA | 623.2 | -33.0% | -25.5% | -18.2% | 26.5% | 0.77 | -68.9% |
-| TMPV | 269.9 | -25.2% | -26.9% | -10.2% | 38.6% | 1.26 | -77.9% |
-| KPITTECH | 529.0 | -57.5% | -28.6% | 1.5% | 37.6% | 1.07 | -74.3% |
-| TTML | 32.9 | -37.0% | -29.6% | -22.6% | 48.8% | 1.21 | -89.2% |
-| GPIL | 208.5 | -11.9% | -32.2% | -4.2% | 60.7% | 0.97 | -82.4% |
-| CGCL | 224.5 | 18.1% | -32.8% | -14.7% | 63.7% | 0.85 | -81.5% |
-| ZEEL | 67.8 | -30.7% | -35.5% | -26.5% | 51.6% | 1.09 | -82.3% |
-| ACMESOLAR | 433.4 | 91.5% | – | – | 45.1% | 0.53 | -38.1% |
-| AADHARHFC | 430.1 | -11.3% | – | – | 32.7% | 0.75 | -28.7% |
-| CPPLUS | 4,272.8 | 181.3% | – | – | 44.6% | 0.60 | -20.4% |
-| AEGISVOPAK | 301.1 | 10.4% | – | – | 46.0% | 1.18 | -44.9% |
-| AFCONS | 245.3 | -39.6% | – | – | 36.0% | 0.78 | -61.7% |
-| ABDL | 872.2 | 41.2% | – | – | 40.4% | 1.02 | -43.8% |
-| ANTHEM | 1,037.1 | 57.7% | – | – | 30.6% | 0.63 | -31.5% |
-| ATHERENERG | 1,955.0 | 175.8% | – | – | 48.5% | 0.60 | -21.5% |
-| AIIL | 557.1 | 5.5% | – | – | 52.1% | 1.61 | -39.3% |
-| AZAD | 2,562.2 | 53.9% | – | – | 47.0% | 1.11 | -39.6% |
+| CUPID | 431.1 | 510.6% | 272.4% | 190.8% | 50.6% | 0.73 | -57.9% |
+| GVT&D | 4,340.0 | 52.5% | 118.7% | 105.1% | 44.9% | 0.82 | -40.5% |
+| ACUTAAS | 4,135.0 | 137.4% | 96.1% | 55.8% | 45.6% | 1.01 | -28.8% |
+| FORCEMOT | 22,725.0 | 27.4% | 89.7% | 78.4% | 54.8% | 1.48 | -37.4% |
+| LAURUSLABS | 2,571.4 | 152.4% | 89.7% | 38.2% | 33.3% | 0.92 | -52.4% |
+| POWERINDIA | 32,270.0 | 41.8% | 89.7% | 63.7% | 50.0% | 0.87 | -40.3% |
+| WOCKPHARMA | 2,385.0 | 59.6% | 89.3% | 43.1% | 54.2% | 1.18 | -63.3% |
+| MCX | 3,930.0 | 92.8% | 85.0% | 65.3% | 40.2% | 1.29 | -35.6% |
+| SANSERA | 5,003.2 | 190.6% | 79.2% | 44.9% | 36.3% | 1.09 | -40.2% |
+| GALLANTT | 541.6 | -8.0% | 77.7% | 50.5% | 53.6% | 1.11 | -45.5% |
+| CEMPRO | 1,324.3 | 56.5% | 69.3% | 77.9% | 50.9% | 1.15 | -45.3% |
+| BSE | 3,970.0 | 40.0% | 68.9% | 81.6% | 50.0% | 1.23 | -58.7% |
+| TDPOWERSYS | 653.0 | 65.2% | 68.2% | 76.7% | 51.6% | 1.05 | -35.6% |
+| PTCIL | 26,465.0 | 44.2% | 67.8% | – | 47.3% | 0.92 | -41.7% |
+| NETWEB | 4,198.5 | 30.5% | 67.4% | – | 54.8% | 1.02 | -54.7% |
+| STLTECH | 674.7 | 549.5% | 65.8% | 20.2% | 56.9% | 1.04 | -80.0% |
+| WELCORP | 2,364.2 | 180.5% | 65.4% | 71.2% | 42.5% | 1.05 | -38.3% |
+| SHRIPISTON | 4,298.2 | 61.9% | 60.7% | 59.1% | 40.3% | 1.06 | -35.2% |
+| NEULANDLAB | 21,520.0 | 31.8% | 59.1% | 64.4% | 48.5% | 0.74 | -46.3% |
+| ANANDRATHI | 2,420.0 | 66.1% | 55.8% | – | 29.0% | 0.43 | -26.9% |
+| AEGISLOG | 1,344.8 | 74.7% | 55.2% | 43.6% | 52.1% | 0.69 | -38.4% |
+| GLENMARK | 2,912.4 | 47.3% | 54.6% | 42.3% | 30.6% | 0.79 | -33.7% |
+| NATIONALUM | 304.5 | 18.8% | 54.2% | 33.2% | 44.1% | 1.39 | -47.7% |
+| GABRIEL | 1,450.9 | 41.6% | 52.8% | 60.8% | 50.0% | 1.14 | -37.4% |
+| BBOX | 920.2 | 72.1% | 52.4% | 38.5% | 48.3% | 1.05 | -58.8% |
+| CHOICEIN | 766.4 | -2.3% | 52.0% | – | 29.7% | 1.08 | -31.3% |
+| DIVISLAB | 12,450.0 | 94.8% | 49.4% | 21.9% | 26.6% | 0.64 | -42.0% |
+| SOLARINDS | 20,300.0 | 52.6% | 48.7% | 48.8% | 37.6% | 0.91 | -33.1% |
+| SCHNEIDER | 1,113.3 | 48.1% | 48.5% | 60.3% | 47.9% | 1.19 | -43.9% |
+| CARTRADE | 2,505.6 | -16.2% | 47.7% | 21.8% | 52.2% | 1.01 | -64.1% |
+| TARIL | 300.0 | 15.7% | 47.7% | 84.9% | 57.0% | 1.25 | -62.9% |
+| ETERNAL | 373.6 | 24.3% | 47.6% | 19.9% | 37.2% | 1.14 | -72.4% |
+| MTARTECH | 7,037.5 | 178.4% | 46.4% | 25.7% | 49.9% | 0.80 | -56.3% |
+| KIRLOSENG | 1,784.2 | 60.8% | 46.0% | 58.0% | 44.7% | 0.94 | -59.1% |
+| NUVAMA | 1,853.5 | 28.7% | 45.4% | – | 44.5% | 1.33 | -32.4% |
+| PRIVISCL | 3,709.3 | 17.6% | 43.6% | 17.8% | 37.2% | 0.56 | -60.6% |
+| NAVINFLUOR | 10,910.0 | 88.9% | 43.4% | 24.0% | 33.4% | 0.83 | -39.5% |
+| SHYAMMETL | 1,360.4 | 69.0% | 43.3% | 35.6% | 34.6% | 1.05 | -31.4% |
+| RADICO | 4,590.0 | 43.2% | 43.2% | 33.7% | 33.2% | 0.65 | -41.6% |
+| NAVA | 543.2 | 5.7% | 43.0% | 60.8% | 43.9% | 1.23 | -44.7% |
+| LLOYDSME | 1,520.0 | 25.6% | 42.8% | – | 38.9% | 1.21 | -33.0% |
+| BEL | 417.5 | 1.6% | 42.6% | 45.3% | 31.9% | 1.21 | -26.9% |
+| SYRMA | 1,594.0 | 100.7% | 41.4% | – | 48.3% | 1.24 | -43.7% |
+| KARURVYSYA | 352.7 | 41.8% | 41.0% | 55.7% | 34.2% | 1.00 | -24.3% |
+| THANGAMAYL | 3,764.7 | 19.5% | 40.7% | 41.9% | 51.0% | 0.80 | -48.5% |
+| APARINDS | 15,010.0 | 69.2% | 40.2% | 86.7% | 46.1% | 0.88 | -58.7% |
+| MOTHERSON | 167.5 | 41.1% | 39.9% | 23.8% | 35.1% | 1.41 | -50.6% |
+| GODFRYPHLP | 1,785.0 | -34.8% | 39.3% | 35.6% | 57.0% | 1.13 | -54.0% |
+| HFCL | 178.7 | 152.9% | 39.0% | 20.1% | 52.0% | 1.56 | -62.2% |
+| OFSS | 9,761.0 | 24.0% | 39.0% | 23.9% | 39.1% | 1.01 | -49.0% |
+| GRSE | 2,178.5 | -16.0% | 38.8% | 58.0% | 55.9% | 1.47 | -54.9% |
+| BHEL | 446.5 | 56.9% | 38.1% | 49.6% | 40.9% | 1.48 | -46.1% |
+| BOSCHLTD | 53,810.0 | 47.7% | 36.0% | 28.3% | 26.8% | 0.89 | -32.5% |
+| ZENTEC | 1,935.3 | 39.1% | 36.0% | 56.4% | 46.6% | 0.98 | -62.3% |
+| VIJAYA | 1,564.7 | 55.0% | 35.8% | 21.7% | 40.0% | 0.47 | -49.8% |
+| DEEPAKFERT | 1,525.0 | 16.3% | 35.5% | 33.9% | 46.0% | 1.19 | -54.9% |
+| INDIANB | 921.0 | 9.4% | 35.0% | 49.1% | 33.7% | 1.19 | -21.8% |
+| PGEL | 574.2 | -2.2% | 34.8% | 54.9% | 53.0% | 1.58 | -56.9% |
+| ASTERDM | 740.5 | 11.9% | 34.7% | 38.3% | 32.0% | 0.44 | -25.9% |
+| MAHABANK | 99.6 | 78.3% | 34.6% | 43.6% | 37.6% | 1.33 | -39.8% |
+| FEDERALBNK | 357.0 | 38.6% | 34.6% | 33.1% | 26.0% | 0.83 | -20.1% |
+| ABCAPITAL | 412.7 | 16.0% | 34.4% | 30.0% | 34.2% | 1.50 | -37.3% |
+| TORNTPHARM | 5,075.0 | 37.3% | 34.4% | 29.4% | 22.6% | 0.42 | -22.9% |
+| AETHER | 1,917.6 | 120.9% | 34.1% | – | 34.8% | 0.56 | -37.3% |
+| SHRIRAMFIN | 920.9 | 10.7% | 34.0% | 28.3% | 35.9% | 1.67 | -32.1% |
+| NAM-INDIA | 952.0 | 16.0% | 33.6% | 24.6% | 40.6% | 1.50 | -43.7% |
+| CRAFTSMAN | 12,063.0 | 73.7% | 33.4% | 39.7% | 37.4% | 0.79 | -40.4% |
+| TVSMOTOR | 4,430.8 | 21.1% | 32.9% | 46.1% | 27.4% | 1.07 | -26.2% |
+| HINDCOPPER | 405.4 | 20.4% | 32.8% | 28.7% | 50.9% | 1.74 | -52.8% |
+| ADANIPORTS | 1,904.0 | 25.9% | 32.6% | 21.5% | 34.1% | 1.52 | -52.3% |
+| CUMMINSIND | 4,282.0 | -3.9% | 32.4% | 38.0% | 32.5% | 1.00 | -34.3% |
+| OIL | 436.9 | 8.4% | 32.2% | 30.5% | 39.0% | 0.74 | -52.8% |
+| HAL | 5,460.0 | 22.4% | 31.8% | 55.3% | 34.5% | 1.22 | -44.5% |
+| ADANIPOWER | 198.5 | 35.2% | 31.1% | 57.7% | 44.1% | 1.25 | -67.8% |
+| DIXON | 13,187.0 | -8.9% | 30.4% | 21.0% | 39.6% | 1.36 | -53.7% |
+| IFCI | 55.6 | 9.0% | 30.3% | 31.2% | 59.8% | 1.49 | -55.1% |
+| ABSLAMC | 917.8 | 29.3% | 30.0% | 12.2% | 36.4% | 1.09 | -46.4% |
+| PFOCUS | 231.4 | 29.0% | 29.7% | 25.0% | 57.6% | 0.83 | -44.3% |
+| INDHOTEL | 921.0 | 24.6% | 29.7% | 38.4% | 29.6% | 1.24 | -35.6% |
+| CUB | 236.7 | 16.7% | 29.7% | 17.7% | 34.4% | 0.97 | -41.0% |
+| PARADEEP | 137.9 | -14.0% | 29.4% | – | 47.2% | 0.92 | -55.2% |
+| M&M | 3,428.2 | -6.8% | 29.3% | 33.4% | 29.4% | 1.35 | -26.9% |
+| EICHERMOT | 8,100.0 | 15.1% | 29.2% | 28.3% | 25.4% | 1.03 | -25.9% |
+| 360ONE | 1,214.0 | 5.8% | 29.1% | 28.8% | 36.8% | 1.06 | -37.7% |
+| ENGINERSIN | 306.2 | 58.8% | 29.0% | 37.5% | 48.6% | 1.51 | -48.6% |
+| AMBER | 6,730.0 | -4.4% | 29.0% | 17.3% | 46.3% | 1.20 | -54.3% |
+| DATAPATTNS | 4,370.0 | 51.3% | 29.0% | – | 52.2% | 1.00 | -58.4% |
+| KALYANKJIL | 711.0 | 42.4% | 28.9% | 60.3% | 45.6% | 1.11 | -57.9% |
+| GRANULES | 834.9 | 46.7% | 28.9% | 22.9% | 34.8% | 0.94 | -40.0% |
+| CHENNPETRO | 1,270.9 | 45.7% | 28.8% | 70.6% | 51.3% | 0.77 | -61.2% |
+| UNIONBANK | 212.1 | 40.2% | 28.7% | 40.4% | 35.6% | 1.34 | -38.9% |
+| REDINGTON | 314.4 | 14.6% | 28.4% | 19.6% | 45.4% | 0.94 | -38.0% |
+| UNOMINDA | 1,380.0 | 6.9% | 28.3% | 25.0% | 36.3% | 1.13 | -34.8% |
+| FORTIS | 806.0 | -11.9% | 28.2% | 22.9% | 29.9% | 0.66 | -35.0% |
+| GESHIP | 1,662.2 | 56.9% | 28.0% | 45.9% | 35.9% | 0.67 | -43.0% |
+| SBIN | 1,133.5 | 19.3% | 27.9% | 21.0% | 24.7% | 1.16 | -23.9% |
+| INDUSTOWER | 378.0 | -2.4% | 27.9% | 8.3% | 33.6% | 1.12 | -48.5% |
+| ASAHIINDIA | 1,180.9 | 11.0% | 27.8% | 20.5% | 34.7% | 0.83 | -35.9% |
+| BHARTIARTL | 2,050.0 | -1.3% | 27.5% | 23.7% | 22.0% | 0.82 | -18.8% |
+| NYKAA | 360.4 | 37.7% | 26.8% | -2.4% | 30.5% | 0.80 | -71.5% |
+| HSCL | 542.2 | 25.2% | 26.7% | 64.6% | 40.3% | 1.05 | -40.3% |
+| HINDZINC | 544.6 | 11.9% | 26.6% | 20.1% | 41.9% | 1.03 | -48.0% |
+| KPIL | 1,321.8 | 12.0% | 26.5% | 29.5% | 35.8% | 1.03 | -40.3% |
+| MINDACORP | 730.1 | 21.8% | 26.1% | 35.4% | 35.0% | 1.03 | -38.1% |
+| PAYTM | 1,747.0 | 28.1% | 26.1% | 1.8% | 51.3% | 1.13 | -80.8% |
+| INDIGO | 5,470.0 | -4.0% | 25.9% | 23.4% | 30.8% | 1.22 | -35.9% |
+| PNB | 149.8 | 23.0% | 25.8% | 34.0% | 31.5% | 1.31 | -37.7% |
+| IREDA | 123.3 | -11.0% | 25.8% | – | 48.9% | 1.37 | -65.2% |
+| KIMS | 774.2 | 10.5% | 25.8% | 24.8% | 28.8% | 0.62 | -26.3% |
+| COCHINSHIP | 1,133.0 | -30.5% | 25.6% | 48.4% | 51.3% | 1.28 | -61.6% |
+| BEML | 2,380.9 | 33.9% | 25.6% | 25.3% | 49.8% | 1.45 | -53.3% |
+| PPLPHARMA | 247.4 | 33.6% | 25.2% | – | 39.8% | 0.86 | -66.3% |
+| SARDAEN | 474.7 | -3.3% | 25.2% | 44.1% | 42.7% | 1.03 | -45.2% |
+| PERSISTENT | 6,183.0 | -2.6% | 25.1% | 23.9% | 34.8% | 0.97 | -36.0% |
+| GLAND | 3,443.1 | 96.4% | 25.0% | -0.5% | 31.7% | 0.64 | -77.6% |
+| MAZDOCK | 1,907.0 | -27.5% | 24.6% | 72.6% | 49.3% | 1.40 | -54.2% |
+| HBLENGINE | 737.3 | -12.6% | 24.6% | 63.2% | 49.3% | 1.34 | -43.9% |
+| PHOENIXLTD | 2,255.0 | 30.4% | 24.3% | 35.6% | 36.4% | 1.07 | -31.6% |
+| HUDCO | 151.2 | -33.7% | 24.3% | 36.6% | 47.7% | 1.66 | -55.3% |
+| LTFOODS | 404.0 | -2.3% | 24.0% | 45.3% | 42.3% | 1.29 | -33.5% |
+| ZYDUSLIFE | 1,199.0 | 27.3% | 23.9% | 21.8% | 25.6% | 0.69 | -36.8% |
+| HDFCAMC | 2,606.0 | 2.5% | 23.6% | 17.7% | 31.3% | 1.40 | -34.0% |
+| LTF | 272.5 | -10.0% | 23.4% | 29.7% | 33.9% | 1.48 | -31.1% |
+| ASHOKLEY | 151.8 | -2.9% | 23.3% | 23.0% | 33.4% | 1.52 | -33.5% |
+| WELSPUNLIV | 288.8 | 111.9% | 23.1% | 15.7% | 46.1% | 1.25 | -59.9% |
+| BDL | 1,127.0 | -25.8% | 23.1% | 40.9% | 44.8% | 1.22 | -51.5% |
+| HINDPETRO | 371.5 | -13.3% | 23.0% | 17.7% | 37.2% | 1.42 | -36.1% |
+| COFORGE | 2,063.0 | 8.3% | 22.8% | 15.0% | 36.7% | 0.98 | -46.7% |
+| AVANTIFEED | 704.8 | -11.6% | 22.6% | 7.4% | 49.7% | 1.29 | -55.7% |
+| KFINTECH | 956.0 | -10.6% | 22.4% | – | 45.3% | 1.23 | -49.6% |
+| SCI | 248.9 | 12.1% | 22.3% | 11.4% | 50.1% | 1.47 | -58.4% |
+| GLAXO | 2,884.3 | 17.4% | 22.0% | 14.4% | 34.8% | 0.59 | -37.8% |
+| HINDALCO | 921.4 | 14.8% | 22.0% | 17.1% | 29.4% | 1.03 | -49.9% |
+| PETRONET | 331.4 | 26.4% | 21.9% | 12.6% | 30.0% | 1.03 | -34.0% |
+| SAIL | 161.6 | 23.6% | 21.8% | 11.6% | 41.1% | 1.53 | -42.2% |
+| CGPOWER | 818.0 | 24.3% | 21.8% | 39.4% | 36.0% | 0.93 | -38.0% |
+| ICICIBANK | 1,650.0 | 21.2% | 21.3% | 18.9% | 20.1% | 0.96 | -20.7% |
+| AUROPHARMA | 1,830.0 | 51.2% | 21.3% | 22.8% | 28.1% | 0.67 | -44.6% |
+| BAJAJ-AUTO | 10,293.0 | 14.9% | 21.3% | 28.2% | 25.8% | 0.86 | -42.3% |
+| BLUESTARCO | 1,737.0 | 0.0% | 21.2% | 29.4% | 36.1% | 0.91 | -37.6% |
+| MARICO | 925.0 | 29.5% | 21.2% | 13.0% | 22.7% | 0.48 | -16.7% |
+| MUTHOOTFIN | 2,486.1 | -33.7% | 21.1% | 12.3% | 33.1% | 0.97 | -41.5% |
+| AJANTPHARM | 3,329.6 | 29.8% | 20.9% | 20.2% | 30.6% | 0.44 | -30.1% |
+| CANBK | 130.9 | -11.1% | 20.6% | 30.1% | 31.7% | 1.34 | -35.2% |
+| ABB | 7,450.0 | 46.0% | 20.5% | 29.5% | 33.8% | 1.09 | -47.5% |
+| BAJAJHLDNG | 12,304.0 | 13.4% | 20.2% | 19.9% | 31.6% | 0.92 | -39.5% |
+| PRESTIGE | 1,790.0 | 8.5% | 20.1% | 32.3% | 41.2% | 1.46 | -48.4% |
+| SIEMENS | 3,749.5 | 12.1% | 19.9% | 24.4% | 32.9% | 1.11 | -41.9% |
+| RBLBANK | 395.1 | 31.1% | 19.7% | 16.0% | 37.2% | 1.30 | -61.2% |
+| ANANTRAJ | 451.3 | -18.7% | 19.7% | 46.6% | 49.6% | 1.52 | -56.6% |
+| FLUOROCHEM | 4,872.2 | 42.4% | 19.7% | 16.2% | 34.1% | 0.74 | -38.0% |
+| SONACOMS | 939.2 | 86.6% | 19.3% | 4.9% | 34.2% | 1.00 | -51.2% |
+| GRAPHITE | 820.0 | 52.2% | 19.2% | 16.7% | 42.4% | 1.18 | -54.1% |
+| COROMANDEL | 1,936.0 | -17.0% | 18.9% | 22.0% | 31.6% | 0.92 | -37.5% |
+| CEATLTD | 3,534.5 | -8.7% | 18.8% | 26.4% | 35.9% | 1.01 | -30.3% |
+| BANKINDIA | 164.9 | 16.8% | 18.8% | 28.9% | 34.8% | 1.27 | -40.6% |
+| LUPIN | 2,136.6 | 3.3% | 18.8% | 20.2% | 24.9% | 0.60 | -38.5% |
+| MANAPPURAM | 260.2 | -5.5% | 18.6% | 11.0% | 37.3% | 1.21 | -52.6% |
+| JSWSTEEL | 1,322.5 | 14.5% | 18.4% | 16.6% | 25.3% | 1.18 | -31.2% |
+| GODREJIND | 1,073.1 | 2.7% | 18.3% | 13.2% | 40.5% | 0.91 | -44.9% |
+| TEGA | 1,621.3 | -16.1% | 18.2% | – | 39.8% | 0.82 | -44.9% |
+| JINDALSTEL | 1,134.3 | 10.5% | 18.1% | 26.6% | 29.7% | 1.16 | -46.2% |
+| APOLLOHOSP | 9,108.0 | 26.1% | 18.0% | 10.5% | 21.8% | 0.58 | -37.0% |
+| ACE | 1,335.0 | 36.3% | 17.7% | 43.9% | 43.8% | 1.24 | -53.2% |
+| NH | 1,981.6 | 4.0% | 17.7% | 28.2% | 30.7% | 0.60 | -28.9% |
+| TECHM | 906.5 | 22.0% | 17.6% | 5.7% | 27.2% | 0.82 | -46.6% |
+| GMRAIRPORT | 98.9 | -7.3% | 17.5% | 21.6% | 34.9% | 1.38 | -31.9% |
+| FSL | 272.4 | -19.4% | 17.5% | 11.8% | 45.5% | 1.10 | -48.6% |
+| MAXHEALTH | 1,048.0 | -6.1% | 17.3% | 23.0% | 33.8% | 0.67 | -37.2% |
+| BIRET | 314.6 | 1.2% | 16.9% | 8.4% | 17.0% | 0.18 | -25.4% |
+| KIRLOSBROS | 1,567.4 | -5.2% | 16.9% | 34.5% | 48.5% | 1.30 | -48.2% |
+| IPCALAB | 1,820.1 | 27.8% | 16.8% | 12.3% | 30.5% | 0.34 | -38.3% |
+| EMBASSY | 422.6 | 2.6% | 16.8% | 9.7% | 18.7% | 0.12 | -23.3% |
+| ADANIENSOL | 1,359.3 | 39.1% | 16.7% | -6.3% | 47.7% | 1.47 | -85.4% |
+| CAPLIPOINT | 2,033.8 | 6.3% | 16.6% | 20.9% | 40.2% | 0.91 | -42.0% |
+| CHOLAFIN | 1,778.0 | 4.0% | 16.5% | 25.9% | 33.3% | 1.35 | -28.7% |
+| JSWINFRA | 345.4 | 26.9% | 16.5% | – | 36.6% | 1.19 | -36.8% |
+| SUNPHARMA | 1,895.5 | 6.3% | 16.5% | 21.0% | 19.9% | 0.54 | -19.1% |
+| CASTROLIND | 189.2 | 5.0% | 16.5% | 14.2% | 34.0% | 0.83 | -38.4% |
+| HEROMOTOCO | 5,352.0 | -11.7% | 16.4% | 20.8% | 26.5% | 0.92 | -42.2% |
+| BHARATFORG | 1,792.5 | 26.6% | 16.4% | 21.3% | 32.4% | 1.24 | -46.5% |
+| GRASIM | 3,112.0 | 14.1% | 16.1% | 13.1% | 23.2% | 1.06 | -33.0% |
+| BPCL | 291.0 | -16.6% | 16.0% | 13.5% | 30.9% | 1.29 | -34.6% |
+| TATAINVEST | 636.3 | -12.7% | 15.9% | 36.5% | 42.9% | 0.78 | -48.9% |
+| ENDURANCE | 2,576.3 | -2.8% | 15.8% | 8.8% | 32.6% | 0.77 | -38.9% |
+| GAIL | 189.4 | 11.9% | 15.7% | 21.8% | 32.1% | 1.33 | -39.5% |
+| CDSL | 1,425.0 | -9.7% | 15.5% | 14.2% | 38.5% | 1.37 | -46.2% |
+| NBCC | 74.7 | -34.5% | 15.5% | 22.7% | 46.6% | 1.58 | -48.5% |
+| EIHOTEL | 359.9 | -4.3% | 15.5% | 24.2% | 36.2% | 0.95 | -44.0% |
+| BIOCON | 365.2 | -8.3% | 15.1% | 0.1% | 32.4% | 0.97 | -51.1% |
+| BAJFINANCE | 1,084.8 | 6.4% | 15.0% | 9.2% | 28.3% | 1.25 | -32.7% |
+| BANKBARODA | 278.0 | -3.4% | 14.8% | 29.7% | 30.7% | 1.32 | -32.2% |
+| PNBHOUSING | 1,160.0 | 30.0% | 14.7% | 19.3% | 38.7% | 1.21 | -46.8% |
+| JKCEMENT | 5,449.0 | -5.7% | 14.6% | 10.8% | 29.3% | 0.90 | -43.9% |
+| LALPATHLAB | 1,990.8 | 32.1% | 14.3% | 1.8% | 27.9% | 0.42 | -53.7% |
+| MEDANTA | 1,445.5 | 18.1% | 14.2% | – | 33.2% | 0.63 | -35.3% |
+| KOTAKBANK | 519.3 | 21.4% | 14.2% | 5.9% | 22.9% | 0.91 | -23.2% |
+| NHPC | 78.2 | 3.2% | 14.0% | 23.5% | 34.0% | 1.10 | -37.0% |
+| BALRAMCHIN | 677.3 | 51.4% | 13.6% | 16.3% | 38.2% | 0.85 | -40.8% |
+| POLYCAB | 7,545.0 | 3.2% | 13.5% | 26.8% | 35.3% | 0.97 | -37.9% |
+| ZYDUSWELL | 448.0 | 5.5% | 13.5% | 3.1% | 33.1% | 0.48 | -36.0% |
+| VOLTAS | 1,187.4 | -12.0% | 12.9% | -0.2% | 33.6% | 0.95 | -50.5% |
+| CCL | 928.8 | -5.6% | 12.9% | 19.9% | 34.7% | 0.44 | -36.6% |
+| AFFLE | 1,627.9 | -1.8% | 12.8% | 7.9% | 34.8% | 0.89 | -40.9% |
+| SOBHA | 1,345.3 | -12.9% | 12.6% | 10.1% | 41.5% | 1.17 | -58.7% |
+| CESC | 125.6 | -24.7% | 12.5% | 12.7% | 35.4% | 1.10 | -39.6% |
+| MANKIND | 2,723.1 | 22.9% | 12.5% | – | 30.3% | 0.55 | -35.7% |
+| IOC | 141.1 | -8.5% | 12.4% | 17.9% | 29.9% | 1.23 | -38.5% |
+| ULTRACEMCO | 12,400.0 | 8.5% | 12.3% | 12.1% | 23.2% | 1.13 | -34.2% |
+| MRPL | 163.6 | 6.9% | 12.3% | 31.1% | 51.3% | 1.03 | -64.2% |
+| NLCINDIA | 230.7 | -2.4% | 12.3% | 34.7% | 44.7% | 1.12 | -38.6% |
+| TECHNOE | 978.7 | -15.2% | 12.2% | 34.1% | 47.1% | 1.22 | -53.1% |
+| UNITDSPR | 1,449.5 | 1.8% | 12.1% | 10.9% | 24.8% | 0.69 | -26.9% |
+| J&KBANK | 148.5 | 38.6% | 12.1% | 33.3% | 42.2% | 1.38 | -44.1% |
+| JMFINANCIL | 109.7 | -26.2% | 12.0% | 12.4% | 46.0% | 1.42 | -48.1% |
+| OBEROIRLTY | 1,955.5 | 20.4% | 12.0% | 18.7% | 32.0% | 1.24 | -38.9% |
+| USHAMART | 450.5 | 6.5% | 11.9% | 40.7% | 38.7% | 0.94 | -34.4% |
+| JSL | 714.0 | -5.6% | 11.8% | 34.8% | 35.2% | 1.09 | -55.2% |
+| POWERGRID | 266.0 | 2.2% | 11.8% | 16.4% | 25.9% | 0.94 | -29.6% |
+| KPRMILL | 1,196.3 | 17.1% | 11.8% | 19.2% | 38.3% | 0.54 | -37.6% |
+| POLICYBZR | 1,200.7 | -35.7% | 11.7% | -0.2% | 46.6% | 1.05 | -69.4% |
+| JUBLINGREA | 587.8 | -15.8% | 11.6% | 1.8% | 41.6% | 0.93 | -42.8% |
+| GRAVITA | 1,494.7 | -15.4% | 11.1% | 50.7% | 48.5% | 1.38 | -51.2% |
+| COALINDIA | 392.1 | 10.4% | 11.1% | 30.8% | 26.6% | 0.84 | -30.8% |
+| LODHA | 1,248.4 | 11.9% | 11.1% | 11.9% | 41.2% | 1.53 | -57.3% |
+| CHOLAHLDNG | 1,402.9 | -25.2% | 11.0% | 15.0% | 37.3% | 1.07 | -42.0% |
+| MFSL | 1,387.0 | -18.0% | 10.8% | 7.5% | 28.5% | 0.80 | -43.0% |
+| CAMS | 721.8 | -4.6% | 10.8% | 5.7% | 36.0% | 1.18 | -40.3% |
+| HONASA | 538.9 | 89.8% | 10.7% | – | 42.6% | 0.71 | -62.9% |
+| SCHAEFFLER | 3,780.9 | -2.0% | 10.6% | 20.2% | 30.5% | 0.78 | -39.2% |
+| ANURAS | 1,362.7 | 12.7% | 10.5% | 11.6% | 27.2% | 0.47 | -48.4% |
+| TITAN | 4,600.7 | 18.8% | 10.0% | 14.4% | 23.1% | 0.84 | -28.6% |
+| ONGC | 221.0 | -3.4% | 10.0% | 15.7% | 29.0% | 0.88 | -35.3% |
+| MARUTI | 13,640.0 | -15.2% | 9.9% | 14.3% | 23.4% | 0.93 | -34.8% |
+| EXIDEIND | 381.8 | 1.4% | 9.9% | 18.9% | 33.9% | 1.15 | -49.9% |
+| LT | 4,110.0 | 3.0% | 9.8% | 19.3% | 25.5% | 1.30 | -28.9% |
+| TATASTEEL | 161.4 | -1.8% | 9.8% | 11.0% | 28.7% | 1.29 | -35.6% |
+| NAUKRI | 1,189.5 | -13.5% | 9.7% | 0.7% | 32.0% | 1.11 | -48.4% |
+| AUBANK | 972.9 | 2.2% | 9.6% | 11.6% | 31.3% | 0.83 | -38.6% |
+| KEI | 3,763.2 | -10.0% | 9.6% | 27.0% | 39.7% | 0.97 | -47.9% |
+| ANGELONE | 381.6 | 38.9% | 9.3% | 30.2% | 47.3% | 1.58 | -48.3% |
+| NTPC | 325.0 | 1.7% | 9.3% | 24.6% | 25.5% | 1.04 | -32.3% |
+| VTL | 523.7 | 22.3% | 9.2% | 6.7% | 36.2% | 0.68 | -55.4% |
+| SBILIFE | 1,842.4 | -6.9% | 9.2% | 9.4% | 22.3% | 0.81 | -28.1% |
+| DLF | 794.9 | 13.0% | 9.0% | 16.6% | 31.9% | 1.59 | -46.1% |
+| TORNTPOWER | 1,181.2 | -8.8% | 8.9% | 18.5% | 37.1% | 0.92 | -40.0% |
+| LICHSGFIN | 601.9 | 10.7% | 8.7% | 11.7% | 30.4% | 1.26 | -41.8% |
+| AXISBANK | 1,408.8 | 12.1% | 8.5% | 15.9% | 24.1% | 1.12 | -28.0% |
+| NMDC | 68.2 | -6.3% | 8.3% | 20.8% | 33.4% | 1.22 | -42.7% |
+| SUNDARMFIN | 4,169.7 | -11.3% | 8.3% | 13.3% | 34.5% | 0.90 | -34.5% |
+| LICI | 406.8 | -5.8% | 8.3% | – | 30.2% | 1.09 | -39.2% |
+| PIDILITIND | 1,591.5 | 9.1% | 8.2% | 7.9% | 21.4% | 0.70 | -27.3% |
+| IDBI | 75.9 | -23.9% | 8.0% | 11.2% | 45.0% | 1.37 | -47.0% |
+| VEDL | 238.9 | -54.0% | 7.8% | 7.2% | 51.6% | 1.27 | -70.8% |
+| INDIACEM | 316.2 | -17.4% | 7.7% | 11.3% | 38.6% | 1.03 | -41.7% |
+| EIDPARRY | 665.2 | -36.2% | 7.5% | 8.1% | 32.4% | 0.91 | -51.4% |
+| POONAWALLA | 503.9 | 6.0% | 7.3% | 21.0% | 37.6% | 1.11 | -45.4% |
+| TRENT | 3,450.0 | -18.3% | 7.2% | 27.4% | 42.1% | 1.18 | -73.3% |
+| GILLETTE | 7,314.0 | -10.2% | 7.1% | 7.6% | 29.2% | 0.47 | -36.7% |
+| CIPLA | 1,433.2 | -4.6% | 6.9% | 10.1% | 22.3% | 0.53 | -28.3% |
+| FINCABLES | 1,222.0 | 65.2% | 6.8% | 17.5% | 42.7% | 0.89 | -56.7% |
+| ABBOTINDIA | 27,360.0 | -4.2% | 6.7% | 9.3% | 22.9% | 0.39 | -28.5% |
+| DRREDDY | 1,365.8 | 7.8% | 6.6% | 8.6% | 22.1% | 0.50 | -24.2% |
+| GICRE | 338.3 | -9.4% | 6.5% | 22.3% | 38.9% | 1.07 | -36.1% |
+| TATACONSUM | 1,112.0 | -3.5% | 6.5% | 8.4% | 24.1% | 0.65 | -29.0% |
+| TATAPOWER | 326.6 | -15.4% | 6.4% | 8.3% | 28.5% | 1.12 | -36.0% |
+| ADANIGREEN | 1,220.0 | 19.3% | 5.9% | -1.9% | 49.6% | 1.61 | -84.4% |
+| ICICIGI | 1,689.6 | -14.3% | 5.8% | 3.7% | 24.8% | 0.68 | -36.4% |
+| JSWENERGY | 497.5 | 3.1% | 5.8% | 10.0% | 37.9% | 1.15 | -45.5% |
+| CHAMBLFERT | 355.6 | -16.8% | 5.8% | 0.3% | 37.1% | 1.19 | -49.6% |
+| MRF | 130,700.0 | -15.3% | 5.6% | 12.3% | 22.6% | 0.74 | -31.8% |
+| HCLTECH | 1,395.0 | -10.8% | 5.5% | 7.7% | 27.1% | 0.83 | -44.8% |
+| GMDCLTD | 459.2 | -13.6% | 5.4% | 51.2% | 48.6% | 1.46 | -50.6% |
+| ECLERX | 1,533.9 | -36.0% | 5.3% | 16.7% | 41.0% | 0.87 | -46.4% |
+| RAINBOW | 1,272.2 | -4.5% | 5.1% | – | 31.2% | 0.34 | -34.1% |
+| HEGAM | 376.9 | -27.1% | 4.9% | 2.5% | 61.9% | 1.14 | -73.1% |
+| DELHIVERY | 458.8 | 12.1% | 4.9% | – | 33.6% | 0.92 | -65.6% |
+| RVNL | 187.4 | -40.7% | 4.9% | 43.0% | 48.9% | 1.50 | -71.0% |
+| HDFCBANK | 858.2 | -11.9% | 4.8% | 3.7% | 21.1% | 1.07 | -31.7% |
+| UTIAMC | 842.3 | -23.7% | 4.6% | -0.8% | 32.6% | 0.88 | -44.3% |
+| RELIANCE | 1,349.1 | -12.3% | 4.5% | 3.7% | 22.4% | 1.09 | -27.2% |
+| LINDEINDIA | 6,736.5 | 16.5% | 4.4% | 22.4% | 35.2% | 0.75 | -42.7% |
+| ALKEM | 5,131.5 | -8.1% | 4.3% | 9.2% | 24.0% | 0.63 | -27.7% |
+| LEMONTREE | 126.6 | -22.0% | 3.9% | 22.7% | 34.1% | 1.06 | -43.6% |
+| IRFC | 80.2 | -29.3% | 3.8% | 31.4% | 42.4% | 1.38 | -64.6% |
+| SIGNATURE | 867.3 | -23.0% | 3.6% | – | 35.7% | 1.13 | -56.6% |
+| KAYNES | 2,706.0 | -50.0% | 3.6% | – | 51.9% | 1.39 | -64.5% |
+| M&MFIN | 283.3 | -20.6% | 3.5% | 14.1% | 33.6% | 1.29 | -36.7% |
+| ADANIENT | 2,610.0 | 16.6% | 3.4% | 8.6% | 39.4% | 1.66 | -71.3% |
+| SRF | 2,612.0 | -8.3% | 3.0% | 4.9% | 28.2% | 0.93 | -29.5% |
+| MPHASIS | 2,424.5 | -12.3% | 3.0% | -2.6% | 31.2% | 1.02 | -50.3% |
+| MGL | 1,085.2 | -5.8% | 3.0% | 6.0% | 34.8% | 1.09 | -52.2% |
+| TRITURBINE | 458.8 | -11.8% | 2.9% | 21.0% | 44.8% | 0.95 | -47.2% |
+| NESTLEIND | 1,286.6 | 3.2% | 2.8% | 6.8% | 21.2% | 0.54 | -24.2% |
+| ELGIEQUIP | 561.5 | 11.5% | 2.6% | 15.8% | 38.9% | 1.02 | -47.6% |
+| BAJAJFINSV | 1,813.0 | -12.2% | 2.5% | 0.5% | 24.0% | 1.16 | -40.5% |
+| FACT | 781.7 | -8.9% | 2.3% | 47.3% | 48.7% | 1.34 | -48.4% |
+| TATACOMM | 1,721.5 | -6.0% | 2.3% | 7.6% | 29.9% | 0.94 | -42.9% |
+| JKTYRE | 365.4 | -18.8% | 2.2% | 22.8% | 36.7% | 1.28 | -52.2% |
+| PCBL | 266.1 | -14.8% | 2.1% | 21.9% | 44.4% | 1.32 | -58.5% |
+| HOMEFIRST | 960.0 | -11.7% | 1.8% | 3.6% | 39.1% | 0.84 | -38.8% |
+| TIMKEN | 3,079.5 | -2.7% | 1.8% | 7.9% | 31.9% | 0.70 | -51.8% |
+| ZENSARTECH | 532.3 | -25.4% | 1.7% | 5.7% | 39.8% | 1.09 | -61.3% |
+| RRKABEL | 1,706.6 | 22.5% | 1.6% | – | 37.5% | 0.68 | -52.9% |
+| MOTILALOFS | 1,218.8 | 28.6% | 1.6% | 5.5% | 64.5% | 1.70 | -75.8% |
+| SUNTV | 655.0 | 19.1% | 1.3% | 7.0% | 33.6% | 0.60 | -48.3% |
+| NATCOPHARM | 804.8 | -13.3% | 1.3% | -0.2% | 36.5% | 0.82 | -53.0% |
+| THERMAX | 2,681.2 | -7.9% | 1.3% | 8.9% | 38.7% | 0.64 | -52.6% |
+| MSUMI | 40.7 | -11.1% | 1.2% | – | 28.6% | 0.84 | -39.6% |
+| JINDALSAW | 236.7 | 45.7% | 1.0% | 37.5% | 46.6% | 1.45 | -58.3% |
+| STARHEALTH | 576.5 | 20.3% | 1.0% | – | 25.1% | 0.43 | -62.2% |
+| ABREL | 1,307.2 | -25.1% | 0.9% | 9.8% | 43.9% | 1.37 | -67.0% |
+| WIPRO | 193.0 | -19.9% | 0.8% | -8.2% | 27.4% | 0.92 | -52.4% |
+| IDFCFIRSTB | 87.6 | 7.2% | 0.8% | 13.4% | 29.3% | 1.13 | -46.7% |
+| BRITANNIA | 4,870.0 | -15.7% | 0.7% | 8.0% | 21.1% | 0.50 | -29.0% |
+| RKFORGE | 803.6 | 54.5% | 0.6% | 34.6% | 39.1% | 1.02 | -55.7% |
+| JPPOWER | 13.0 | -32.0% | 0.5% | 24.0% | 49.8% | 1.07 | -53.5% |
+| GODREJPROP | 1,878.7 | -10.0% | 0.3% | -1.4% | 38.1% | 1.69 | -56.5% |
+| MMTC | 51.8 | -12.5% | 0.2% | 5.6% | 49.4% | 1.28 | -60.0% |
+| PFC | 322.0 | -6.0% | 0.0% | 34.8% | 38.2% | 1.64 | -39.4% |
+| CANFINHOME | 782.5 | -11.9% | -0.0% | 6.9% | 29.2% | 0.97 | -37.8% |
+| APLAPOLLO | 1,620.0 | -6.2% | -0.1% | 11.7% | 33.0% | 0.98 | -35.0% |
+| UPL | 559.1 | -24.4% | -0.3% | -3.4% | 31.0% | 1.07 | -44.7% |
+| POLYMED | 1,568.7 | -18.4% | -0.3% | 8.6% | 40.7% | 0.80 | -61.9% |
+| VBL | 425.5 | -11.2% | -0.5% | 28.8% | 32.4% | 0.90 | -43.1% |
+| BRIGADE | 613.9 | -7.7% | -0.6% | 11.0% | 37.8% | 1.18 | -55.5% |
+| ARE&M | 732.8 | -22.0% | -0.6% | 4.2% | 36.7% | 1.10 | -60.1% |
+| ITI | 262.3 | -14.3% | -0.6% | 19.0% | 54.3% | 0.89 | -60.4% |
+| JIOFIN | 219.3 | -27.9% | -0.8% | – | 32.4% | 1.38 | -48.2% |
+| NUVOCO | 357.7 | -1.0% | -1.1% | -7.4% | 30.9% | 0.90 | -50.8% |
+| APOLLOTYRE | 412.9 | -19.5% | -1.1% | 15.9% | 28.3% | 1.00 | -33.7% |
+| ELECON | 446.7 | -8.1% | -1.3% | 35.2% | 47.7% | 1.44 | -51.3% |
+| CRISIL | 3,899.9 | -9.9% | -1.3% | 6.1% | 30.5% | 0.42 | -43.2% |
+| GODREJCP | 934.0 | -15.8% | -1.4% | 1.4% | 26.8% | 0.62 | -44.0% |
+| PVRINOX | 1,669.9 | 51.1% | -1.4% | 3.6% | 31.2% | 0.81 | -61.3% |
+| KSB | 641.0 | -14.4% | -1.8% | 21.0% | 32.6% | 0.69 | -40.5% |
+| LTTS | 4,359.4 | -1.6% | -1.9% | -3.4% | 32.4% | 0.91 | -49.9% |
+| SHREECEM | 25,040.0 | -5.4% | -2.1% | -0.6% | 22.6% | 0.83 | -34.4% |
+| KAJARIACER | 1,237.7 | 16.5% | -2.1% | 2.8% | 29.1% | 0.73 | -49.4% |
+| BALKRISIND | 2,327.8 | -4.2% | -2.5% | 1.9% | 31.4% | 1.10 | -40.4% |
+| IRB | 17.0 | -20.0% | -2.5% | 9.1% | 40.1% | 1.24 | -58.4% |
+| AIAENG | 3,299.4 | -14.2% | -2.8% | 12.6% | 27.3% | 0.57 | -38.5% |
+| IIFL | 553.4 | -4.0% | -2.9% | 12.4% | 46.9% | 1.31 | -57.5% |
+| YESBANK | 17.6 | -22.4% | -3.0% | 6.9% | 37.3% | 1.09 | -51.8% |
+| CARBORUNIV | 1,044.4 | 18.4% | -3.1% | 3.5% | 34.6% | 0.87 | -58.1% |
+| SUZLON | 35.6 | -33.3% | -3.3% | 40.6% | 39.8% | 1.24 | -60.0% |
+| RECLTD | 295.0 | -13.3% | -3.4% | 32.7% | 39.1% | 1.71 | -50.9% |
+| DMART | 3,555.0 | -10.3% | -3.8% | -5.8% | 27.4% | 0.50 | -41.9% |
+| HINDUNILVR | 2,150.3 | -11.5% | -3.8% | -0.3% | 21.1% | 0.54 | -37.6% |
+| CONCORDBIO | 570.0 | -20.2% | -3.9% | – | 43.7% | 0.68 | -60.7% |
+| PATANJALI | 398.0 | -28.6% | -3.9% | 5.9% | 31.1% | 0.95 | -49.2% |
+| PAGEIND | 31,775.0 | -14.0% | -4.0% | -2.4% | 25.7% | 0.66 | -41.3% |
+| INFY | 1,156.0 | -22.6% | -4.0% | -5.1% | 27.3% | 0.86 | -48.2% |
+| RAILTEL | 241.7 | -27.2% | -4.1% | 16.8% | 49.0% | 1.63 | -61.7% |
+| ICICILIFE | 488.9 | -20.4% | -4.2% | -4.1% | 25.8% | 0.82 | -48.3% |
+| IDEA | 11.6 | 14.9% | -4.2% | -1.9% | 54.4% | 1.59 | -66.8% |
+| NSLNISP | 38.3 | -8.5% | -4.3% | – | 42.5% | 1.34 | -53.4% |
+| EMAMILTD | 423.1 | -17.0% | -4.5% | -2.8% | 32.5% | 0.63 | -55.5% |
+| HAVELLS | 1,117.0 | -20.8% | -4.6% | -3.6% | 25.4% | 0.87 | -50.9% |
+| RITES | 185.3 | -16.4% | -4.6% | 10.7% | 44.0% | 1.30 | -53.4% |
+| ESCORTS | 2,699.5 | -27.0% | -4.6% | 8.7% | 30.2% | 0.96 | -43.7% |
+| AMBUJACEM | 378.9 | -29.9% | -4.6% | 0.9% | 30.1% | 1.41 | -50.5% |
+| HDFCLIFE | 585.5 | -22.6% | -4.7% | -3.4% | 23.9% | 0.83 | -36.7% |
+| BLS | 223.9 | -30.2% | -4.7% | 36.3% | 45.6% | 1.47 | -58.3% |
+| SUMICHEM | 346.9 | -24.4% | -4.8% | -0.8% | 36.1% | 0.87 | -51.8% |
+| ASIANPAINT | 2,573.8 | -11.9% | -5.7% | -3.2% | 21.8% | 0.75 | -39.0% |
+| CIEINDIA | 390.5 | -5.8% | -5.7% | 10.9% | 28.0% | 0.86 | -41.8% |
+| RPOWER | 17.4 | -55.2% | -5.8% | 5.9% | 53.5% | 1.36 | -76.9% |
+| BERGEPAINT | 478.2 | -13.8% | -5.9% | -4.5% | 26.1% | 0.64 | -38.8% |
+| COLPAL | 1,760.0 | -16.2% | -6.1% | 6.6% | 25.2% | 0.66 | -56.7% |
+| OLECTRA | 989.7 | -19.9% | -6.2% | 3.8% | 44.6% | 1.30 | -58.7% |
+| IEX | 110.1 | -23.8% | -6.4% | -13.3% | 39.0% | 1.20 | -63.0% |
+| IGL | 152.5 | -20.9% | -6.4% | -7.3% | 32.9% | 0.93 | -50.0% |
+| AARTIIND | 445.8 | 18.5% | -6.8% | -14.3% | 37.5% | 1.32 | -68.9% |
+| RAMCOCEM | 808.0 | -20.8% | -6.8% | -2.9% | 26.2% | 0.96 | -44.3% |
+| HONAUT | 29,230.0 | -16.9% | -7.1% | -5.1% | 28.3% | 0.67 | -54.9% |
+| ZFCVINDIA | 2,138.2 | -10.8% | -7.2% | 9.9% | 34.6% | 0.58 | -44.2% |
+| DABUR | 411.0 | -17.3% | -7.3% | -5.4% | 23.1% | 0.60 | -44.6% |
+| LTM | 4,234.0 | -30.0% | -7.4% | -8.2% | 30.0% | 0.93 | -50.2% |
+| NCC | 126.8 | -25.3% | -7.5% | 13.6% | 40.6% | 1.56 | -67.0% |
+| TCS | 2,522.3 | -16.1% | -7.6% | -4.4% | 24.8% | 0.76 | -53.4% |
+| SBICARD | 578.2 | -34.3% | -7.6% | -9.7% | 25.8% | 0.92 | -48.2% |
+| ITC | 303.5 | -20.6% | -7.7% | 11.3% | 19.7% | 0.64 | -45.0% |
+| CENTRALBK | 33.5 | -10.2% | -7.7% | 10.0% | 39.1% | 1.43 | -59.8% |
+| ATGL | 546.2 | -9.2% | -8.0% | -19.9% | 48.4% | 1.12 | -88.0% |
+| TITAGARH | 759.1 | -5.9% | -8.1% | 53.5% | 44.3% | 1.37 | -69.0% |
+| IOB | 30.7 | -20.2% | -8.1% | 8.0% | 40.6% | 1.37 | -64.0% |
+| UBL | 1,270.3 | -25.7% | -8.2% | -2.9% | 23.8% | 0.46 | -48.6% |
+| ATUL | 5,063.0 | -12.0% | -8.4% | -10.1% | 27.7% | 0.79 | -52.0% |
+| INTELLECT | 559.5 | -48.5% | -8.5% | -2.1% | 44.6% | 1.07 | -59.1% |
+| AAVAS | 1,087.6 | -28.2% | -8.6% | -17.3% | 30.0% | 0.72 | -66.7% |
+| JBMA | 467.0 | -23.6% | -9.1% | 20.2% | 46.2% | 1.26 | -60.7% |
+| CROMPTON | 211.8 | -17.8% | -9.1% | -12.6% | 30.2% | 0.92 | -59.0% |
+| BANDHANBNK | 165.4 | 11.4% | -9.1% | -9.3% | 39.5% | 1.39 | -61.3% |
+| JUBLFOOD | 420.0 | -30.2% | -9.2% | -10.8% | 30.9% | 0.91 | -48.0% |
+| SUPREMEIND | 3,244.0 | -1.6% | -9.3% | 7.2% | 34.3% | 0.93 | -49.4% |
+| INOXWIND | 53.3 | -60.0% | -9.5% | 9.9% | 49.0% | 1.60 | -79.4% |
+| TATACHEM | 674.8 | -13.2% | -10.2% | -4.2% | 34.9% | 0.87 | -54.5% |
+| DEVYANI | 126.4 | -5.0% | -10.3% | -3.7% | 36.1% | 0.89 | -57.9% |
+| COHANCE | 486.1 | -10.9% | -10.3% | -0.0% | 42.2% | 0.58 | -79.0% |
+| DEEPAKNTR | 1,562.2 | 2.9% | -10.6% | -6.4% | 30.7% | 0.95 | -58.4% |
+| TRIDENT | 24.0 | -12.3% | -11.6% | -11.4% | 35.1% | 1.01 | -67.8% |
+| TIINDIA | 2,262.7 | -18.9% | -11.6% | 6.4% | 35.8% | 0.93 | -55.8% |
+| UCOBANK | 24.7 | -17.9% | -12.3% | 14.3% | 39.3% | 1.39 | -67.3% |
+| SJVN | 54.2 | -28.5% | -12.4% | 17.7% | 42.9% | 1.47 | -67.9% |
+| DALBHARAT | 1,477.5 | -25.2% | -12.8% | -3.9% | 28.1% | 1.04 | -46.0% |
+| IRCON | 107.5 | -30.9% | -13.0% | 21.6% | 48.4% | 1.66 | -70.3% |
+| IRCTC | 447.5 | -33.7% | -13.1% | -10.6% | 27.6% | 1.15 | -60.1% |
+| SAMMAANCAP | 116.8 | -22.1% | -13.3% | -12.2% | 44.0% | 1.27 | -65.3% |
+| ACC | 1,216.5 | -33.9% | -13.5% | -10.9% | 26.8% | 1.21 | -59.0% |
+| INDUSINDBK | 935.0 | 10.1% | -13.5% | 0.4% | 34.8% | 1.17 | -61.9% |
+| NIACL | 146.1 | -12.1% | -13.5% | 1.0% | 50.5% | 1.44 | -60.6% |
+| APTUS | 181.5 | -33.3% | -13.5% | -9.3% | 33.5% | 0.79 | -53.7% |
+| CYIENT | 1,225.8 | 5.1% | -13.6% | 6.3% | 36.3% | 1.01 | -67.2% |
+| ASTRAL | 1,255.1 | -11.4% | -13.9% | -5.4% | 29.3% | 0.79 | -49.0% |
+| INDIAMART | 1,548.2 | -31.5% | -14.2% | -14.9% | 29.6% | 0.74 | -57.1% |
+| JWL | 206.0 | -27.5% | -15.4% | 43.9% | 51.3% | 1.50 | -76.1% |
+| SYNGENE | 447.5 | -29.6% | -15.5% | -5.2% | 30.4% | 0.68 | -63.3% |
+| TATATECH | 698.0 | 4.8% | -15.9% | – | 29.3% | 0.90 | -60.2% |
+| CREDITACC | 972.3 | -26.6% | -16.7% | 13.5% | 41.8% | 0.90 | -53.5% |
+| WHIRLPOOL | 807.1 | -19.6% | -16.7% | -16.6% | 38.3% | 0.77 | -69.9% |
+| SWANCORP | 230.1 | -48.9% | -17.8% | 13.9% | 47.0% | 1.34 | -71.2% |
+| CONCOR | 414.0 | -16.4% | -18.1% | -7.1% | 34.0% | 1.31 | -63.8% |
+| TEJASNET | 439.8 | -15.8% | -18.4% | -0.3% | 54.1% | 1.40 | -79.5% |
+| FIVESTAR | 376.2 | -35.4% | -19.8% | – | 39.6% | 0.86 | -61.3% |
+| KEC | 291.2 | -58.6% | -20.4% | -6.9% | 40.5% | 1.14 | -76.1% |
+| BSOFT | 296.3 | -25.0% | -21.1% | -8.1% | 36.4% | 1.22 | -67.3% |
+| AWL | 165.7 | -33.2% | -21.2% | – | 34.8% | 0.87 | -80.4% |
+| RHIM | 356.6 | -22.9% | -21.7% | 1.5% | 36.2% | 0.84 | -61.6% |
+| TATAELXSI | 3,835.0 | -23.9% | -22.1% | -7.6% | 31.5% | 0.96 | -70.6% |
+| CLEAN | 668.2 | -25.1% | -22.3% | -21.6% | 32.5% | 0.74 | -74.9% |
+| PIIND | 1,620.5 | -51.7% | -24.5% | -11.0% | 29.3% | 0.72 | -66.5% |
+| BATAINDIA | 617.7 | -32.9% | -25.8% | -18.6% | 26.5% | 0.77 | -68.9% |
+| TMPV | 262.9 | -26.7% | -27.5% | -10.8% | 38.6% | 1.27 | -77.9% |
+| KPITTECH | 515.5 | -58.4% | -29.2% | 1.7% | 37.6% | 1.08 | -74.3% |
+| TTML | 32.1 | -38.0% | -30.1% | -23.7% | 48.8% | 1.22 | -89.2% |
+| GPIL | 206.4 | -12.3% | -32.5% | -4.3% | 60.7% | 0.97 | -82.4% |
+| CGCL | 215.7 | 13.8% | -33.7% | -14.9% | 63.7% | 0.86 | -81.5% |
+| ZEEL | 66.9 | -30.0% | -35.8% | -26.9% | 51.5% | 1.12 | -82.3% |
+| ACMESOLAR | 412.5 | 85.9% | – | – | 45.2% | 0.54 | -38.1% |
+| AADHARHFC | 426.1 | -12.1% | – | – | 32.7% | 0.75 | -28.7% |
+| CPPLUS | 4,274.3 | 176.5% | – | – | 44.5% | 0.60 | -20.4% |
+| AEGISVOPAK | 303.1 | 10.1% | – | – | 45.9% | 1.17 | -44.9% |
+| AFCONS | 235.3 | -42.9% | – | – | 36.1% | 0.79 | -61.7% |
+| ABDL | 881.4 | 48.5% | – | – | 40.4% | 1.01 | -43.8% |
+| ANTHEM | 1,015.3 | 56.0% | – | – | 30.6% | 0.64 | -31.5% |
+| ATHERENERG | 1,950.0 | 184.6% | – | – | 48.5% | 0.61 | -21.5% |
+| AIIL | 545.2 | 4.3% | – | – | 52.1% | 1.61 | -39.3% |
+| AZAD | 2,560.9 | 54.7% | – | – | 46.9% | 1.11 | -39.6% |
 | BAGMANE | – | – | – | – | – | – | – |
-| BAJAJHFL | 80.4 | -23.0% | – | – | 28.8% | 0.89 | -59.7% |
-| BELRISE | 245.1 | 49.3% | – | – | 38.7% | 0.99 | -22.4% |
-| BHARATCOAL | 31.4 | – | – | – | 39.7% | 0.64 | -30.2% |
-| BHARTIHEXA | 1,547.3 | -10.5% | – | – | 37.3% | 0.75 | -29.4% |
-| GROWW | 225.7 | 43.4% | – | – | 47.9% | 1.20 | -24.3% |
-| FIRSTCRY | 167.8 | -44.1% | – | – | 48.1% | 1.05 | -78.2% |
-| CANHLIFE | 133.8 | 9.4% | – | – | 31.7% | 0.47 | -23.9% |
-| CMPDI | 195.4 | – | – | – | 46.2% | 0.60 | -35.2% |
-| CLEANMAX | 1,300.4 | – | – | – | 50.5% | 0.42 | -22.3% |
-| DOMS | 2,292.8 | -7.9% | – | – | 35.6% | 0.87 | -40.4% |
-| EMCURE | 2,352.3 | 64.3% | – | – | 35.6% | 0.79 | -40.7% |
-| EMMVEE | 273.5 | 25.3% | – | – | 51.0% | 0.85 | -37.1% |
-| FRACTAL | 820.0 | – | – | – | 48.5% | 0.83 | -36.4% |
-| HDBFS | 538.5 | -28.7% | – | – | 26.3% | 0.89 | -41.7% |
-| HEGRAPHITE | 530.7 | – | – | – | – | – | -5.0% |
-| HEXT | 484.5 | -32.1% | – | – | 38.6% | 0.69 | -53.9% |
-| HYUNDAI | 1,980.0 | -16.6% | – | – | 29.6% | 0.84 | -39.8% |
-| ICICIAMC | 2,959.5 | – | – | – | 32.3% | 0.88 | -23.9% |
-| INOXINDIA | 2,288.4 | 99.1% | – | – | 39.3% | 0.79 | -39.0% |
-| ITCHOTELS | 201.0 | -3.1% | – | – | 33.2% | 1.04 | -45.9% |
-| IGIL | 471.0 | 45.3% | – | – | 42.2% | 1.24 | -52.5% |
-| IKS | 1,601.3 | -6.0% | – | – | 39.2% | 0.79 | -40.6% |
-| JSWCEMENT | 128.1 | 13.1% | – | – | 28.9% | 1.00 | -32.1% |
-| JAINREC | 281.5 | -26.7% | – | – | 50.2% | 0.63 | -52.8% |
-| JYOTICNC | 1,132.7 | 15.1% | – | – | 50.8% | 1.30 | -59.2% |
-| LGEINDIA | 1,765.4 | 7.0% | – | – | 28.6% | 0.70 | -22.0% |
-| LENSKART | 728.5 | 69.2% | – | – | 34.8% | 0.59 | -14.6% |
-| MEESHO | 263.6 | – | – | – | 53.8% | 0.54 | -42.8% |
-| NTPCGREEN | 82.0 | -13.5% | – | – | 32.5% | 0.65 | -45.4% |
-| OLAELEC | 30.5 | -24.9% | – | – | 63.7% | 1.15 | -84.4% |
-| ONESOURCE | 1,554.7 | -3.6% | – | – | 44.0% | 0.32 | -49.3% |
-| PWL | 138.6 | 2.9% | – | – | 52.0% | 0.68 | -48.8% |
-| PINELABS | 171.4 | -30.2% | – | – | 49.4% | 0.94 | -45.0% |
-| PIRAMALFIN | 1,877.2 | 21.4% | – | – | 35.1% | 0.49 | -21.9% |
-| PREMIERENE | 831.0 | -14.4% | – | – | 44.0% | 0.96 | -50.2% |
-| RUBICON | 1,948.7 | 204.7% | – | – | 45.2% | 0.34 | -23.4% |
-| SAGILITY | 44.9 | -9.3% | – | – | 40.3% | 0.86 | -33.3% |
-| SAILIFE | 1,851.2 | 111.6% | – | – | 39.1% | 0.96 | -18.6% |
-| ENRIN | 3,291.9 | 5.0% | – | – | 38.2% | 0.58 | -41.1% |
-| SWIGGY | 192.4 | -50.5% | – | – | 46.0% | 1.18 | -70.5% |
-| TBOTEK | 1,573.1 | -6.6% | – | – | 40.3% | 1.06 | -47.4% |
-| TATACAP | 341.9 | 6.0% | – | – | 27.9% | 0.97 | -21.7% |
-| TMCV | 429.3 | 20.9% | – | – | 38.0% | 1.61 | -29.1% |
-| TENNIND | 454.5 | -4.7% | – | – | 37.4% | 0.88 | -35.0% |
-| URBANCO | 182.6 | 35.2% | – | – | 47.6% | 1.07 | -44.8% |
-| VAML | 394.0 | – | – | – | 37.1% | 0.39 | -29.4% |
-| VISL | 24.0 | – | – | – | 57.6% | 0.86 | -45.6% |
-| VOGL | 29.6 | – | – | – | 65.3% | 0.55 | -39.1% |
-| VEDPOWER | 34.8 | – | – | – | 53.8% | 0.71 | -42.0% |
-| VMM | 97.2 | -27.5% | – | – | 34.6% | 1.05 | -44.9% |
-| WAAREEENER | 2,390.0 | -24.8% | – | – | 46.3% | 1.04 | -42.5% |
+| BAJAJHFL | 79.8 | -17.7% | – | – | 28.8% | 0.89 | -59.7% |
+| BELRISE | 242.7 | 43.2% | – | – | 38.6% | 0.99 | -22.4% |
+| BHARATCOAL | 30.7 | – | – | – | 39.7% | 0.65 | -30.2% |
+| BHARTIHEXA | 1,518.8 | -11.3% | – | – | 37.3% | 0.75 | -29.4% |
+| GROWW | 226.1 | 43.3% | – | – | 47.8% | 1.19 | -24.3% |
+| FIRSTCRY | 165.3 | -44.9% | – | – | 48.1% | 1.05 | -78.2% |
+| CANHLIFE | 132.5 | 8.1% | – | – | 31.6% | 0.48 | -23.9% |
+| CMPDI | 197.2 | – | – | – | 46.1% | 0.60 | -35.2% |
+| CLEANMAX | 1,289.4 | – | – | – | 50.4% | 0.42 | -22.3% |
+| DOMS | 2,216.7 | -11.3% | – | – | 35.6% | 0.87 | -40.4% |
+| EMCURE | 2,227.4 | 60.4% | – | – | 35.7% | 0.80 | -40.7% |
+| EMMVEE | 265.8 | 11.4% | – | – | 51.0% | 0.86 | -37.1% |
+| FRACTAL | 827.2 | – | – | – | 48.4% | 0.82 | -36.4% |
+| HDBFS | 521.8 | -29.4% | – | – | 26.4% | 0.90 | -41.7% |
+| HEGRAPHITE | 557.2 | – | – | – | – | – | -5.0% |
+| HEXT | 479.4 | -32.5% | – | – | 38.6% | 0.69 | -53.9% |
+| HYUNDAI | 1,958.0 | -17.0% | – | – | 29.6% | 0.84 | -39.8% |
+| ICICIAMC | 2,923.8 | – | – | – | 32.2% | 0.89 | -23.9% |
+| INOXINDIA | 2,224.5 | 93.3% | – | – | 39.4% | 0.79 | -39.0% |
+| ITCHOTELS | 197.1 | -4.3% | – | – | 33.2% | 1.04 | -45.9% |
+| IGIL | 493.8 | 54.1% | – | – | 42.3% | 1.23 | -52.5% |
+| IKS | 1,628.9 | -3.2% | – | – | 39.2% | 0.79 | -40.6% |
+| JSWCEMENT | 131.8 | 19.2% | – | – | 28.9% | 0.98 | -32.1% |
+| JAINREC | 277.8 | -26.8% | – | – | 50.1% | 0.64 | -52.8% |
+| JYOTICNC | 1,126.2 | 13.8% | – | – | 50.8% | 1.30 | -59.2% |
+| LGEINDIA | 1,733.2 | 6.6% | – | – | 28.6% | 0.71 | -22.0% |
+| LENSKART | 720.2 | 69.1% | – | – | 34.8% | 0.60 | -14.6% |
+| MEESHO | 258.7 | – | – | – | 53.8% | 0.55 | -42.8% |
+| NTPCGREEN | 81.7 | -12.0% | – | – | 32.5% | 0.65 | -45.4% |
+| OLAELEC | 29.5 | -26.4% | – | – | 63.7% | 1.15 | -84.4% |
+| ONESOURCE | 1,495.1 | -8.1% | – | – | 44.0% | 0.33 | -49.3% |
+| PWL | 136.5 | -0.2% | – | – | 51.9% | 0.69 | -48.8% |
+| PINELABS | 171.5 | -31.5% | – | – | 49.3% | 0.94 | -45.0% |
+| PIRAMALFIN | 1,847.8 | 22.5% | – | – | 35.0% | 0.49 | -21.9% |
+| PREMIERENE | 821.0 | -14.9% | – | – | 44.0% | 0.96 | -50.2% |
+| RUBICON | 1,971.9 | 209.6% | – | – | 45.1% | 0.34 | -23.4% |
+| SAGILITY | 43.5 | -11.2% | – | – | 40.3% | 0.87 | -33.3% |
+| SAILIFE | 1,877.5 | 114.0% | – | – | 39.1% | 0.95 | -18.6% |
+| ENRIN | 3,320.0 | 4.1% | – | – | 38.2% | 0.57 | -41.1% |
+| SWIGGY | 193.0 | -51.7% | – | – | 46.0% | 1.18 | -70.5% |
+| TBOTEK | 1,553.1 | -8.5% | – | – | 40.3% | 1.06 | -47.4% |
+| TATACAP | 341.0 | 6.1% | – | – | 27.9% | 0.97 | -21.7% |
+| TMCV | 420.2 | 19.8% | – | – | 38.0% | 1.61 | -29.1% |
+| TENNIND | 443.2 | -9.1% | – | – | 37.4% | 0.89 | -35.0% |
+| URBANCO | 185.1 | 36.9% | – | – | 47.6% | 1.06 | -44.8% |
+| VAML | 401.1 | – | – | – | 37.1% | 0.37 | -29.4% |
+| VISL | 23.9 | – | – | – | 57.4% | 0.86 | -45.6% |
+| VOGL | 29.5 | – | – | – | 65.0% | 0.54 | -39.1% |
+| VEDPOWER | 34.7 | – | – | – | 53.5% | 0.71 | -42.0% |
+| VMM | 93.0 | -31.4% | – | – | 34.7% | 1.06 | -44.9% |
+| WAAREEENER | 2,350.0 | -25.4% | – | – | 46.2% | 1.04 | -42.5% |
 
 **Beta:** How strongly it moves with the market. 1 = moves with Nifty; 1.3 = tends to move 30% more than Nifty in both directions; 0.7 = calmer than the market.
 
@@ -818,507 +818,507 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 
 | Stock | Sector | Mkt cap | P/E | Sector median P/E | P/E vs peers | P/B | ROE | Debt/Equity |
 |---|---|---|---|---|---|---|---|---|
-| AARTIIND | Basic Materials | ₹16,117 cr | 27.2 | 29.7 | in line with peers | 2.6 | 9.9% | 0.83 |
-| ACC | Basic Materials | ₹23,269 cr | 26.4 | 29.7 | in line with peers | 1.1 | 4.3% | 0.02 |
-| ACUTAAS | Basic Materials | ₹33,690 cr | 77.0 | 29.7 | more expensive than peers | 18.1 | 26.1% | 0.01 |
-| AETHER | Basic Materials | ₹24,334 cr | 97.7 | 29.7 | more expensive than peers | 9.4 | 10.1% | 0.26 |
-| AMBUJACEM | Basic Materials | ₹96,063 cr | 34.3 | 29.7 | in line with peers | 1.6 | 4.5% | 0.01 |
-| ANURAS | Basic Materials | ₹15,405 cr | 75.8 | 29.7 | more expensive than peers | 2.0 | 4.4% | 0.36 |
-| APLAPOLLO | Basic Materials | ₹44,075 cr | 33.7 | 29.7 | in line with peers | 7.8 | 25.3% | 0.17 |
-| ASIANPAINT | Basic Materials | ₹247,897 cr | 51.3 | 29.7 | more expensive than peers | 11.4 | 23.0% | 0.21 |
-| ATUL | Basic Materials | ₹14,747 cr | 19.1 | 29.7 | cheaper than peers | 2.2 | 12.4% | 0.03 |
-| BERGEPAINT | Basic Materials | ₹55,059 cr | 44.8 | 29.7 | more expensive than peers | 7.8 | 18.4% | 0.15 |
-| BHARATCOAL | Basic Materials | ₹14,642 cr | 241.8 | 29.7 | more expensive than peers | 2.5 | 1.0% | 0.43 |
-| CHAMBLFERT | Basic Materials | ₹14,544 cr | 7.6 | 29.7 | cheaper than peers | 1.3 | 18.1% | 0.16 |
-| CLEAN | Basic Materials | ₹7,132 cr | 30.6 | 29.7 | in line with peers | 4.3 | 14.7% | 0.00 |
-| CMPDI | Basic Materials | ₹13,955 cr | 20.8 | 29.7 | cheaper than peers | 5.7 | – | 0.00 |
-| COROMANDEL | Basic Materials | ₹57,636 cr | 37.0 | 29.7 | more expensive than peers | 4.3 | 11.3% | 0.12 |
-| DALBHARAT | Basic Materials | ₹27,714 cr | 56.5 | 29.7 | more expensive than peers | 1.6 | 2.8% | 0.57 |
-| DEEPAKFERT | Basic Materials | ₹19,199 cr | 16.5 | 29.7 | cheaper than peers | 2.5 | 15.2% | 0.67 |
-| DEEPAKNTR | Basic Materials | ₹20,931 cr | 19.7 | 29.7 | cheaper than peers | 3.2 | 17.6% | 0.27 |
-| EIDPARRY | Basic Materials | ₹11,842 cr | 40.4 | 29.7 | more expensive than peers | 1.3 | 6.5% | 0.16 |
-| FACT | Basic Materials | ₹51,225 cr | – | 29.7 | n/a | 38.4 | -6.5% | 3.18 |
-| FLUOROCHEM | Basic Materials | ₹52,613 cr | 77.9 | 29.7 | more expensive than peers | 6.3 | 8.3% | 0.26 |
-| GALLANTT | Basic Materials | ₹13,126 cr | 32.2 | 29.7 | in line with peers | 3.8 | 12.3% | 0.17 |
-| GPIL | Basic Materials | ₹13,572 cr | 18.2 | 29.7 | cheaper than peers | 2.1 | 12.8% | 0.12 |
-| GRASIM | Basic Materials | ₹213,905 cr | 43.6 | 29.7 | more expensive than peers | 2.0 | 6.4% | 1.44 |
-| HINDALCO | Basic Materials | ₹202,072 cr | 10.6 | 29.7 | cheaper than peers | 1.3 | 13.0% | 0.74 |
-| HINDCOPPER | Basic Materials | ₹40,151 cr | 27.3 | 29.7 | in line with peers | 9.5 | 40.9% | 0.00 |
-| HINDZINC | Basic Materials | ₹229,900 cr | 11.0 | 29.7 | cheaper than peers | 7.7 | 95.4% | 0.22 |
-| HSCL | Basic Materials | ₹27,530 cr | 32.2 | 29.7 | in line with peers | 5.4 | 18.5% | 0.22 |
-| IGIL | Basic Materials | ₹20,353 cr | 31.6 | 29.7 | in line with peers | 11.6 | – | 0.09 |
-| INDIACEM | Basic Materials | ₹14,645 cr | 79.8 | 29.7 | more expensive than peers | 1.0 | 1.2% | 0.16 |
-| JAINREC | Basic Materials | ₹9,716 cr | 27.3 | 29.7 | in line with peers | 5.7 | 21.5% | 0.65 |
-| JINDALSAW | Basic Materials | ₹15,259 cr | 27.8 | 29.7 | in line with peers | 1.2 | 4.1% | 0.34 |
-| JINDALSTEL | Basic Materials | ₹116,436 cr | 40.8 | 29.7 | more expensive than peers | 2.2 | 5.5% | 0.42 |
-| JKCEMENT | Basic Materials | ₹42,428 cr | 44.3 | 29.7 | more expensive than peers | 5.8 | 13.6% | 1.01 |
-| JSL | Basic Materials | ₹60,494 cr | 18.2 | 29.7 | cheaper than peers | 2.8 | 16.9% | 0.36 |
-| JSWCEMENT | Basic Materials | ₹17,324 cr | 22.7 | 29.7 | cheaper than peers | 2.6 | 11.3% | 0.71 |
-| JSWSTEEL | Basic Materials | ₹325,600 cr | 11.5 | 29.7 | cheaper than peers | 2.9 | 31.9% | 0.62 |
-| JUBLINGREA | Basic Materials | ₹9,417 cr | 27.0 | 29.7 | in line with peers | 2.8 | 11.0% | 0.27 |
-| LINDEINDIA | Basic Materials | ₹58,206 cr | 117.8 | 29.7 | more expensive than peers | 13.3 | 11.8% | 0.23 |
-| LLOYDSME | Basic Materials | ₹84,742 cr | 16.1 | 29.7 | cheaper than peers | 5.2 | 40.4% | 1.23 |
-| NATIONALUM | Basic Materials | ₹56,357 cr | 7.9 | 29.7 | cheaper than peers | 2.3 | 32.0% | 0.00 |
-| NAVINFLUOR | Basic Materials | ₹54,458 cr | 59.8 | 29.7 | more expensive than peers | 12.2 | 22.6% | 0.28 |
-| NMDC | Basic Materials | ₹60,092 cr | 8.0 | 29.7 | cheaper than peers | 1.6 | 21.4% | 0.20 |
-| NSLNISP | Basic Materials | ₹11,377 cr | 43.6 | 29.7 | more expensive than peers | 0.8 | 2.0% | 0.36 |
-| NUVOCO | Basic Materials | ₹12,959 cr | 31.3 | 29.7 | in line with peers | 1.4 | 4.2% | 0.53 |
-| PARADEEP | Basic Materials | ₹14,347 cr | 16.9 | 29.7 | cheaper than peers | 2.0 | 12.5% | 1.38 |
-| PCBL | Basic Materials | ₹10,681 cr | 39.4 | 29.7 | more expensive than peers | 2.8 | 6.8% | 1.25 |
-| PIDILITIND | Basic Materials | ₹162,977 cr | 60.8 | 29.7 | more expensive than peers | 14.5 | 25.7% | 0.03 |
-| PIIND | Basic Materials | ₹25,335 cr | 28.9 | 29.7 | in line with peers | 2.2 | 7.9% | 0.03 |
-| PRIVISCL | Basic Materials | ₹14,384 cr | 38.6 | 29.7 | more expensive than peers | 9.1 | 25.9% | 0.62 |
-| RAMCOCEM | Basic Materials | ₹19,459 cr | 32.0 | 29.7 | in line with peers | 2.4 | 7.8% | 0.49 |
-| SAIL | Basic Materials | ₹66,316 cr | 11.8 | 29.7 | cheaper than peers | 1.1 | 9.3% | 0.50 |
-| SARDAEN | Basic Materials | ₹16,736 cr | 15.0 | 29.7 | cheaper than peers | 2.1 | 14.9% | 0.30 |
-| SHREECEM | Basic Materials | ₹91,862 cr | 58.0 | 29.7 | more expensive than peers | 3.8 | 6.9% | 0.09 |
-| SHYAMMETL | Basic Materials | ₹38,701 cr | 28.5 | 29.7 | in line with peers | 3.0 | 10.9% | 0.10 |
-| SOLARINDS | Basic Materials | ₹183,378 cr | 81.0 | 29.7 | more expensive than peers | 23.9 | 35.1% | 0.22 |
-| SUMICHEM | Basic Materials | ₹17,061 cr | 30.5 | 29.7 | in line with peers | 4.6 | 16.2% | 0.02 |
-| TATACHEM | Basic Materials | ₹17,753 cr | – | 29.7 | n/a | 0.8 | -9.4% | 0.34 |
-| TATASTEEL | Basic Materials | ₹203,316 cr | 17.5 | 29.7 | cheaper than peers | 2.0 | 11.7% | 0.97 |
-| ULTRACEMCO | Basic Materials | ₹370,698 cr | 42.6 | 29.7 | more expensive than peers | 5.0 | 11.5% | 0.38 |
-| UPL | Basic Materials | ₹47,940 cr | 25.4 | 29.7 | in line with peers | 1.4 | 5.5% | 0.83 |
-| USHAMART | Basic Materials | ₹13,940 cr | 26.1 | 29.7 | in line with peers | 4.2 | 16.7% | 0.08 |
-| VAML | Basic Materials | ₹153,824 cr | 23.2 | 29.7 | cheaper than peers | 6.7 | – | 1.05 |
-| VEDL | Basic Materials | ₹95,090 cr | 8.5 | 29.7 | cheaper than peers | 7.4 | 48.2% | 1.34 |
-| VISL | Basic Materials | ₹9,389 cr | – | 29.7 | n/a | 1.6 | – | 0.78 |
-| VOGL | Basic Materials | ₹11,545 cr | 17.3 | 29.7 | cheaper than peers | 0.6 | – | 0.15 |
-| WELCORP | Basic Materials | ₹62,282 cr | 26.3 | 29.7 | in line with peers | 5.9 | 24.5% | 0.10 |
-| AFFLE | Communication Services | ₹23,447 cr | 46.6 | 37.8 | more expensive than peers | 5.4 | 13.3% | 0.00 |
-| BHARTIARTL | Communication Services | ₹1,308,662 cr | 41.3 | 37.8 | in line with peers | 8.3 | 21.4% | 1.00 |
-| BHARTIHEXA | Communication Services | ₹77,365 cr | 38.8 | 37.8 | in line with peers | 10.6 | 29.0% | 0.82 |
-| IDEA | Communication Services | ₹128,170 cr | 3.5 | 37.8 | cheaper than peers | – | – | – |
-| INDUSTOWER | Communication Services | ₹101,945 cr | 14.3 | 37.8 | cheaper than peers | 2.6 | 18.8% | 0.56 |
-| NAUKRI | Communication Services | ₹79,057 cr | 44.9 | 37.8 | in line with peers | 1.7 | 4.4% | 0.00 |
-| PFOCUS | Communication Services | ₹18,649 cr | 104.1 | 37.8 | more expensive than peers | 8.5 | 8.5% | 2.31 |
-| PVRINOX | Communication Services | ₹15,881 cr | 37.8 | 37.8 | in line with peers | 2.2 | 6.0% | 0.85 |
-| RAILTEL | Communication Services | ₹7,911 cr | 23.4 | 37.8 | cheaper than peers | 3.3 | 15.1% | 0.03 |
-| SUNTV | Communication Services | ₹25,657 cr | 16.7 | 37.8 | cheaper than peers | 1.9 | 11.9% | 0.01 |
-| TATACOMM | Communication Services | ₹49,030 cr | 44.2 | 37.8 | in line with peers | 14.4 | 33.8% | 3.71 |
-| TTML | Communication Services | ₹6,432 cr | 21.5 | 37.8 | cheaper than peers | – | – | – |
-| ZEEL | Communication Services | ₹6,508 cr | 37.0 | 37.8 | in line with peers | 0.5 | 1.4% | 0.01 |
-| AMBER | Consumer Cyclical | ₹24,024 cr | 496.1 | 39.9 | more expensive than peers | 5.5 | 1.9% | 0.81 |
-| APOLLOTYRE | Consumer Cyclical | ₹27,090 cr | 15.6 | 39.9 | cheaper than peers | 1.5 | 10.5% | 0.31 |
-| ASAHIINDIA | Consumer Cyclical | ₹30,413 cr | 55.5 | 39.9 | more expensive than peers | 7.2 | 13.9% | 0.54 |
-| ATHERENERG | Consumer Cyclical | ₹77,669 cr | – | 39.9 | n/a | 19.2 | -6.7% | 0.22 |
-| BAJAJ-AUTO | Consumer Cyclical | ₹281,234 cr | 21.8 | 39.9 | cheaper than peers | 7.7 | 35.6% | 0.70 |
-| BALKRISIND | Consumer Cyclical | ₹46,676 cr | 32.8 | 39.9 | in line with peers | 4.0 | 12.9% | 0.52 |
-| BATAINDIA | Consumer Cyclical | ₹8,010 cr | 53.9 | 39.9 | more expensive than peers | 6.5 | 10.9% | 1.12 |
-| BELRISE | Consumer Cyclical | ₹23,710 cr | 40.1 | 39.9 | in line with peers | 3.3 | 8.9% | 0.20 |
-| BOSCHLTD | Consumer Cyclical | ₹158,676 cr | 57.6 | 39.9 | more expensive than peers | 20.7 | 23.3% | 0.03 |
-| CARTRADE | Consumer Cyclical | ₹12,172 cr | 54.5 | 39.9 | more expensive than peers | 4.6 | 9.7% | 0.05 |
-| CEATLTD | Consumer Cyclical | ₹14,448 cr | 28.0 | 39.9 | cheaper than peers | 2.9 | 10.8% | 0.82 |
-| CIEINDIA | Consumer Cyclical | ₹14,740 cr | 15.9 | 39.9 | cheaper than peers | 1.9 | – | 0.07 |
-| CRAFTSMAN | Consumer Cyclical | ₹31,935 cr | 57.0 | 39.9 | more expensive than peers | 5.8 | 12.3% | 0.71 |
-| CROMPTON | Consumer Cyclical | ₹13,793 cr | – | 39.9 | n/a | 4.6 | -4.4% | 0.06 |
-| DEVYANI | Consumer Cyclical | ₹15,890 cr | – | 39.9 | n/a | 9.8 | -0.1% | 1.82 |
-| EICHERMOT | Consumer Cyclical | ₹221,560 cr | 37.1 | 39.9 | in line with peers | 8.5 | 24.9% | 0.02 |
-| EIHOTEL | Consumer Cyclical | ₹22,444 cr | 29.1 | 39.9 | cheaper than peers | 4.1 | 14.7% | 0.05 |
-| ENDURANCE | Consumer Cyclical | ₹36,688 cr | 36.1 | 39.9 | in line with peers | 5.1 | 15.1% | 0.19 |
-| ETERNAL | Consumer Cyclical | ₹344,189 cr | 704.9 | 39.9 | more expensive than peers | 10.7 | 1.6% | 0.18 |
-| EXIDEIND | Consumer Cyclical | ₹33,107 cr | 31.6 | 39.9 | cheaper than peers | 2.4 | 7.3% | 0.12 |
-| FIRSTCRY | Consumer Cyclical | ₹8,151 cr | – | 39.9 | n/a | 1.6 | -2.7% | 0.33 |
-| FORCEMOT | Consumer Cyclical | ₹28,461 cr | 23.8 | 39.9 | cheaper than peers | 6.1 | 29.3% | – |
-| GABRIEL | Consumer Cyclical | ₹28,726 cr | 70.4 | 39.9 | more expensive than peers | 12.0 | 15.2% | 0.59 |
-| HEROMOTOCO | Consumer Cyclical | ₹109,088 cr | 18.2 | 39.9 | cheaper than peers | 4.7 | 26.9% | 0.06 |
-| HYUNDAI | Consumer Cyclical | ₹160,883 cr | 35.2 | 39.9 | in line with peers | 7.9 | 24.1% | 0.03 |
-| INDHOTEL | Consumer Cyclical | ₹130,671 cr | 59.1 | 39.9 | more expensive than peers | 9.6 | 16.5% | 0.22 |
-| INDIAMART | Consumer Cyclical | ₹9,369 cr | 18.7 | 39.9 | cheaper than peers | 4.0 | 22.5% | 0.01 |
-| IRCTC | Consumer Cyclical | ₹36,604 cr | 27.8 | 39.9 | cheaper than peers | 7.5 | 28.8% | 0.02 |
-| ITCHOTELS | Consumer Cyclical | ₹41,881 cr | 44.9 | 39.9 | in line with peers | 3.5 | 8.2% | 0.01 |
-| JBMA | Consumer Cyclical | ₹11,135 cr | 48.3 | 39.9 | more expensive than peers | 6.8 | 15.9% | 1.72 |
-| JKTYRE | Consumer Cyclical | ₹10,779 cr | 21.5 | 39.9 | cheaper than peers | 1.8 | 8.6% | 1.01 |
-| JUBLFOOD | Consumer Cyclical | ₹28,185 cr | 75.8 | 39.9 | more expensive than peers | 11.3 | 15.9% | 1.88 |
-| KALYANKJIL | Consumer Cyclical | ₹72,701 cr | 45.4 | 39.9 | in line with peers | 10.9 | 26.7% | 0.92 |
-| KPRMILL | Consumer Cyclical | ₹41,397 cr | 39.7 | 39.9 | in line with peers | 6.6 | 18.0% | 0.05 |
-| LEMONTREE | Consumer Cyclical | ₹10,125 cr | 39.3 | 39.9 | in line with peers | 6.7 | 16.3% | 0.83 |
-| M&M | Consumer Cyclical | ₹410,901 cr | 19.8 | 39.9 | cheaper than peers | 3.9 | 20.1% | 1.33 |
-| MARUTI | Consumer Cyclical | ₹427,587 cr | 31.8 | 39.9 | cheaper than peers | 3.9 | 12.9% | 0.00 |
-| MEESHO | Consumer Cyclical | ₹122,092 cr | – | 39.9 | n/a | 29.6 | -36.5% | 0.01 |
-| MINDACORP | Consumer Cyclical | ₹17,537 cr | 30.7 | 39.9 | cheaper than peers | 5.7 | 20.0% | 0.55 |
-| MOTHERSON | Consumer Cyclical | ₹176,703 cr | 37.1 | 39.9 | in line with peers | 3.9 | 11.2% | 0.48 |
-| MRF | Consumer Cyclical | ₹56,384 cr | 24.8 | 39.9 | cheaper than peers | 2.6 | 11.1% | 0.19 |
-| MSUMI | Consumer Cyclical | ₹27,336 cr | 39.6 | 39.9 | in line with peers | 12.7 | 34.4% | 0.14 |
-| NYKAA | Consumer Cyclical | ₹102,866 cr | 320.5 | 39.9 | more expensive than peers | 62.5 | 20.8% | 0.89 |
-| OLAELEC | Consumer Cyclical | ₹14,597 cr | – | 39.9 | n/a | 4.1 | -43.4% | 0.59 |
-| PAGEIND | Consumer Cyclical | ₹35,659 cr | 46.5 | 39.9 | in line with peers | 23.6 | 52.4% | 0.26 |
-| SANSERA | Consumer Cyclical | ₹30,998 cr | 79.7 | 39.9 | more expensive than peers | 10.0 | – | 0.19 |
-| SCHAEFFLER | Consumer Cyclical | ₹60,757 cr | 46.3 | 39.9 | in line with peers | 9.9 | – | 0.01 |
-| SHRIPISTON | Consumer Cyclical | ₹20,230 cr | 33.2 | 39.9 | in line with peers | 4.7 | 16.9% | 0.31 |
-| SONACOMS | Consumer Cyclical | ₹58,963 cr | 78.5 | 39.9 | more expensive than peers | 9.2 | 11.9% | 0.10 |
-| SWIGGY | Consumer Cyclical | ₹50,456 cr | – | 39.9 | n/a | 3.0 | -26.7% | 0.15 |
-| TBOTEK | Consumer Cyclical | ₹16,836 cr | 62.3 | 39.9 | more expensive than peers | 9.7 | 17.5% | 0.39 |
-| TENNIND | Consumer Cyclical | ₹18,346 cr | 29.4 | 39.9 | cheaper than peers | 11.9 | 50.7% | 0.03 |
-| THANGAMAYL | Consumer Cyclical | ₹11,955 cr | 30.5 | 39.9 | cheaper than peers | 7.9 | 29.3% | 0.99 |
-| TITAN | Consumer Cyclical | ₹417,924 cr | 59.4 | 39.9 | more expensive than peers | 22.9 | 45.3% | 2.19 |
-| TMCV | Consumer Cyclical | ₹158,104 cr | 25.0 | 39.9 | cheaper than peers | 10.4 | – | 0.25 |
-| TMPV | Consumer Cyclical | ₹99,387 cr | – | 39.9 | n/a | 0.9 | -1.9% | 0.78 |
-| TRENT | Consumer Cyclical | ₹177,300 cr | 93.5 | 39.9 | more expensive than peers | 22.8 | 27.1% | 0.29 |
-| TRIDENT | Consumer Cyclical | ₹12,255 cr | 25.6 | 39.9 | cheaper than peers | 2.5 | 10.1% | 0.29 |
-| TVSMOTOR | Consumer Cyclical | ₹207,605 cr | 54.3 | 39.9 | more expensive than peers | 18.3 | 37.2% | 3.21 |
-| UNOMINDA | Consumer Cyclical | ₹79,379 cr | 60.3 | 39.9 | more expensive than peers | 10.7 | 19.4% | 0.37 |
-| VMM | Consumer Cyclical | ₹45,513 cr | 51.1 | 39.9 | more expensive than peers | 5.7 | 12.1% | 0.27 |
-| VOLTAS | Consumer Cyclical | ₹39,180 cr | 83.8 | 39.9 | more expensive than peers | 5.8 | 7.0% | 0.23 |
-| VTL | Consumer Cyclical | ₹15,225 cr | 14.7 | 39.9 | cheaper than peers | 1.4 | 9.7% | 0.16 |
-| WELSPUNLIV | Consumer Cyclical | ₹26,643 cr | 61.9 | 39.9 | more expensive than peers | 5.2 | 8.8% | 0.47 |
-| WHIRLPOOL | Consumer Cyclical | ₹10,296 cr | 43.8 | 39.9 | in line with peers | 2.4 | 5.6% | 0.08 |
-| ZFCVINDIA | Consumer Cyclical | ₹24,962 cr | 48.1 | 39.9 | more expensive than peers | 6.4 | 14.2% | 0.01 |
-| ABDL | Consumer Defensive | ₹24,396 cr | 107.8 | 48.3 | more expensive than peers | 14.8 | 13.3% | 0.84 |
-| AVANTIFEED | Consumer Defensive | ₹9,666 cr | 20.7 | 48.3 | cheaper than peers | 2.9 | 13.7% | 0.00 |
-| AWL | Consumer Defensive | ₹21,808 cr | 18.9 | 48.3 | cheaper than peers | 2.0 | 11.1% | 0.27 |
-| BALRAMCHIN | Consumer Defensive | ₹14,638 cr | 33.9 | 48.3 | cheaper than peers | 3.1 | 9.7% | 0.33 |
-| BRITANNIA | Consumer Defensive | ₹120,617 cr | 46.1 | 48.3 | in line with peers | 28.4 | 66.7% | 0.61 |
-| CCL | Consumer Defensive | ₹12,476 cr | 27.0 | 48.3 | cheaper than peers | 4.7 | 19.4% | 0.46 |
-| COLPAL | Consumer Defensive | ₹49,012 cr | 36.0 | 48.3 | cheaper than peers | 30.3 | 85.1% | 0.03 |
-| CUPID | Consumer Defensive | ₹58,029 cr | 345.2 | 48.3 | more expensive than peers | 103.1 | 35.9% | 0.20 |
-| DABUR | Consumer Defensive | ₹74,067 cr | 36.7 | 48.3 | cheaper than peers | 6.4 | 17.2% | 0.12 |
-| DMART | Consumer Defensive | ₹233,723 cr | 74.8 | 48.3 | more expensive than peers | 9.0 | 12.7% | 0.16 |
-| EMAMILTD | Consumer Defensive | ₹18,254 cr | 24.9 | 48.3 | cheaper than peers | 6.4 | 25.5% | 0.08 |
-| GILLETTE | Consumer Defensive | ₹23,626 cr | 34.6 | 48.3 | cheaper than peers | 22.0 | 61.1% | 0.00 |
-| GODFRYPHLP | Consumer Defensive | ₹29,214 cr | 23.3 | 48.3 | cheaper than peers | 4.8 | 21.0% | 0.04 |
-| GODREJCP | Consumer Defensive | ₹95,632 cr | 48.3 | 48.3 | in line with peers | 7.6 | 16.0% | 0.40 |
-| HINDUNILVR | Consumer Defensive | ₹511,271 cr | 48.3 | 48.3 | in line with peers | 10.5 | 21.6% | 0.03 |
-| HONASA | Consumer Defensive | ₹17,099 cr | 60.6 | 48.3 | more expensive than peers | 11.5 | 20.6% | 0.09 |
-| ITC | Consumer Defensive | ₹386,320 cr | 20.5 | 48.3 | cheaper than peers | 5.4 | 26.8% | 0.01 |
-| LTFOODS | Consumer Defensive | ₹14,225 cr | 21.8 | 48.3 | cheaper than peers | 2.9 | 14.4% | 0.37 |
-| MARICO | Consumer Defensive | ₹122,368 cr | 60.6 | 48.3 | more expensive than peers | 25.8 | 44.9% | 0.24 |
-| NESTLEIND | Consumer Defensive | ₹251,182 cr | 61.6 | 48.3 | more expensive than peers | 43.4 | 79.9% | 0.08 |
-| PATANJALI | Consumer Defensive | ₹43,513 cr | 23.2 | 48.3 | cheaper than peers | 3.2 | 14.7% | 0.22 |
-| PWL | Consumer Defensive | ₹40,346 cr | 478.1 | 48.3 | more expensive than peers | 8.8 | 2.9% | 0.21 |
-| RADICO | Consumer Defensive | ₹61,608 cr | 77.4 | 48.3 | more expensive than peers | 16.8 | 24.0% | 0.11 |
-| TATACONSUM | Consumer Defensive | ₹112,174 cr | 66.0 | 48.3 | more expensive than peers | 5.1 | 7.6% | 0.11 |
-| UBL | Consumer Defensive | ₹33,955 cr | 70.1 | 48.3 | more expensive than peers | 7.4 | 10.9% | 0.25 |
-| UNITDSPR | Consumer Defensive | ₹104,023 cr | 61.8 | 48.3 | more expensive than peers | 11.5 | 19.2% | 0.05 |
-| VBL | Consumer Defensive | ₹146,160 cr | 153.2 | 48.3 | more expensive than peers | 6.7 | – | 0.16 |
-| ZYDUSWELL | Consumer Defensive | ₹14,375 cr | 58.4 | 48.3 | more expensive than peers | 2.4 | 4.2% | 0.54 |
-| ADANIENT | Energy | ₹354,405 cr | 55.8 | 10.8 | more expensive than peers | 3.6 | 6.4% | 1.14 |
-| AEGISLOG | Energy | ₹48,653 cr | 31.5 | 10.8 | more expensive than peers | 6.8 | 17.3% | 0.51 |
-| AEGISVOPAK | Energy | ₹33,367 cr | 117.6 | 10.8 | more expensive than peers | 7.5 | 7.0% | 0.90 |
-| BPCL | Energy | ₹131,283 cr | 8.2 | 10.8 | cheaper than peers | 1.3 | 16.2% | 0.62 |
-| CASTROLIND | Energy | ₹18,948 cr | 18.8 | 10.8 | more expensive than peers | 9.9 | – | 0.03 |
-| CHENNPETRO | Energy | ₹19,186 cr | 3.4 | 10.8 | cheaper than peers | 1.4 | 50.9% | 0.16 |
-| COALINDIA | Energy | ₹242,688 cr | 7.3 | 10.8 | cheaper than peers | 1.9 | 28.3% | 0.12 |
-| GMDCLTD | Energy | ₹14,587 cr | 22.1 | 10.8 | more expensive than peers | 2.1 | 9.6% | 0.05 |
-| HINDPETRO | Energy | ₹81,687 cr | 56.9 | 10.8 | more expensive than peers | 1.6 | 2.6% | 1.40 |
-| IOC | Energy | ₹197,746 cr | 4.2 | 10.8 | cheaper than peers | 0.8 | 22.6% | 0.58 |
-| MRPL | Energy | ₹28,781 cr | 6.5 | 10.8 | cheaper than peers | 1.7 | 29.1% | 0.60 |
-| OIL | Energy | ₹71,831 cr | 7.8 | 10.8 | cheaper than peers | 1.1 | 15.8% | 0.59 |
-| ONGC | Energy | ₹280,767 cr | 5.7 | 10.8 | cheaper than peers | 0.7 | 12.1% | 0.42 |
-| PETRONET | Energy | ₹49,860 cr | 10.8 | 10.8 | in line with peers | 2.1 | 20.4% | 0.09 |
-| RELIANCE | Energy | ₹1,852,731 cr | 22.6 | 10.8 | more expensive than peers | 2.0 | 8.8% | 0.44 |
-| 360ONE | Financial Services | ₹52,860 cr | 41.3 | 18.9 | more expensive than peers | 4.8 | 12.7% | 1.67 |
-| AADHARHFC | Financial Services | ₹18,881 cr | 16.1 | 18.9 | in line with peers | 2.3 | 15.7% | 2.49 |
-| AAVAS | Financial Services | ₹8,749 cr | 12.7 | 18.9 | cheaper than peers | 1.6 | 14.0% | 3.05 |
-| ABCAPITAL | Financial Services | ₹115,326 cr | 24.9 | 18.9 | more expensive than peers | 2.7 | 11.4% | 4.24 |
-| ABSLAMC | Financial Services | ₹26,656 cr | 26.5 | 18.9 | more expensive than peers | 6.9 | 26.5% | 0.02 |
-| AIIL | Financial Services | ₹47,310 cr | 27.5 | 18.9 | more expensive than peers | 2.5 | 10.0% | 0.18 |
-| ANANDRATHI | Financial Services | ₹40,547 cr | 90.0 | 18.9 | more expensive than peers | 31.5 | 43.0% | 0.05 |
-| ANGELONE | Financial Services | ₹35,246 cr | 31.2 | 18.9 | more expensive than peers | 5.3 | 18.4% | 1.14 |
-| APTUS | Financial Services | ₹9,160 cr | 8.9 | 18.9 | cheaper than peers | 1.7 | 20.3% | 1.54 |
-| AUBANK | Financial Services | ₹73,555 cr | 23.5 | 18.9 | more expensive than peers | 3.4 | 15.7% | – |
-| AXISBANK | Financial Services | ₹439,353 cr | 14.7 | 18.9 | cheaper than peers | 1.9 | 13.9% | – |
-| BAJAJFINSV | Financial Services | ₹294,301 cr | 27.8 | 18.9 | more expensive than peers | 3.5 | 15.2% | 2.82 |
-| BAJAJHFL | Financial Services | ₹66,982 cr | 23.9 | 18.9 | more expensive than peers | 2.8 | 12.4% | 4.92 |
-| BAJAJHLDNG | Financial Services | ₹140,775 cr | 15.2 | 18.9 | in line with peers | 1.9 | 11.6% | – |
-| BAJFINANCE | Financial Services | ₹688,312 cr | 31.2 | 18.9 | more expensive than peers | 5.5 | 19.0% | 3.42 |
-| BANDHANBNK | Financial Services | ₹26,692 cr | 14.3 | 18.9 | cheaper than peers | 1.0 | 7.3% | – |
-| BANKBARODA | Financial Services | ₹143,505 cr | 7.3 | 18.9 | cheaper than peers | 0.8 | 11.9% | – |
-| BANKINDIA | Financial Services | ₹75,210 cr | 6.0 | 18.9 | cheaper than peers | 0.8 | 14.1% | – |
-| BSE | Financial Services | ₹165,701 cr | 54.5 | 18.9 | more expensive than peers | 18.2 | 38.7% | 0.00 |
-| CANBK | Financial Services | ₹119,724 cr | 5.9 | 18.9 | cheaper than peers | 0.9 | 15.1% | – |
-| CANFINHOME | Financial Services | ₹10,541 cr | 9.1 | 18.9 | cheaper than peers | 1.6 | 19.4% | 6.09 |
-| CANHLIFE | Financial Services | ₹12,651 cr | 94.9 | 18.9 | more expensive than peers | 7.8 | 8.4% | 0.15 |
-| CDSL | Financial Services | ₹30,568 cr | 60.5 | 18.9 | more expensive than peers | 15.4 | 26.4% | 0.00 |
-| CENTRALBK | Financial Services | ₹30,675 cr | 6.4 | 18.9 | cheaper than peers | 0.7 | 12.0% | – |
-| CGCL | Financial Services | ₹21,603 cr | 16.5 | 18.9 | in line with peers | 2.7 | 17.9% | 3.83 |
-| CHOICEIN | Financial Services | ₹17,258 cr | 65.0 | 18.9 | more expensive than peers | 9.2 | 15.8% | 0.62 |
-| CHOLAFIN | Financial Services | ₹154,552 cr | 25.2 | 18.9 | more expensive than peers | 4.5 | 20.6% | 6.72 |
-| CHOLAHLDNG | Financial Services | ₹25,955 cr | 9.4 | 18.9 | cheaper than peers | 1.5 | 18.8% | 6.10 |
-| CREDITACC | Financial Services | ₹15,818 cr | 10.0 | 18.9 | cheaper than peers | 1.8 | 19.7% | 2.83 |
-| CRISIL | Financial Services | ₹28,739 cr | 32.1 | 18.9 | more expensive than peers | 8.8 | – | 0.10 |
-| CUB | Financial Services | ₹22,788 cr | 14.4 | 18.9 | cheaper than peers | 2.0 | 14.1% | – |
-| FEDERALBNK | Financial Services | ₹89,694 cr | 17.7 | 18.9 | in line with peers | 2.1 | 13.3% | – |
-| FIVESTAR | Financial Services | ₹11,395 cr | 10.5 | 18.9 | cheaper than peers | 1.4 | 15.2% | 1.01 |
-| GICRE | Financial Services | ₹60,316 cr | 6.7 | 18.9 | cheaper than peers | 0.6 | 9.4% | – |
-| GROWW | Financial Services | ₹140,169 cr | 52.7 | 18.9 | more expensive than peers | 12.1 | 28.3% | 0.01 |
-| HDBFS | Financial Services | ₹44,635 cr | 15.1 | 18.9 | in line with peers | 2.0 | 14.3% | 4.71 |
-| HDFCAMC | Financial Services | ₹113,366 cr | 38.1 | 18.9 | more expensive than peers | 13.1 | 36.4% | – |
-| HDFCBANK | Financial Services | ₹1,339,826 cr | 19.0 | 18.9 | in line with peers | 2.2 | 11.0% | – |
-| HDFCLIFE | Financial Services | ₹128,647 cr | 62.5 | 18.9 | more expensive than peers | 6.8 | 11.3% | 0.16 |
-| HOMEFIRST | Financial Services | ₹10,208 cr | 16.6 | 18.9 | in line with peers | 2.2 | 14.3% | 2.63 |
-| HUDCO | Financial Services | ₹31,290 cr | 7.0 | 18.9 | cheaper than peers | 1.4 | 21.7% | 7.21 |
-| ICICIAMC | Financial Services | ₹146,276 cr | 41.4 | 18.9 | more expensive than peers | 27.4 | 76.2% | – |
-| ICICIBANK | Financial Services | ₹1,182,738 cr | 20.2 | 18.9 | in line with peers | 3.0 | 16.5% | – |
-| ICICIGI | Financial Services | ₹86,465 cr | 34.0 | 18.9 | more expensive than peers | 4.1 | 13.6% | 0.00 |
-| ICICILIFE | Financial Services | ₹71,430 cr | 40.6 | 18.9 | more expensive than peers | 5.2 | 12.6% | 0.19 |
-| IDBI | Financial Services | ₹82,159 cr | 9.9 | 18.9 | cheaper than peers | 1.1 | 11.8% | – |
-| IDFCFIRSTB | Financial Services | ₹75,855 cr | 25.5 | 18.9 | more expensive than peers | 1.5 | 6.3% | – |
-| IEX | Financial Services | ₹9,843 cr | 18.9 | 18.9 | in line with peers | 6.8 | 38.6% | 0.01 |
-| IFCI | Financial Services | ₹15,409 cr | 85.4 | 18.9 | more expensive than peers | 1.7 | 2.4% | 0.15 |
-| IIFL | Financial Services | ₹24,365 cr | 9.8 | 18.9 | cheaper than peers | 1.6 | 16.6% | 4.90 |
-| INDIANB | Financial Services | ₹124,897 cr | 9.4 | 18.9 | cheaper than peers | 1.4 | 16.1% | – |
-| INDUSINDBK | Financial Services | ₹74,880 cr | 25.0 | 18.9 | more expensive than peers | 1.1 | 4.5% | – |
-| IOB | Financial Services | ₹60,042 cr | 9.1 | 18.9 | cheaper than peers | 1.5 | 17.9% | – |
-| IREDA | Financial Services | ₹35,568 cr | 18.0 | 18.9 | in line with peers | 2.5 | 14.4% | 5.65 |
-| IRFC | Financial Services | ₹107,423 cr | 14.6 | 18.9 | cheaper than peers | 1.8 | 12.6% | 7.15 |
-| J&KBANK | Financial Services | ₹16,869 cr | 7.1 | 18.9 | cheaper than peers | 1.0 | 14.5% | – |
-| JIOFIN | Financial Services | ₹153,072 cr | 84.9 | 18.9 | more expensive than peers | 1.2 | 1.3% | 0.32 |
-| JMFINANCIL | Financial Services | ₹10,559 cr | 10.5 | 18.9 | cheaper than peers | 1.0 | 9.6% | 0.99 |
-| KARURVYSYA | Financial Services | ₹34,201 cr | 11.6 | 18.9 | cheaper than peers | 2.2 | 21.0% | – |
-| KOTAKBANK | Financial Services | ₹517,045 cr | 24.1 | 18.9 | more expensive than peers | 2.7 | 11.8% | – |
-| LICHSGFIN | Financial Services | ₹33,590 cr | 5.7 | 18.9 | cheaper than peers | 0.8 | 14.3% | 6.27 |
-| LICI | Financial Services | ₹519,915 cr | 8.4 | 18.9 | cheaper than peers | 3.1 | 40.6% | – |
-| LTF | Financial Services | ₹69,033 cr | 20.2 | 18.9 | in line with peers | 2.4 | 12.3% | 4.23 |
-| M&MFIN | Financial Services | ₹40,285 cr | 11.2 | 18.9 | cheaper than peers | 1.5 | 13.8% | 4.90 |
-| MAHABANK | Financial Services | ₹76,700 cr | 9.6 | 18.9 | cheaper than peers | 2.1 | 23.3% | – |
-| MANAPPURAM | Financial Services | ₹24,902 cr | 12.7 | 18.9 | cheaper than peers | 1.4 | 12.9% | 3.82 |
-| MCX | Financial Services | ₹101,551 cr | 68.8 | 18.9 | more expensive than peers | 20.4 | 44.4% | 0.00 |
-| MFSL | Financial Services | ₹48,710 cr | 262.8 | 18.9 | more expensive than peers | 8.5 | 3.4% | 0.36 |
-| MOTILALOFS | Financial Services | ₹73,859 cr | 27.8 | 18.9 | more expensive than peers | 4.7 | 18.9% | 1.72 |
-| MUTHOOTFIN | Financial Services | ₹100,969 cr | 8.3 | 18.9 | cheaper than peers | 2.3 | 31.6% | 4.01 |
-| NAM-INDIA | Financial Services | ₹63,039 cr | 39.6 | 18.9 | more expensive than peers | 13.2 | 35.3% | 0.02 |
-| NIACL | Financial Services | ₹24,537 cr | – | 18.9 | n/a | 0.6 | -1.2% | – |
-| NUVAMA | Financial Services | ₹33,977 cr | 30.3 | 18.9 | more expensive than peers | 7.4 | 27.1% | 2.92 |
-| PFC | Financial Services | ₹109,068 cr | 4.1 | 18.9 | cheaper than peers | 0.7 | 18.7% | 5.31 |
-| PIRAMALFIN | Financial Services | ₹44,514 cr | 22.5 | 18.9 | in line with peers | 1.4 | 6.5% | 2.75 |
-| PNB | Financial Services | ₹172,555 cr | 7.6 | 18.9 | cheaper than peers | 1.1 | 15.1% | – |
-| PNBHOUSING | Financial Services | ₹30,784 cr | 13.0 | 18.9 | cheaper than peers | 1.5 | 12.3% | 3.07 |
-| POLICYBZR | Financial Services | ₹55,278 cr | 68.7 | 18.9 | more expensive than peers | 7.1 | 11.1% | 0.05 |
-| POONAWALLA | Financial Services | ₹45,621 cr | 40.7 | 18.9 | more expensive than peers | 3.3 | 9.2% | 4.31 |
-| RBLBANK | Financial Services | ₹61,198 cr | 28.4 | 18.9 | more expensive than peers | 1.4 | 4.0% | – |
-| RECLTD | Financial Services | ₹79,023 cr | 5.2 | 18.9 | cheaper than peers | 0.8 | 16.9% | 5.65 |
-| SAMMAANCAP | Financial Services | ₹14,823 cr | – | 18.9 | n/a | 0.7 | -34.6% | 2.55 |
-| SBICARD | Financial Services | ₹54,648 cr | 21.0 | 18.9 | in line with peers | 3.2 | 16.3% | 2.79 |
-| SBILIFE | Financial Services | ₹189,151 cr | 71.2 | 18.9 | more expensive than peers | 9.2 | 13.7% | – |
-| SBIN | Financial Services | ₹1,048,321 cr | 11.6 | 18.9 | cheaper than peers | 1.6 | 14.7% | – |
-| SHRIRAMFIN | Financial Services | ₹216,630 cr | 15.3 | 18.9 | in line with peers | 1.9 | 14.8% | 1.46 |
-| STARHEALTH | Financial Services | ₹33,698 cr | 31.3 | 18.9 | more expensive than peers | 3.2 | 9.5% | 0.01 |
-| SUNDARMFIN | Financial Services | ₹46,964 cr | 20.9 | 18.9 | in line with peers | 2.9 | 14.4% | 4.14 |
-| TATACAP | Financial Services | ₹144,169 cr | 24.1 | 18.9 | more expensive than peers | 3.0 | 14.1% | 5.18 |
-| TATAINVEST | Financial Services | ₹32,869 cr | 82.4 | 18.9 | more expensive than peers | 1.1 | 1.3% | 0.00 |
-| UCOBANK | Financial Services | ₹31,023 cr | 10.4 | 18.9 | cheaper than peers | 0.9 | 8.9% | – |
-| UNIONBANK | Financial Services | ₹164,771 cr | 7.5 | 18.9 | cheaper than peers | 1.2 | 16.3% | – |
-| UTIAMC | Financial Services | ₹10,895 cr | 22.7 | 18.9 | more expensive than peers | 2.5 | 11.0% | 0.03 |
-| YESBANK | Financial Services | ₹55,657 cr | 13.4 | 18.9 | cheaper than peers | 1.0 | 8.2% | – |
-| ABBOTINDIA | Healthcare | ₹59,105 cr | 36.0 | 50.6 | cheaper than peers | 13.8 | 39.9% | 0.04 |
-| AJANTPHARM | Healthcare | ₹41,730 cr | 33.1 | 50.6 | cheaper than peers | 8.6 | 27.5% | 0.03 |
-| ALKEM | Healthcare | ₹61,935 cr | 30.1 | 50.6 | cheaper than peers | 4.2 | 14.2% | 0.15 |
-| ANTHEM | Healthcare | ₹58,443 cr | 95.9 | 50.6 | more expensive than peers | 17.8 | 20.4% | 0.01 |
-| APOLLOHOSP | Healthcare | ₹130,988 cr | 58.3 | 50.6 | in line with peers | 12.4 | 22.5% | 0.73 |
-| ASTERDM | Healthcare | ₹64,308 cr | 94.0 | 50.6 | more expensive than peers | 7.8 | 8.1% | 0.64 |
-| AUROPHARMA | Healthcare | ₹106,566 cr | 26.8 | 50.6 | cheaper than peers | 2.7 | 10.7% | 0.22 |
-| BIOCON | Healthcare | ₹60,957 cr | 124.9 | 50.6 | more expensive than peers | 1.8 | 1.0% | 0.42 |
-| CAPLIPOINT | Healthcare | ₹15,726 cr | 22.9 | 50.6 | cheaper than peers | 4.1 | 19.6% | 0.00 |
-| CIPLA | Healthcare | ₹117,596 cr | 40.6 | 50.6 | in line with peers | 3.3 | 8.3% | 0.02 |
-| COHANCE | Healthcare | ₹19,055 cr | 418.5 | 50.6 | more expensive than peers | 4.8 | -0.1% | 0.11 |
-| CONCORDBIO | Healthcare | ₹11,659 cr | 42.2 | 50.6 | in line with peers | 5.7 | 14.3% | 0.00 |
-| DIVISLAB | Healthcare | ₹322,120 cr | 95.7 | 50.6 | more expensive than peers | 17.9 | 20.1% | 0.00 |
-| DRREDDY | Healthcare | ₹114,905 cr | 41.0 | 50.6 | in line with peers | 3.0 | 7.3% | 0.19 |
-| EMCURE | Healthcare | ₹44,626 cr | 40.8 | 50.6 | in line with peers | 8.4 | 21.4% | 0.33 |
-| FORTIS | Healthcare | ₹62,299 cr | 60.0 | 50.6 | in line with peers | 5.9 | 10.4% | 0.29 |
-| GLAND | Healthcare | ₹57,867 cr | 46.9 | 50.6 | in line with peers | 5.4 | 12.2% | 0.02 |
-| GLAXO | Healthcare | ₹48,560 cr | 42.4 | 50.6 | in line with peers | 25.8 | 63.9% | 0.02 |
-| GLENMARK | Healthcare | ₹82,268 cr | 56.7 | 50.6 | in line with peers | 7.3 | 14.0% | 0.13 |
-| GRANULES | Healthcare | ₹22,476 cr | 28.8 | 50.6 | cheaper than peers | 3.2 | 13.5% | 0.17 |
-| IKS | Healthcare | ₹26,863 cr | 34.2 | 50.6 | cheaper than peers | 8.0 | 28.2% | 1.75 |
-| IPCALAB | Healthcare | ₹43,995 cr | 31.4 | 50.6 | cheaper than peers | 4.9 | 15.6% | 0.07 |
-| KIMS | Healthcare | ₹32,914 cr | 150.1 | 50.6 | more expensive than peers | 8.4 | 5.8% | 0.83 |
-| LALPATHLAB | Healthcare | ₹33,429 cr | 57.3 | 50.6 | in line with peers | 12.2 | 22.6% | 0.08 |
-| LAURUSLABS | Healthcare | ₹136,121 cr | 101.7 | 50.6 | more expensive than peers | 22.5 | 24.0% | 0.42 |
-| LENSKART | Healthcare | ₹126,212 cr | 161.5 | 50.6 | more expensive than peers | 13.5 | 10.0% | 0.37 |
-| LUPIN | Healthcare | ₹98,423 cr | 18.9 | 50.6 | cheaper than peers | 4.1 | 23.9% | 0.26 |
-| MANKIND | Healthcare | ₹113,553 cr | 50.7 | 50.6 | in line with peers | 6.5 | 13.6% | 0.30 |
-| MAXHEALTH | Healthcare | ₹100,760 cr | 73.2 | 50.6 | more expensive than peers | 8.9 | 12.8% | 0.33 |
-| MEDANTA | Healthcare | ₹38,758 cr | 62.7 | 50.6 | more expensive than peers | 9.0 | 15.2% | 0.31 |
-| NATCOPHARM | Healthcare | ₹15,814 cr | 17.6 | 50.6 | cheaper than peers | 1.5 | 9.0% | 0.11 |
-| NEULANDLAB | Healthcare | ₹27,289 cr | 60.3 | 50.6 | in line with peers | 13.4 | 24.8% | 0.17 |
-| NH | Healthcare | ₹40,283 cr | 46.6 | 50.6 | in line with peers | 8.1 | 19.1% | 1.21 |
-| ONESOURCE | Healthcare | ₹17,828 cr | – | 50.6 | n/a | 3.0 | -0.0% | 0.30 |
-| POLYMED | Healthcare | ₹16,085 cr | 50.6 | 50.6 | in line with peers | 4.9 | 10.1% | 0.12 |
-| PPLPHARMA | Healthcare | ₹33,075 cr | – | 50.6 | n/a | 4.3 | -2.6% | 0.72 |
-| RAINBOW | Healthcare | ₹12,649 cr | 43.0 | 50.6 | in line with peers | 7.4 | 18.3% | 0.56 |
-| RUBICON | Healthcare | ₹32,259 cr | 99.0 | 50.6 | more expensive than peers | 22.8 | 31.3% | 0.35 |
-| SAGILITY | Healthcare | ₹21,010 cr | 20.4 | 50.6 | cheaper than peers | 2.0 | 10.7% | 0.09 |
-| SAILIFE | Healthcare | ₹39,333 cr | 105.3 | 50.6 | more expensive than peers | 14.6 | 15.2% | 0.23 |
-| SUNPHARMA | Healthcare | ₹459,089 cr | 41.9 | 50.6 | in line with peers | 5.1 | 13.1% | 0.04 |
-| SYNGENE | Healthcare | ₹18,295 cr | 98.5 | 50.6 | more expensive than peers | 3.8 | 3.9% | 0.10 |
-| TORNTPHARM | Healthcare | ₹192,847 cr | 85.6 | 50.6 | more expensive than peers | 10.5 | 15.7% | 0.77 |
-| VIJAYA | Healthcare | ₹15,946 cr | 78.4 | 50.6 | more expensive than peers | 15.1 | 21.2% | 0.48 |
-| WOCKPHARMA | Healthcare | ₹39,737 cr | 97.0 | 50.6 | more expensive than peers | 7.7 | 7.8% | 0.41 |
-| ZYDUSLIFE | Healthcare | ₹119,242 cr | 28.6 | 50.6 | cheaper than peers | 4.3 | 14.7% | 0.46 |
-| ABB | Industrials | ₹155,541 cr | 99.0 | 40.3 | more expensive than peers | 16.7 | – | 0.02 |
-| ACE | Industrials | ₹16,151 cr | 31.6 | 40.3 | cheaper than peers | 7.1 | 25.2% | 0.07 |
-| ADANIPORTS | Industrials | ₹430,287 cr | 31.2 | 40.3 | cheaper than peers | 4.2 | 15.6% | 0.63 |
-| AFCONS | Industrials | ₹9,020 cr | 114.1 | 40.3 | more expensive than peers | 1.7 | 1.5% | 0.89 |
-| AIAENG | Industrials | ₹30,327 cr | 24.5 | 40.3 | cheaper than peers | 3.6 | 15.6% | 0.01 |
-| APARINDS | Industrials | ₹61,008 cr | 42.9 | 40.3 | in line with peers | 7.2 | 20.6% | 0.12 |
-| ARE&M | Industrials | ₹13,508 cr | 16.9 | 40.3 | cheaper than peers | 1.6 | 9.9% | 0.08 |
-| ASHOKLEY | Industrials | ₹86,992 cr | 24.4 | 40.3 | cheaper than peers | 6.6 | 22.6% | 3.77 |
-| ASTRAL | Industrials | ₹33,788 cr | 59.5 | 40.3 | more expensive than peers | 8.0 | 14.2% | 0.08 |
-| AZAD | Industrials | ₹16,547 cr | 120.7 | 40.3 | more expensive than peers | 10.3 | 9.0% | 0.36 |
-| BDL | Industrials | ₹41,641 cr | 85.2 | 40.3 | more expensive than peers | 9.2 | 11.2% | 0.00 |
-| BEL | Industrials | ₹306,682 cr | 47.9 | 40.3 | in line with peers | 11.7 | 26.7% | 0.00 |
-| BEML | Industrials | ₹19,893 cr | 34.3 | 40.3 | in line with peers | 6.9 | 5.8% | 0.22 |
-| BHARATFORG | Industrials | ₹88,928 cr | 127.4 | 40.3 | more expensive than peers | 7.6 | 6.7% | 0.68 |
-| BHEL | Industrials | ₹155,422 cr | 54.0 | 40.3 | more expensive than peers | 5.8 | 11.3% | 0.22 |
-| BLS | Industrials | ₹9,320 cr | 13.0 | 40.3 | cheaper than peers | 3.3 | 27.2% | 0.14 |
-| BLUESTARCO | Industrials | ₹35,999 cr | 67.4 | 40.3 | more expensive than peers | 10.3 | 16.2% | 0.22 |
-| CARBORUNIV | Industrials | ₹20,261 cr | 133.3 | 40.3 | more expensive than peers | 5.1 | 3.2% | 0.12 |
-| CEMPRO | Industrials | ₹24,290 cr | 36.2 | 40.3 | in line with peers | 8.6 | 26.7% | 0.35 |
-| CGPOWER | Industrials | ₹128,844 cr | 93.8 | 40.3 | more expensive than peers | 14.7 | 16.4% | 0.02 |
-| COCHINSHIP | Industrials | ₹30,175 cr | 48.2 | 40.3 | in line with peers | 5.0 | 10.7% | 0.39 |
-| CONCOR | Industrials | ₹32,445 cr | 26.6 | 40.3 | cheaper than peers | 2.4 | 9.3% | 0.08 |
-| CPPLUS | Industrials | ₹52,417 cr | 85.0 | 40.3 | more expensive than peers | 13.8 | 22.6% | 0.11 |
-| CUMMINSIND | Industrials | ₹118,752 cr | 52.7 | 40.3 | more expensive than peers | 14.3 | 27.8% | 0.00 |
-| CYIENT | Industrials | ₹12,924 cr | 36.5 | 40.3 | in line with peers | 2.6 | 6.9% | 0.49 |
-| DATAPATTNS | Industrials | ₹24,745 cr | 103.0 | 40.3 | more expensive than peers | 14.5 | 14.8% | 0.00 |
-| DELHIVERY | Industrials | ₹34,523 cr | 190.3 | 40.3 | more expensive than peers | 3.5 | 1.9% | 0.15 |
-| DOMS | Industrials | ₹13,915 cr | 71.1 | 40.3 | more expensive than peers | 10.8 | 15.9% | 0.19 |
-| ELECON | Industrials | ₹10,212 cr | 41.7 | 40.3 | in line with peers | 4.1 | 10.3% | 0.14 |
-| ELGIEQUIP | Industrials | ₹17,631 cr | 38.8 | 40.3 | in line with peers | 7.3 | 20.6% | 0.20 |
-| ENGINERSIN | Industrials | ₹17,339 cr | 19.3 | 40.3 | cheaper than peers | 5.2 | 29.7% | 0.00 |
-| ESCORTS | Industrials | ₹30,500 cr | 23.2 | 40.3 | cheaper than peers | 2.4 | 10.7% | 0.01 |
-| FINCABLES | Industrials | ₹18,604 cr | 20.4 | 40.3 | cheaper than peers | 2.9 | 14.9% | 0.00 |
-| GESHIP | Industrials | ₹21,792 cr | 5.2 | 40.3 | cheaper than peers | 1.2 | 26.0% | 0.04 |
-| GMRAIRPORT | Industrials | ₹106,631 cr | 244.0 | 40.3 | more expensive than peers | – | – | – |
-| GODREJIND | Industrials | ₹36,629 cr | 24.7 | 40.3 | cheaper than peers | 3.0 | 10.4% | 2.51 |
-| GRAPHITE | Industrials | ₹15,897 cr | 68.4 | 40.3 | more expensive than peers | 2.7 | 3.8% | 0.05 |
-| GRAVITA | Industrials | ₹10,993 cr | 27.6 | 40.3 | cheaper than peers | 4.2 | 16.2% | 0.33 |
-| GRSE | Industrials | ₹25,536 cr | 31.2 | 40.3 | cheaper than peers | 8.8 | 31.5% | 0.01 |
-| GVT&D | Industrials | ₹114,069 cr | 79.0 | 40.3 | more expensive than peers | 34.6 | 53.4% | 0.01 |
-| HAL | Industrials | ₹361,807 cr | 37.7 | 40.3 | in line with peers | 8.2 | 23.6% | 0.00 |
-| HAVELLS | Industrials | ₹70,205 cr | 42.2 | 40.3 | in line with peers | 7.2 | 18.0% | 0.02 |
-| HBLENGINE | Industrials | ₹20,867 cr | 35.6 | 40.3 | in line with peers | 8.4 | 26.2% | 0.02 |
-| HEGAM | Industrials | ₹10,943 cr | 25.1 | 40.3 | cheaper than peers | 4.2 | 12.3% | 0.45 |
-| HEGRAPHITE | Industrials | ₹10,240 cr | – | 40.3 | n/a | – | – | – |
-| HONAUT | Industrials | ₹26,224 cr | 46.2 | 40.3 | in line with peers | 5.6 | 12.8% | 0.02 |
-| INDIGO | Industrials | ₹218,235 cr | – | 40.3 | n/a | 43.7 | -60.1% | 17.39 |
-| INOXINDIA | Industrials | ₹20,817 cr | 82.9 | 40.3 | more expensive than peers | 16.9 | 23.6% | 0.02 |
-| INOXWIND | Industrials | ₹9,329 cr | 28.0 | 40.3 | cheaper than peers | 1.4 | 4.8% | 0.31 |
-| IRB | Industrials | ₹20,798 cr | 19.1 | 40.3 | cheaper than peers | 1.0 | 5.2% | 0.94 |
-| IRCON | Industrials | ₹10,383 cr | 21.3 | 40.3 | cheaper than peers | 1.5 | 7.3% | 0.87 |
-| JSWINFRA | Industrials | ₹82,135 cr | 52.5 | 40.3 | more expensive than peers | 4.6 | 9.9% | 0.45 |
-| JWL | Industrials | ₹9,135 cr | 56.5 | 40.3 | more expensive than peers | 3.0 | 5.3% | 0.49 |
-| JYOTICNC | Industrials | ₹25,760 cr | 85.4 | 40.3 | more expensive than peers | 12.1 | 15.6% | 0.44 |
-| KAJARIACER | Industrials | ₹19,239 cr | 32.8 | 40.3 | in line with peers | 6.4 | 20.0% | 0.13 |
-| KEC | Industrials | ₹7,828 cr | 18.5 | 40.3 | cheaper than peers | 1.3 | 7.2% | 1.04 |
-| KEI | Industrials | ₹35,921 cr | 34.0 | 40.3 | in line with peers | 5.4 | 15.8% | 0.05 |
-| KIRLOSBROS | Industrials | ₹12,391 cr | 32.7 | 40.3 | in line with peers | 4.8 | 15.8% | 0.11 |
-| KIRLOSENG | Industrials | ₹24,833 cr | 48.3 | 40.3 | in line with peers | 6.6 | 14.2% | 1.50 |
-| KPIL | Industrials | ₹22,860 cr | 19.3 | 40.3 | cheaper than peers | 2.7 | 15.2% | 0.34 |
-| KSB | Industrials | ₹11,165 cr | 46.8 | 40.3 | in line with peers | 6.6 | – | 0.00 |
-| LT | Industrials | ₹568,572 cr | 31.8 | 40.3 | cheaper than peers | 5.0 | 17.9% | 1.05 |
-| MAZDOCK | Industrials | ₹78,244 cr | 31.9 | 40.3 | cheaper than peers | 7.5 | 23.2% | 0.08 |
-| MMTC | Industrials | ₹7,863 cr | 26.1 | 40.3 | cheaper than peers | 3.4 | 14.4% | 0.00 |
-| MTARTECH | Industrials | ₹21,678 cr | 113.2 | 40.3 | more expensive than peers | 23.2 | 22.5% | 0.65 |
-| NAVA | Industrials | ₹14,925 cr | 15.8 | 40.3 | cheaper than peers | 1.6 | 11.2% | 0.26 |
-| NBCC | Industrials | ₹20,593 cr | 25.9 | 40.3 | cheaper than peers | 6.4 | 26.1% | 0.00 |
-| NCC | Industrials | ₹8,149 cr | 11.2 | 40.3 | cheaper than peers | 1.0 | 9.7% | 0.67 |
-| OLECTRA | Industrials | ₹8,096 cr | 44.8 | 40.3 | in line with peers | 6.2 | 15.0% | 0.21 |
-| POLYCAB | Industrials | ₹114,213 cr | 36.1 | 40.3 | in line with peers | 8.7 | 26.8% | 0.02 |
-| POWERINDIA | Industrials | ₹147,757 cr | 119.6 | 40.3 | more expensive than peers | 25.7 | 23.3% | 0.01 |
-| PTCIL | Industrials | ₹41,536 cr | 279.3 | 40.3 | more expensive than peers | 26.4 | 9.4% | 0.25 |
-| RHIM | Industrials | ₹7,379 cr | – | 40.3 | n/a | 2.0 | -8.6% | 0.12 |
-| RITES | Industrials | ₹8,983 cr | 22.2 | 40.3 | cheaper than peers | 3.4 | 16.3% | 0.00 |
-| RKFORGE | Industrials | ₹15,018 cr | 79.7 | 40.3 | more expensive than peers | 4.1 | 5.6% | 0.64 |
-| RRKABEL | Industrials | ₹19,855 cr | 29.6 | 40.3 | cheaper than peers | 6.5 | 25.0% | 0.19 |
-| RVNL | Industrials | ₹40,222 cr | 43.7 | 40.3 | in line with peers | 4.1 | 9.3% | 0.43 |
-| SCHNEIDER | Industrials | ₹27,177 cr | 168.6 | 40.3 | more expensive than peers | 33.2 | 21.8% | 0.68 |
-| SCI | Industrials | ₹11,872 cr | 5.9 | 40.3 | cheaper than peers | 1.2 | 21.3% | 0.24 |
-| SIEMENS | Industrials | ₹132,071 cr | 89.7 | 40.3 | more expensive than peers | 8.3 | – | 0.02 |
-| SRF | Industrials | ₹76,719 cr | 33.1 | 40.3 | in line with peers | 5.0 | 16.0% | 0.35 |
-| SUPREMEIND | Industrials | ₹41,933 cr | 35.0 | 40.3 | in line with peers | 6.6 | 18.7% | 0.01 |
-| SUZLON | Industrials | ₹50,285 cr | 22.3 | 40.3 | cheaper than peers | 4.8 | 24.9% | 0.07 |
-| SWANCORP | Industrials | ₹7,352 cr | 9.4 | 40.3 | cheaper than peers | 0.9 | 8.6% | 0.22 |
-| TARIL | Industrials | ₹8,996 cr | 29.5 | 40.3 | cheaper than peers | 5.4 | 20.5% | 0.34 |
-| TDPOWERSYS | Industrials | ₹21,772 cr | 62.5 | 40.3 | more expensive than peers | 15.9 | 29.4% | 0.00 |
-| TECHNOE | Industrials | ₹10,503 cr | 21.7 | 40.3 | cheaper than peers | 2.4 | 11.8% | 0.01 |
-| TEGA | Industrials | ₹12,235 cr | – | 40.3 | n/a | 3.8 | -4.3% | 3.45 |
-| THERMAX | Industrials | ₹30,594 cr | 52.0 | 40.3 | more expensive than peers | 5.6 | 11.0% | 0.53 |
-| TIINDIA | Industrials | ₹44,425 cr | 66.5 | 40.3 | more expensive than peers | 5.5 | 9.3% | 0.06 |
-| TIMKEN | Industrials | ₹23,383 cr | 51.6 | 40.3 | more expensive than peers | 7.5 | 15.4% | 0.00 |
-| TITAGARH | Industrials | ₹10,228 cr | 47.9 | 40.3 | in line with peers | 4.0 | 8.3% | 0.33 |
-| TRITURBINE | Industrials | ₹14,714 cr | 49.3 | 40.3 | more expensive than peers | 9.8 | 21.3% | 0.02 |
-| ZENTEC | Industrials | ₹17,174 cr | 81.6 | 40.3 | more expensive than peers | 8.6 | 12.1% | 0.01 |
-| ABREL | Real Estate | ₹14,332 cr | – | 36.2 | n/a | 3.1 | -3.4% | 0.79 |
-| ANANTRAJ | Real Estate | ₹16,443 cr | 27.1 | 36.2 | cheaper than peers | 2.7 | 11.4% | 0.13 |
-| BRIGADE | Real Estate | ₹20,199 cr | 27.8 | 36.2 | cheaper than peers | 2.8 | 11.1% | 0.83 |
-| DLF | Real Estate | ₹199,250 cr | 43.8 | 36.2 | more expensive than peers | 4.4 | 10.3% | 0.01 |
-| GODREJPROP | Real Estate | ₹58,140 cr | 43.1 | 36.2 | in line with peers | 3.0 | 7.0% | 1.02 |
-| LODHA | Real Estate | ₹126,995 cr | 29.2 | 36.2 | in line with peers | 5.0 | 18.6% | 0.41 |
-| OBEROIRLTY | Real Estate | ₹71,157 cr | 27.1 | 36.2 | cheaper than peers | 3.7 | 14.7% | 0.14 |
-| PHOENIXLTD | Real Estate | ₹80,386 cr | 61.6 | 36.2 | more expensive than peers | 8.8 | 12.9% | 0.54 |
-| PRESTIGE | Real Estate | ₹78,122 cr | 83.7 | 36.2 | more expensive than peers | 4.7 | 6.4% | 0.98 |
-| SIGNATURE | Real Estate | ₹12,118 cr | 10.5 | 36.2 | cheaper than peers | 6.3 | 87.5% | 1.50 |
-| SOBHA | Real Estate | ₹14,606 cr | 76.5 | 36.2 | more expensive than peers | 3.1 | 4.1% | 0.33 |
+| AARTIIND | Basic Materials | ₹16,708 cr | 27.5 | 29.4 | in line with peers | 2.7 | 9.9% | 0.83 |
+| ACC | Basic Materials | ₹22,643 cr | 25.7 | 29.4 | in line with peers | 1.1 | 4.3% | 0.02 |
+| ACUTAAS | Basic Materials | ₹34,304 cr | 78.4 | 29.4 | more expensive than peers | 18.5 | 26.1% | 0.01 |
+| AETHER | Basic Materials | ₹25,684 cr | 103.1 | 29.4 | more expensive than peers | 9.9 | 10.1% | 0.26 |
+| AMBUJACEM | Basic Materials | ₹93,143 cr | 33.3 | 29.4 | in line with peers | 1.6 | 4.5% | 0.01 |
+| ANURAS | Basic Materials | ₹15,655 cr | 77.1 | 29.4 | more expensive than peers | 2.0 | 4.4% | 0.36 |
+| APLAPOLLO | Basic Materials | ₹43,731 cr | 33.4 | 29.4 | in line with peers | 7.7 | 25.3% | 0.17 |
+| ASIANPAINT | Basic Materials | ₹247,936 cr | 51.3 | 29.4 | more expensive than peers | 11.4 | 23.0% | 0.21 |
+| ATUL | Basic Materials | ₹14,721 cr | 19.1 | 29.4 | cheaper than peers | 2.2 | 12.4% | 0.03 |
+| BERGEPAINT | Basic Materials | ₹56,085 cr | 45.7 | 29.4 | more expensive than peers | 7.9 | 18.4% | 0.15 |
+| BHARATCOAL | Basic Materials | ₹14,236 cr | 235.2 | 29.4 | more expensive than peers | 2.4 | 1.0% | 0.43 |
+| CHAMBLFERT | Basic Materials | ₹14,253 cr | 7.5 | 29.4 | cheaper than peers | 1.3 | 18.1% | 0.16 |
+| CLEAN | Basic Materials | ₹7,178 cr | 30.8 | 29.4 | in line with peers | 4.3 | 14.7% | 0.00 |
+| CMPDI | Basic Materials | ₹14,778 cr | 21.0 | 29.4 | cheaper than peers | 6.0 | – | 0.00 |
+| COROMANDEL | Basic Materials | ₹57,701 cr | 37.0 | 29.4 | more expensive than peers | 4.3 | 11.3% | 0.12 |
+| DALBHARAT | Basic Materials | ₹27,507 cr | 56.2 | 29.4 | more expensive than peers | 1.5 | 2.8% | 0.57 |
+| DEEPAKFERT | Basic Materials | ₹19,117 cr | 16.4 | 29.4 | cheaper than peers | 2.5 | 15.2% | 0.67 |
+| DEEPAKNTR | Basic Materials | ₹21,737 cr | 20.5 | 29.4 | cheaper than peers | 3.4 | 17.6% | 0.27 |
+| EIDPARRY | Basic Materials | ₹11,758 cr | 40.1 | 29.4 | more expensive than peers | 1.3 | 6.5% | 0.16 |
+| FACT | Basic Materials | ₹50,446 cr | – | 29.4 | n/a | 37.8 | -6.5% | 3.18 |
+| FLUOROCHEM | Basic Materials | ₹54,726 cr | 81.0 | 29.4 | more expensive than peers | 6.5 | 8.3% | 0.26 |
+| GALLANTT | Basic Materials | ₹13,061 cr | 32.1 | 29.4 | in line with peers | 3.7 | 12.3% | 0.17 |
+| GPIL | Basic Materials | ₹14,029 cr | 18.8 | 29.4 | cheaper than peers | 2.2 | 12.8% | 0.12 |
+| GRASIM | Basic Materials | ₹206,051 cr | 42.0 | 29.4 | more expensive than peers | 1.9 | 6.4% | 1.44 |
+| HINDALCO | Basic Materials | ₹202,949 cr | 10.8 | 29.4 | cheaper than peers | 1.3 | 13.0% | 0.74 |
+| HINDCOPPER | Basic Materials | ₹39,522 cr | 26.9 | 29.4 | in line with peers | 9.4 | 40.9% | 0.00 |
+| HINDZINC | Basic Materials | ₹230,935 cr | 11.1 | 29.4 | cheaper than peers | 7.7 | 95.4% | 0.22 |
+| HSCL | Basic Materials | ₹27,022 cr | 31.6 | 29.4 | in line with peers | 5.3 | 18.5% | 0.22 |
+| IGIL | Basic Materials | ₹21,614 cr | 33.6 | 29.4 | in line with peers | 12.3 | – | 0.09 |
+| INDIACEM | Basic Materials | ₹14,194 cr | 77.3 | 29.4 | more expensive than peers | 0.9 | 1.2% | 0.16 |
+| JAINREC | Basic Materials | ₹9,586 cr | 26.9 | 29.4 | in line with peers | 5.6 | 21.5% | 0.65 |
+| JINDALSAW | Basic Materials | ₹15,097 cr | 27.6 | 29.4 | in line with peers | 1.2 | 4.1% | 0.34 |
+| JINDALSTEL | Basic Materials | ₹114,420 cr | 40.1 | 29.4 | more expensive than peers | 2.2 | 5.5% | 0.42 |
+| JKCEMENT | Basic Materials | ₹41,451 cr | 43.3 | 29.4 | more expensive than peers | 5.6 | 13.6% | 1.01 |
+| JSL | Basic Materials | ₹58,554 cr | 17.6 | 29.4 | cheaper than peers | 2.8 | 16.9% | 0.36 |
+| JSWCEMENT | Basic Materials | ₹17,283 cr | 22.7 | 29.4 | cheaper than peers | 2.5 | 11.3% | 0.71 |
+| JSWSTEEL | Basic Materials | ₹321,913 cr | 11.3 | 29.4 | cheaper than peers | 2.8 | 31.9% | 0.62 |
+| JUBLINGREA | Basic Materials | ₹9,584 cr | 27.5 | 29.4 | in line with peers | 2.9 | 11.0% | 0.27 |
+| LINDEINDIA | Basic Materials | ₹56,224 cr | 113.8 | 29.4 | more expensive than peers | 12.8 | 11.8% | 0.23 |
+| LLOYDSME | Basic Materials | ₹85,952 cr | 16.4 | 29.4 | cheaper than peers | 5.3 | 40.4% | 1.23 |
+| NATIONALUM | Basic Materials | ₹55,604 cr | 7.8 | 29.4 | cheaper than peers | 2.2 | 32.0% | 0.00 |
+| NAVINFLUOR | Basic Materials | ₹55,361 cr | 59.6 | 29.4 | more expensive than peers | 12.4 | 22.6% | 0.28 |
+| NMDC | Basic Materials | ₹59,556 cr | 7.9 | 29.4 | cheaper than peers | 1.6 | 21.4% | 0.20 |
+| NSLNISP | Basic Materials | ₹11,133 cr | 42.7 | 29.4 | more expensive than peers | 0.8 | 2.0% | 0.36 |
+| NUVOCO | Basic Materials | ₹12,590 cr | 30.4 | 29.4 | in line with peers | 1.3 | 4.2% | 0.53 |
+| PARADEEP | Basic Materials | ₹14,308 cr | 16.8 | 29.4 | cheaper than peers | 2.0 | 12.5% | 1.38 |
+| PCBL | Basic Materials | ₹10,244 cr | 36.1 | 29.4 | more expensive than peers | 2.7 | 6.8% | 1.25 |
+| PIDILITIND | Basic Materials | ₹161,869 cr | 60.4 | 29.4 | more expensive than peers | 14.4 | 25.7% | 0.03 |
+| PIIND | Basic Materials | ₹24,977 cr | 28.4 | 29.4 | in line with peers | 2.2 | 7.9% | 0.03 |
+| PRIVISCL | Basic Materials | ₹14,475 cr | 38.8 | 29.4 | more expensive than peers | 9.2 | 25.9% | 0.62 |
+| RAMCOCEM | Basic Materials | ₹18,913 cr | 31.1 | 29.4 | in line with peers | 2.3 | 7.8% | 0.49 |
+| SAIL | Basic Materials | ₹66,088 cr | 11.8 | 29.4 | cheaper than peers | 1.1 | 9.3% | 0.50 |
+| SARDAEN | Basic Materials | ₹16,419 cr | 14.8 | 29.4 | cheaper than peers | 2.0 | 14.9% | 0.30 |
+| SHREECEM | Basic Materials | ₹89,444 cr | 56.5 | 29.4 | more expensive than peers | 3.7 | 6.9% | 0.09 |
+| SHYAMMETL | Basic Materials | ₹37,980 cr | 28.0 | 29.4 | in line with peers | 3.0 | 10.9% | 0.10 |
+| SOLARINDS | Basic Materials | ₹185,957 cr | 81.4 | 29.4 | more expensive than peers | 24.2 | 35.1% | 0.22 |
+| SUMICHEM | Basic Materials | ₹17,385 cr | 31.1 | 29.4 | in line with peers | 4.7 | 16.2% | 0.02 |
+| TATACHEM | Basic Materials | ₹16,729 cr | – | 29.4 | n/a | 0.8 | -9.4% | 0.34 |
+| TATASTEEL | Basic Materials | ₹200,797 cr | 17.3 | 29.4 | cheaper than peers | 1.9 | 11.7% | 0.97 |
+| ULTRACEMCO | Basic Materials | ₹359,435 cr | 41.3 | 29.4 | more expensive than peers | 4.9 | 11.5% | 0.38 |
+| UPL | Basic Materials | ₹47,923 cr | 25.3 | 29.4 | in line with peers | 1.4 | 5.5% | 0.83 |
+| USHAMART | Basic Materials | ₹13,765 cr | 25.8 | 29.4 | in line with peers | 4.2 | 16.7% | 0.08 |
+| VAML | Basic Materials | ₹153,219 cr | 22.4 | 29.4 | cheaper than peers | 6.7 | – | 1.05 |
+| VEDL | Basic Materials | ₹93,422 cr | 8.4 | 29.4 | cheaper than peers | 7.3 | 48.2% | 1.34 |
+| VISL | Basic Materials | ₹9,495 cr | – | 29.4 | n/a | 1.6 | – | 0.78 |
+| VOGL | Basic Materials | ₹11,443 cr | 16.9 | 29.4 | cheaper than peers | 0.6 | – | 0.15 |
+| WELCORP | Basic Materials | ₹62,917 cr | 26.6 | 29.4 | in line with peers | 5.9 | 24.5% | 0.10 |
+| AFFLE | Communication Services | ₹23,240 cr | 46.2 | 38.1 | more expensive than peers | 5.4 | 13.3% | 0.00 |
+| BHARTIARTL | Communication Services | ₹1,281,520 cr | 40.4 | 38.1 | in line with peers | 8.1 | 21.4% | 1.00 |
+| BHARTIHEXA | Communication Services | ₹76,465 cr | 39.0 | 38.1 | in line with peers | 10.5 | 29.0% | 0.82 |
+| IDEA | Communication Services | ₹128,928 cr | 3.5 | 38.1 | cheaper than peers | – | – | – |
+| INDUSTOWER | Communication Services | ₹99,584 cr | 14.0 | 38.1 | cheaper than peers | 2.5 | 18.8% | 0.56 |
+| NAUKRI | Communication Services | ₹76,737 cr | 43.6 | 38.1 | in line with peers | 1.7 | 4.4% | 0.00 |
+| PFOCUS | Communication Services | ₹18,806 cr | 105.0 | 38.1 | more expensive than peers | 8.5 | 8.5% | 2.31 |
+| PVRINOX | Communication Services | ₹16,023 cr | 38.1 | 38.1 | in line with peers | 2.2 | 6.0% | 0.85 |
+| RAILTEL | Communication Services | ₹7,715 cr | 22.8 | 38.1 | cheaper than peers | 3.3 | 15.1% | 0.03 |
+| SUNTV | Communication Services | ₹25,480 cr | 16.5 | 38.1 | cheaper than peers | 1.9 | 11.9% | 0.01 |
+| TATACOMM | Communication Services | ₹49,763 cr | 44.9 | 38.1 | in line with peers | 14.6 | 33.8% | 3.71 |
+| TTML | Communication Services | ₹6,287 cr | 21.0 | 38.1 | cheaper than peers | – | – | – |
+| ZEEL | Communication Services | ₹6,484 cr | 36.9 | 38.1 | in line with peers | 0.5 | 1.4% | 0.01 |
+| AMBER | Consumer Cyclical | ₹23,899 cr | 499.3 | 39.8 | more expensive than peers | 5.5 | 1.9% | 0.81 |
+| APOLLOTYRE | Consumer Cyclical | ₹26,151 cr | 15.0 | 39.8 | cheaper than peers | 1.5 | 10.5% | 0.31 |
+| ASAHIINDIA | Consumer Cyclical | ₹29,837 cr | 54.4 | 39.8 | more expensive than peers | 7.1 | 13.9% | 0.54 |
+| ATHERENERG | Consumer Cyclical | ₹78,583 cr | – | 39.8 | n/a | 19.4 | -6.7% | 0.22 |
+| BAJAJ-AUTO | Consumer Cyclical | ₹279,475 cr | 21.7 | 39.8 | cheaper than peers | 7.7 | 35.6% | 0.70 |
+| BALKRISIND | Consumer Cyclical | ₹44,739 cr | 31.4 | 39.8 | cheaper than peers | 3.8 | 12.9% | 0.52 |
+| BATAINDIA | Consumer Cyclical | ₹7,838 cr | 52.8 | 39.8 | more expensive than peers | 6.3 | 10.9% | 1.12 |
+| BELRISE | Consumer Cyclical | ₹23,340 cr | 39.5 | 39.8 | in line with peers | 3.3 | 8.9% | 0.20 |
+| BOSCHLTD | Consumer Cyclical | ₹157,540 cr | 56.4 | 39.8 | more expensive than peers | 20.5 | 23.3% | 0.03 |
+| CARTRADE | Consumer Cyclical | ₹12,202 cr | 54.6 | 39.8 | more expensive than peers | 4.6 | 9.7% | 0.05 |
+| CEATLTD | Consumer Cyclical | ₹14,362 cr | 27.9 | 39.8 | cheaper than peers | 2.9 | 10.8% | 0.82 |
+| CIEINDIA | Consumer Cyclical | ₹15,235 cr | 16.5 | 39.8 | cheaper than peers | 2.0 | – | 0.07 |
+| CRAFTSMAN | Consumer Cyclical | ₹32,348 cr | 57.7 | 39.8 | more expensive than peers | 5.9 | 12.3% | 0.71 |
+| CROMPTON | Consumer Cyclical | ₹12,464 cr | – | 39.8 | n/a | 4.1 | -4.4% | 0.06 |
+| DEVYANI | Consumer Cyclical | ₹15,253 cr | – | 39.8 | n/a | 9.5 | -0.1% | 1.82 |
+| EICHERMOT | Consumer Cyclical | ₹224,360 cr | 37.6 | 39.8 | in line with peers | 8.6 | 24.9% | 0.02 |
+| EIHOTEL | Consumer Cyclical | ₹22,451 cr | 29.1 | 39.8 | cheaper than peers | 4.1 | 14.7% | 0.05 |
+| ENDURANCE | Consumer Cyclical | ₹35,693 cr | 35.1 | 39.8 | in line with peers | 4.9 | 15.1% | 0.19 |
+| ETERNAL | Consumer Cyclical | ₹346,354 cr | 723.0 | 39.8 | more expensive than peers | 10.7 | 1.6% | 0.18 |
+| EXIDEIND | Consumer Cyclical | ₹32,466 cr | 31.0 | 39.8 | cheaper than peers | 2.3 | 7.3% | 0.12 |
+| FIRSTCRY | Consumer Cyclical | ₹8,483 cr | – | 39.8 | n/a | 1.7 | -2.7% | 0.33 |
+| FORCEMOT | Consumer Cyclical | ₹30,200 cr | 25.3 | 39.8 | cheaper than peers | 6.5 | 29.3% | – |
+| GABRIEL | Consumer Cyclical | ₹27,408 cr | 67.2 | 39.8 | more expensive than peers | 11.5 | 15.2% | 0.59 |
+| HEROMOTOCO | Consumer Cyclical | ₹107,287 cr | 17.9 | 39.8 | cheaper than peers | 4.6 | 26.9% | 0.06 |
+| HYUNDAI | Consumer Cyclical | ₹159,583 cr | 34.9 | 39.8 | in line with peers | 7.8 | 24.1% | 0.03 |
+| INDHOTEL | Consumer Cyclical | ₹128,379 cr | 58.1 | 39.8 | more expensive than peers | 9.4 | 16.5% | 0.22 |
+| INDIAMART | Consumer Cyclical | ₹9,298 cr | 18.6 | 39.8 | cheaper than peers | 4.0 | 22.5% | 0.01 |
+| IRCTC | Consumer Cyclical | ₹35,416 cr | 26.9 | 39.8 | cheaper than peers | 7.3 | 28.8% | 0.02 |
+| ITCHOTELS | Consumer Cyclical | ₹41,404 cr | 44.2 | 39.8 | in line with peers | 3.5 | 8.2% | 0.01 |
+| JBMA | Consumer Cyclical | ₹11,116 cr | 48.3 | 39.8 | more expensive than peers | 6.8 | 15.9% | 1.72 |
+| JKTYRE | Consumer Cyclical | ₹10,808 cr | 21.6 | 39.8 | cheaper than peers | 1.8 | 8.6% | 1.01 |
+| JUBLFOOD | Consumer Cyclical | ₹27,609 cr | 74.3 | 39.8 | more expensive than peers | 11.1 | 15.9% | 1.88 |
+| KALYANKJIL | Consumer Cyclical | ₹71,260 cr | 44.5 | 39.8 | in line with peers | 10.7 | 26.7% | 0.92 |
+| KPRMILL | Consumer Cyclical | ₹41,695 cr | 40.0 | 39.8 | in line with peers | 6.7 | 18.0% | 0.05 |
+| LEMONTREE | Consumer Cyclical | ₹9,931 cr | 38.6 | 39.8 | in line with peers | 6.6 | 16.3% | 0.83 |
+| M&M | Consumer Cyclical | ₹407,178 cr | 20.1 | 39.8 | cheaper than peers | 3.9 | 20.1% | 1.33 |
+| MARUTI | Consumer Cyclical | ₹427,273 cr | 31.8 | 39.8 | cheaper than peers | 3.9 | 12.9% | 0.00 |
+| MEESHO | Consumer Cyclical | ₹122,648 cr | – | 39.8 | n/a | 29.8 | -36.5% | 0.01 |
+| MINDACORP | Consumer Cyclical | ₹17,307 cr | 30.3 | 39.8 | cheaper than peers | 5.6 | 20.0% | 0.55 |
+| MOTHERSON | Consumer Cyclical | ₹177,744 cr | 37.3 | 39.8 | in line with peers | 3.9 | 11.2% | 0.48 |
+| MRF | Consumer Cyclical | ₹54,891 cr | 24.1 | 39.8 | cheaper than peers | 2.5 | 11.1% | 0.19 |
+| MSUMI | Consumer Cyclical | ₹27,283 cr | 39.6 | 39.8 | in line with peers | 12.6 | 34.4% | 0.14 |
+| NYKAA | Consumer Cyclical | ₹104,585 cr | 325.9 | 39.8 | more expensive than peers | 63.5 | 20.8% | 0.89 |
+| OLAELEC | Consumer Cyclical | ₹13,811 cr | – | 39.8 | n/a | 3.9 | -43.4% | 0.59 |
+| PAGEIND | Consumer Cyclical | ₹35,469 cr | 46.4 | 39.8 | in line with peers | 23.5 | 52.4% | 0.26 |
+| SANSERA | Consumer Cyclical | ₹31,713 cr | 81.5 | 39.8 | more expensive than peers | 10.2 | – | 0.19 |
+| SCHAEFFLER | Consumer Cyclical | ₹57,839 cr | 41.5 | 39.8 | in line with peers | 9.4 | – | 0.01 |
+| SHRIPISTON | Consumer Cyclical | ₹19,845 cr | 32.6 | 39.8 | in line with peers | 4.6 | 16.9% | 0.31 |
+| SONACOMS | Consumer Cyclical | ₹60,646 cr | 80.8 | 39.8 | more expensive than peers | 9.4 | 11.9% | 0.10 |
+| SWIGGY | Consumer Cyclical | ₹47,673 cr | – | 39.8 | n/a | 2.9 | -26.7% | 0.15 |
+| TBOTEK | Consumer Cyclical | ₹16,440 cr | 60.8 | 39.8 | more expensive than peers | 9.5 | 17.5% | 0.39 |
+| TENNIND | Consumer Cyclical | ₹18,162 cr | 29.1 | 39.8 | cheaper than peers | 11.8 | 50.7% | 0.03 |
+| THANGAMAYL | Consumer Cyclical | ₹11,746 cr | 30.0 | 39.8 | cheaper than peers | 7.8 | 29.3% | 0.99 |
+| TITAN | Consumer Cyclical | ₹409,264 cr | 58.2 | 39.8 | more expensive than peers | 22.4 | 45.3% | 2.19 |
+| TMCV | Consumer Cyclical | ₹152,083 cr | 24.6 | 39.8 | cheaper than peers | 10.0 | – | 0.25 |
+| TMPV | Consumer Cyclical | ₹95,796 cr | – | 39.8 | n/a | 0.9 | -1.9% | 0.78 |
+| TRENT | Consumer Cyclical | ₹183,699 cr | 96.9 | 39.8 | more expensive than peers | 23.6 | 27.1% | 0.29 |
+| TRIDENT | Consumer Cyclical | ₹12,316 cr | 25.7 | 39.8 | cheaper than peers | 2.6 | 10.1% | 0.29 |
+| TVSMOTOR | Consumer Cyclical | ₹208,507 cr | 54.5 | 39.8 | more expensive than peers | 18.4 | 37.2% | 3.21 |
+| UNOMINDA | Consumer Cyclical | ₹82,578 cr | 62.7 | 39.8 | more expensive than peers | 11.1 | 19.4% | 0.37 |
+| VMM | Consumer Cyclical | ₹42,557 cr | 47.8 | 39.8 | more expensive than peers | 5.3 | 12.1% | 0.27 |
+| VOLTAS | Consumer Cyclical | ₹40,179 cr | 85.9 | 39.8 | more expensive than peers | 6.0 | 7.0% | 0.23 |
+| VTL | Consumer Cyclical | ₹15,377 cr | 14.9 | 39.8 | cheaper than peers | 1.4 | 9.7% | 0.16 |
+| WELSPUNLIV | Consumer Cyclical | ₹27,401 cr | 63.3 | 39.8 | more expensive than peers | 5.4 | 8.8% | 0.47 |
+| WHIRLPOOL | Consumer Cyclical | ₹10,254 cr | 43.7 | 39.8 | in line with peers | 2.4 | 5.6% | 0.08 |
+| ZFCVINDIA | Consumer Cyclical | ₹24,055 cr | 46.4 | 39.8 | in line with peers | 6.2 | 14.2% | 0.01 |
+| ABDL | Consumer Defensive | ₹25,121 cr | 111.0 | 47.5 | more expensive than peers | 15.3 | 13.3% | 0.84 |
+| AVANTIFEED | Consumer Defensive | ₹9,489 cr | 20.2 | 47.5 | cheaper than peers | 2.9 | 13.7% | 0.00 |
+| AWL | Consumer Defensive | ₹21,230 cr | 18.4 | 47.5 | cheaper than peers | 2.0 | 11.1% | 0.27 |
+| BALRAMCHIN | Consumer Defensive | ₹14,271 cr | 33.1 | 47.5 | cheaper than peers | 3.0 | 9.7% | 0.33 |
+| BRITANNIA | Consumer Defensive | ₹116,474 cr | 44.6 | 47.5 | in line with peers | 27.4 | 66.7% | 0.61 |
+| CCL | Consumer Defensive | ₹12,835 cr | 27.3 | 47.5 | cheaper than peers | 4.8 | 19.4% | 0.46 |
+| COLPAL | Consumer Defensive | ₹47,325 cr | 34.8 | 47.5 | cheaper than peers | 29.3 | 85.1% | 0.03 |
+| CUPID | Consumer Defensive | ₹57,706 cr | 343.3 | 47.5 | more expensive than peers | 102.5 | 35.9% | 0.20 |
+| DABUR | Consumer Defensive | ₹72,116 cr | 35.7 | 47.5 | cheaper than peers | 6.3 | 17.2% | 0.12 |
+| DMART | Consumer Defensive | ₹233,079 cr | 74.5 | 47.5 | more expensive than peers | 8.9 | 12.7% | 0.16 |
+| EMAMILTD | Consumer Defensive | ₹18,237 cr | 24.9 | 47.5 | cheaper than peers | 6.3 | 25.5% | 0.08 |
+| GILLETTE | Consumer Defensive | ₹24,116 cr | 35.0 | 47.5 | cheaper than peers | 22.5 | 61.1% | 0.00 |
+| GODFRYPHLP | Consumer Defensive | ₹27,430 cr | 21.9 | 47.5 | cheaper than peers | 4.5 | 21.0% | 0.04 |
+| GODREJCP | Consumer Defensive | ₹94,517 cr | 46.9 | 47.5 | in line with peers | 7.5 | 16.0% | 0.40 |
+| HINDUNILVR | Consumer Defensive | ₹509,250 cr | 48.1 | 47.5 | in line with peers | 10.4 | 21.6% | 0.03 |
+| HONASA | Consumer Defensive | ₹17,880 cr | 64.3 | 47.5 | more expensive than peers | 12.0 | 20.6% | 0.09 |
+| ITC | Consumer Defensive | ₹374,728 cr | 19.8 | 47.5 | cheaper than peers | 5.3 | 26.8% | 0.01 |
+| LTFOODS | Consumer Defensive | ₹14,013 cr | 21.5 | 47.5 | cheaper than peers | 2.9 | 14.4% | 0.37 |
+| MARICO | Consumer Defensive | ₹121,926 cr | 60.4 | 47.5 | more expensive than peers | 25.7 | 44.9% | 0.24 |
+| NESTLEIND | Consumer Defensive | ₹248,753 cr | 61.0 | 47.5 | more expensive than peers | 43.0 | 79.9% | 0.08 |
+| PATANJALI | Consumer Defensive | ₹43,318 cr | 23.1 | 47.5 | cheaper than peers | 3.2 | 14.7% | 0.22 |
+| PWL | Consumer Defensive | ₹40,256 cr | 477.0 | 47.5 | more expensive than peers | 8.8 | 2.9% | 0.21 |
+| RADICO | Consumer Defensive | ₹61,434 cr | 77.2 | 47.5 | more expensive than peers | 16.7 | 24.0% | 0.11 |
+| TATACONSUM | Consumer Defensive | ₹111,422 cr | 65.6 | 47.5 | more expensive than peers | 5.0 | 7.6% | 0.11 |
+| UBL | Consumer Defensive | ₹33,622 cr | 69.4 | 47.5 | more expensive than peers | 7.4 | 10.9% | 0.25 |
+| UNITDSPR | Consumer Defensive | ₹102,958 cr | 61.2 | 47.5 | more expensive than peers | 11.4 | 19.2% | 0.05 |
+| VBL | Consumer Defensive | ₹144,503 cr | 153.1 | 47.5 | more expensive than peers | 6.6 | – | 0.16 |
+| ZYDUSWELL | Consumer Defensive | ₹14,452 cr | 58.7 | 47.5 | more expensive than peers | 2.5 | 4.2% | 0.54 |
+| ADANIENT | Energy | ₹352,103 cr | 55.4 | 10.8 | more expensive than peers | 3.6 | 6.4% | 1.14 |
+| AEGISLOG | Energy | ₹52,141 cr | 34.6 | 10.8 | more expensive than peers | 7.2 | 17.3% | 0.51 |
+| AEGISVOPAK | Energy | ₹33,378 cr | 117.7 | 10.8 | more expensive than peers | 7.5 | 7.0% | 0.90 |
+| BPCL | Energy | ₹126,099 cr | 7.9 | 10.8 | cheaper than peers | 1.2 | 16.2% | 0.62 |
+| CASTROLIND | Energy | ₹18,803 cr | 18.6 | 10.8 | more expensive than peers | 9.9 | – | 0.03 |
+| CHENNPETRO | Energy | ₹19,059 cr | 3.3 | 10.8 | cheaper than peers | 1.4 | 50.9% | 0.16 |
+| COALINDIA | Energy | ₹240,655 cr | 7.2 | 10.8 | cheaper than peers | 1.9 | 28.3% | 0.12 |
+| GMDCLTD | Energy | ₹14,571 cr | 22.0 | 10.8 | more expensive than peers | 2.1 | 9.6% | 0.05 |
+| HINDPETRO | Energy | ₹79,570 cr | 55.4 | 10.8 | more expensive than peers | 1.5 | 2.6% | 1.40 |
+| IOC | Energy | ₹195,501 cr | 4.1 | 10.8 | cheaper than peers | 0.8 | 22.6% | 0.58 |
+| MRPL | Energy | ₹28,525 cr | 6.5 | 10.8 | cheaper than peers | 1.7 | 29.1% | 0.60 |
+| OIL | Energy | ₹71,197 cr | 7.8 | 10.8 | cheaper than peers | 1.1 | 15.8% | 0.59 |
+| ONGC | Energy | ₹281,094 cr | 5.7 | 10.8 | cheaper than peers | 0.7 | 12.1% | 0.42 |
+| PETRONET | Energy | ₹50,063 cr | 10.8 | 10.8 | in line with peers | 2.1 | 20.4% | 0.09 |
+| RELIANCE | Energy | ₹1,807,532 cr | 22.0 | 10.8 | more expensive than peers | 1.9 | 8.8% | 0.44 |
+| 360ONE | Financial Services | ₹52,082 cr | 40.7 | 18.7 | more expensive than peers | 4.7 | 12.7% | 1.67 |
+| AADHARHFC | Financial Services | ₹18,571 cr | 15.9 | 18.7 | in line with peers | 2.3 | 15.7% | 2.49 |
+| AAVAS | Financial Services | ₹8,531 cr | 12.3 | 18.7 | cheaper than peers | 1.6 | 14.0% | 3.05 |
+| ABCAPITAL | Financial Services | ₹112,723 cr | 24.7 | 18.7 | more expensive than peers | 2.6 | 11.4% | 4.24 |
+| ABSLAMC | Financial Services | ₹26,260 cr | 26.6 | 18.7 | more expensive than peers | 6.8 | 26.5% | 0.02 |
+| AIIL | Financial Services | ₹46,389 cr | 26.4 | 18.7 | more expensive than peers | 2.5 | 10.0% | 0.18 |
+| ANANDRATHI | Financial Services | ₹40,265 cr | 89.4 | 18.7 | more expensive than peers | 31.2 | 43.0% | 0.05 |
+| ANGELONE | Financial Services | ₹36,019 cr | 31.8 | 18.7 | more expensive than peers | 5.4 | 18.4% | 1.14 |
+| APTUS | Financial Services | ₹9,118 cr | 8.9 | 18.7 | cheaper than peers | 1.7 | 20.3% | 1.54 |
+| AUBANK | Financial Services | ₹71,869 cr | 23.0 | 18.7 | more expensive than peers | 3.3 | 15.7% | – |
+| AXISBANK | Financial Services | ₹438,521 cr | 14.7 | 18.7 | cheaper than peers | 1.9 | 13.9% | – |
+| BAJAJFINSV | Financial Services | ₹290,925 cr | 28.6 | 18.7 | more expensive than peers | 3.5 | 15.2% | 2.82 |
+| BAJAJHFL | Financial Services | ₹66,207 cr | 23.7 | 18.7 | more expensive than peers | 2.8 | 12.4% | 4.92 |
+| BAJAJHLDNG | Financial Services | ₹134,175 cr | 14.4 | 18.7 | cheaper than peers | 1.8 | 11.6% | – |
+| BAJFINANCE | Financial Services | ₹691,545 cr | 31.4 | 18.7 | more expensive than peers | 5.5 | 19.0% | 3.42 |
+| BANDHANBNK | Financial Services | ₹26,020 cr | 14.0 | 18.7 | cheaper than peers | 1.0 | 7.3% | – |
+| BANKBARODA | Financial Services | ₹143,169 cr | 7.2 | 18.7 | cheaper than peers | 0.8 | 11.9% | – |
+| BANKINDIA | Financial Services | ₹73,289 cr | 5.9 | 18.7 | cheaper than peers | 0.8 | 14.1% | – |
+| BSE | Financial Services | ₹165,644 cr | 54.5 | 18.7 | more expensive than peers | 18.2 | 38.7% | 0.00 |
+| CANBK | Financial Services | ₹116,449 cr | 5.7 | 18.7 | cheaper than peers | 0.9 | 15.1% | – |
+| CANFINHOME | Financial Services | ₹10,433 cr | 9.0 | 18.7 | cheaper than peers | 1.6 | 19.4% | 6.09 |
+| CANHLIFE | Financial Services | ₹12,364 cr | 92.7 | 18.7 | more expensive than peers | 7.6 | 8.4% | 0.15 |
+| CDSL | Financial Services | ₹29,893 cr | 59.2 | 18.7 | more expensive than peers | 15.1 | 26.4% | 0.00 |
+| CENTRALBK | Financial Services | ₹29,381 cr | 6.1 | 18.7 | cheaper than peers | 0.7 | 12.0% | – |
+| CGCL | Financial Services | ₹20,736 cr | 15.9 | 18.7 | in line with peers | 2.6 | 17.9% | 3.83 |
+| CHOICEIN | Financial Services | ₹17,231 cr | 64.9 | 18.7 | more expensive than peers | 9.2 | 15.8% | 0.62 |
+| CHOLAFIN | Financial Services | ₹152,253 cr | 24.9 | 18.7 | more expensive than peers | 4.4 | 20.6% | 6.72 |
+| CHOLAHLDNG | Financial Services | ₹26,056 cr | 9.4 | 18.7 | cheaper than peers | 1.5 | 18.8% | 6.10 |
+| CREDITACC | Financial Services | ₹15,384 cr | 9.7 | 18.7 | cheaper than peers | 1.7 | 19.7% | 2.83 |
+| CRISIL | Financial Services | ₹29,014 cr | 32.4 | 18.7 | more expensive than peers | 8.9 | – | 0.10 |
+| CUB | Financial Services | ₹22,332 cr | 14.2 | 18.7 | cheaper than peers | 2.0 | 14.1% | – |
+| FEDERALBNK | Financial Services | ₹86,234 cr | 17.0 | 18.7 | in line with peers | 2.0 | 13.3% | – |
+| FIVESTAR | Financial Services | ₹11,099 cr | 10.2 | 18.7 | cheaper than peers | 1.4 | 15.2% | 1.01 |
+| GICRE | Financial Services | ₹59,386 cr | 6.7 | 18.7 | cheaper than peers | 0.6 | 9.4% | – |
+| GROWW | Financial Services | ₹142,585 cr | 53.6 | 18.7 | more expensive than peers | 12.3 | 28.3% | 0.01 |
+| HDBFS | Financial Services | ₹42,699 cr | 14.5 | 18.7 | cheaper than peers | 1.9 | 14.3% | 4.71 |
+| HDFCAMC | Financial Services | ₹112,323 cr | 37.8 | 18.7 | more expensive than peers | 13.0 | 36.4% | – |
+| HDFCBANK | Financial Services | ₹1,330,488 cr | 18.8 | 18.7 | in line with peers | 2.2 | 11.0% | – |
+| HDFCLIFE | Financial Services | ₹124,770 cr | 62.1 | 18.7 | more expensive than peers | 6.6 | 11.3% | 0.16 |
+| HOMEFIRST | Financial Services | ₹10,097 cr | 16.7 | 18.7 | in line with peers | 2.2 | 14.3% | 2.63 |
+| HUDCO | Financial Services | ₹30,279 cr | 6.8 | 18.7 | cheaper than peers | 1.3 | 21.7% | 7.21 |
+| ICICIAMC | Financial Services | ₹141,887 cr | 39.7 | 18.7 | more expensive than peers | 26.6 | 76.2% | – |
+| ICICIBANK | Financial Services | ₹1,180,677 cr | 20.6 | 18.7 | in line with peers | 3.0 | 16.5% | – |
+| ICICIGI | Financial Services | ₹84,946 cr | 33.4 | 18.7 | more expensive than peers | 4.1 | 13.6% | 0.00 |
+| ICICILIFE | Financial Services | ₹69,441 cr | 39.5 | 18.7 | more expensive than peers | 5.1 | 12.6% | 0.19 |
+| IDBI | Financial Services | ₹80,976 cr | 9.7 | 18.7 | cheaper than peers | 1.1 | 11.8% | – |
+| IDFCFIRSTB | Financial Services | ₹73,715 cr | 24.8 | 18.7 | more expensive than peers | 1.5 | 6.3% | – |
+| IEX | Financial Services | ₹9,668 cr | 18.5 | 18.7 | in line with peers | 6.6 | 38.6% | 0.01 |
+| IFCI | Financial Services | ₹15,040 cr | 83.3 | 18.7 | more expensive than peers | 1.3 | 2.4% | 0.15 |
+| IIFL | Financial Services | ₹23,483 cr | 9.4 | 18.7 | cheaper than peers | 1.5 | 16.6% | 4.90 |
+| INDIANB | Financial Services | ₹121,981 cr | 9.2 | 18.7 | cheaper than peers | 1.4 | 16.1% | – |
+| INDUSINDBK | Financial Services | ₹72,149 cr | 24.1 | 18.7 | more expensive than peers | 1.1 | 4.5% | – |
+| IOB | Financial Services | ₹57,828 cr | 8.8 | 18.7 | cheaper than peers | 1.4 | 17.9% | – |
+| IREDA | Financial Services | ₹34,101 cr | 17.3 | 18.7 | in line with peers | 2.4 | 14.4% | 5.65 |
+| IRFC | Financial Services | ₹103,960 cr | 14.1 | 18.7 | cheaper than peers | 1.7 | 12.6% | 7.15 |
+| J&KBANK | Financial Services | ₹16,037 cr | 6.8 | 18.7 | cheaper than peers | 0.9 | 14.5% | – |
+| JIOFIN | Financial Services | ₹149,467 cr | 82.9 | 18.7 | more expensive than peers | 1.1 | 1.3% | 0.32 |
+| JMFINANCIL | Financial Services | ₹10,530 cr | 10.4 | 18.7 | cheaper than peers | 1.0 | 9.6% | 0.99 |
+| KARURVYSYA | Financial Services | ₹32,093 cr | 10.9 | 18.7 | cheaper than peers | 2.1 | 21.0% | – |
+| KOTAKBANK | Financial Services | ₹514,707 cr | 24.0 | 18.7 | more expensive than peers | 2.6 | 11.8% | – |
+| LICHSGFIN | Financial Services | ₹32,687 cr | 5.5 | 18.7 | cheaper than peers | 0.7 | 14.3% | 6.27 |
+| LICI | Financial Services | ₹511,060 cr | 8.3 | 18.7 | cheaper than peers | 3.0 | 40.6% | – |
+| LTF | Financial Services | ₹66,927 cr | 19.6 | 18.7 | in line with peers | 2.3 | 12.3% | 4.23 |
+| M&MFIN | Financial Services | ₹38,583 cr | 10.7 | 18.7 | cheaper than peers | 1.4 | 13.8% | 4.90 |
+| MAHABANK | Financial Services | ₹75,123 cr | 9.4 | 18.7 | cheaper than peers | 2.0 | 23.3% | – |
+| MANAPPURAM | Financial Services | ₹24,892 cr | 12.7 | 18.7 | cheaper than peers | 1.4 | 12.9% | 3.82 |
+| MCX | Financial Services | ₹103,587 cr | 70.2 | 18.7 | more expensive than peers | 20.8 | 44.4% | 0.00 |
+| MFSL | Financial Services | ₹47,343 cr | 255.5 | 18.7 | more expensive than peers | 8.2 | 3.4% | 0.36 |
+| MOTILALOFS | Financial Services | ₹75,252 cr | 28.4 | 18.7 | more expensive than peers | 4.8 | 18.9% | 1.72 |
+| MUTHOOTFIN | Financial Services | ₹101,359 cr | 8.3 | 18.7 | cheaper than peers | 2.3 | 31.6% | 4.01 |
+| NAM-INDIA | Financial Services | ₹61,458 cr | 38.6 | 18.7 | more expensive than peers | 12.9 | 35.3% | 0.02 |
+| NIACL | Financial Services | ₹24,135 cr | – | 18.7 | n/a | 0.6 | -1.2% | – |
+| NUVAMA | Financial Services | ₹34,217 cr | 30.5 | 18.7 | more expensive than peers | 7.5 | 27.1% | 2.92 |
+| PFC | Financial Services | ₹106,428 cr | 4.0 | 18.7 | cheaper than peers | 0.7 | 18.7% | 5.31 |
+| PIRAMALFIN | Financial Services | ₹44,611 cr | 23.1 | 18.7 | more expensive than peers | 1.4 | 6.5% | 2.75 |
+| PNB | Financial Services | ₹167,452 cr | 7.3 | 18.7 | cheaper than peers | 1.0 | 15.1% | – |
+| PNBHOUSING | Financial Services | ₹29,516 cr | 12.4 | 18.7 | cheaper than peers | 1.5 | 12.3% | 3.07 |
+| POLICYBZR | Financial Services | ₹55,975 cr | 66.6 | 18.7 | more expensive than peers | 7.2 | 11.1% | 0.05 |
+| POONAWALLA | Financial Services | ₹43,960 cr | 39.0 | 18.7 | more expensive than peers | 3.2 | 9.2% | 4.31 |
+| RBLBANK | Financial Services | ₹60,577 cr | 28.2 | 18.7 | more expensive than peers | 1.4 | 4.0% | – |
+| RECLTD | Financial Services | ₹77,891 cr | 5.2 | 18.7 | cheaper than peers | 0.8 | 16.9% | 5.65 |
+| SAMMAANCAP | Financial Services | ₹14,731 cr | – | 18.7 | n/a | 0.7 | -34.6% | 2.55 |
+| SBICARD | Financial Services | ₹53,487 cr | 20.5 | 18.7 | in line with peers | 3.1 | 16.3% | 2.79 |
+| SBILIFE | Financial Services | ₹184,756 cr | 69.6 | 18.7 | more expensive than peers | 9.0 | 13.7% | – |
+| SBIN | Financial Services | ₹1,030,137 cr | 11.4 | 18.7 | cheaper than peers | 1.5 | 14.7% | – |
+| SHRIRAMFIN | Financial Services | ₹215,630 cr | 15.3 | 18.7 | in line with peers | 1.9 | 14.8% | 1.46 |
+| STARHEALTH | Financial Services | ₹33,660 cr | 31.3 | 18.7 | more expensive than peers | 3.2 | 9.5% | 0.01 |
+| SUNDARMFIN | Financial Services | ₹45,460 cr | 20.2 | 18.7 | in line with peers | 2.8 | 14.4% | 4.14 |
+| TATACAP | Financial Services | ₹144,274 cr | 24.2 | 18.7 | more expensive than peers | 3.0 | 14.1% | 5.18 |
+| TATAINVEST | Financial Services | ₹31,045 cr | 77.9 | 18.7 | more expensive than peers | 1.0 | 1.3% | 0.00 |
+| UCOBANK | Financial Services | ₹30,371 cr | 10.2 | 18.7 | cheaper than peers | 0.9 | 8.9% | – |
+| UNIONBANK | Financial Services | ₹158,359 cr | 7.1 | 18.7 | cheaper than peers | 1.1 | 16.3% | – |
+| UTIAMC | Financial Services | ₹10,838 cr | 22.6 | 18.7 | more expensive than peers | 2.5 | 11.0% | 0.03 |
+| YESBANK | Financial Services | ₹54,621 cr | 13.2 | 18.7 | cheaper than peers | 1.0 | 8.2% | – |
+| ABBOTINDIA | Healthcare | ₹60,497 cr | 36.8 | 50.2 | cheaper than peers | 14.2 | 39.9% | 0.04 |
+| AJANTPHARM | Healthcare | ₹41,873 cr | 33.6 | 50.2 | cheaper than peers | 8.6 | 27.5% | 0.03 |
+| ALKEM | Healthcare | ₹61,839 cr | 30.1 | 50.2 | cheaper than peers | 4.2 | 14.2% | 0.15 |
+| ANTHEM | Healthcare | ₹57,542 cr | 94.4 | 50.2 | more expensive than peers | 17.5 | 20.4% | 0.01 |
+| APOLLOHOSP | Healthcare | ₹134,928 cr | 59.9 | 50.2 | in line with peers | 12.7 | 22.5% | 0.73 |
+| ASTERDM | Healthcare | ₹67,299 cr | 98.3 | 50.2 | more expensive than peers | 8.1 | 8.1% | 0.64 |
+| AUROPHARMA | Healthcare | ₹108,079 cr | 27.2 | 50.2 | cheaper than peers | 2.7 | 10.7% | 0.22 |
+| BIOCON | Healthcare | ₹62,038 cr | 127.1 | 50.2 | more expensive than peers | 1.8 | 1.0% | 0.42 |
+| CAPLIPOINT | Healthcare | ₹15,473 cr | 22.5 | 50.2 | cheaper than peers | 4.0 | 19.6% | 0.00 |
+| CIPLA | Healthcare | ₹118,275 cr | 40.8 | 50.2 | in line with peers | 3.3 | 8.3% | 0.02 |
+| COHANCE | Healthcare | ₹19,914 cr | 437.4 | 50.2 | more expensive than peers | 5.1 | -0.1% | 0.11 |
+| CONCORDBIO | Healthcare | ₹11,974 cr | 43.3 | 50.2 | in line with peers | 5.9 | 14.3% | 0.00 |
+| DIVISLAB | Healthcare | ₹336,641 cr | 100.1 | 50.2 | more expensive than peers | 18.7 | 20.1% | 0.00 |
+| DRREDDY | Healthcare | ₹117,131 cr | 41.8 | 50.2 | in line with peers | 3.0 | 7.3% | 0.19 |
+| EMCURE | Healthcare | ₹42,186 cr | 38.6 | 50.2 | cheaper than peers | 7.9 | 21.4% | 0.33 |
+| FORTIS | Healthcare | ₹65,889 cr | 63.4 | 50.2 | more expensive than peers | 6.3 | 10.4% | 0.29 |
+| GLAND | Healthcare | ₹57,290 cr | 46.3 | 50.2 | in line with peers | 5.4 | 12.2% | 0.02 |
+| GLAXO | Healthcare | ₹50,485 cr | 44.0 | 50.2 | in line with peers | 26.8 | 63.9% | 0.02 |
+| GLENMARK | Healthcare | ₹82,748 cr | 57.0 | 50.2 | in line with peers | 7.4 | 14.0% | 0.13 |
+| GRANULES | Healthcare | ₹22,609 cr | 29.0 | 50.2 | cheaper than peers | 3.2 | 13.5% | 0.17 |
+| IKS | Healthcare | ₹27,351 cr | 34.8 | 50.2 | cheaper than peers | 8.2 | 28.2% | 1.75 |
+| IPCALAB | Healthcare | ₹46,382 cr | 33.1 | 50.2 | cheaper than peers | 5.2 | 15.6% | 0.07 |
+| KIMS | Healthcare | ₹32,836 cr | 149.8 | 50.2 | more expensive than peers | 8.3 | 5.8% | 0.83 |
+| LALPATHLAB | Healthcare | ₹33,323 cr | 57.2 | 50.2 | in line with peers | 12.1 | 22.6% | 0.08 |
+| LAURUSLABS | Healthcare | ₹137,942 cr | 103.0 | 50.2 | more expensive than peers | 22.8 | 24.0% | 0.42 |
+| LENSKART | Healthcare | ₹123,422 cr | 158.0 | 50.2 | more expensive than peers | 13.2 | 10.0% | 0.37 |
+| LUPIN | Healthcare | ₹96,754 cr | 18.5 | 50.2 | cheaper than peers | 4.0 | 23.9% | 0.26 |
+| MANKIND | Healthcare | ₹112,978 cr | 50.4 | 50.2 | in line with peers | 6.4 | 13.6% | 0.30 |
+| MAXHEALTH | Healthcare | ₹108,082 cr | 78.6 | 50.2 | more expensive than peers | 9.5 | 12.8% | 0.33 |
+| MEDANTA | Healthcare | ₹39,508 cr | 63.9 | 50.2 | more expensive than peers | 9.1 | 15.2% | 0.31 |
+| NATCOPHARM | Healthcare | ₹15,920 cr | 17.7 | 50.2 | cheaper than peers | 1.5 | 9.0% | 0.11 |
+| NEULANDLAB | Healthcare | ₹27,867 cr | 61.6 | 50.2 | more expensive than peers | 13.7 | 24.8% | 0.17 |
+| NH | Healthcare | ₹41,666 cr | 48.2 | 50.2 | in line with peers | 8.3 | 19.1% | 1.21 |
+| ONESOURCE | Healthcare | ₹16,728 cr | – | 50.2 | n/a | 2.8 | -0.0% | 0.30 |
+| POLYMED | Healthcare | ₹15,861 cr | 50.0 | 50.2 | in line with peers | 4.9 | 10.1% | 0.12 |
+| PPLPHARMA | Healthcare | ₹33,490 cr | – | 50.2 | n/a | 4.3 | -2.6% | 0.72 |
+| RAINBOW | Healthcare | ₹13,575 cr | 46.6 | 50.2 | in line with peers | 7.9 | 18.3% | 0.56 |
+| RUBICON | Healthcare | ₹31,871 cr | 97.8 | 50.2 | more expensive than peers | 22.5 | 31.3% | 0.35 |
+| SAGILITY | Healthcare | ₹20,593 cr | 20.0 | 50.2 | cheaper than peers | 2.0 | 10.7% | 0.09 |
+| SAILIFE | Healthcare | ₹39,426 cr | 105.6 | 50.2 | more expensive than peers | 14.7 | 15.2% | 0.23 |
+| SUNPHARMA | Healthcare | ₹455,994 cr | 41.6 | 50.2 | in line with peers | 5.1 | 13.1% | 0.04 |
+| SYNGENE | Healthcare | ₹18,164 cr | 97.8 | 50.2 | more expensive than peers | 3.7 | 3.9% | 0.10 |
+| TORNTPHARM | Healthcare | ₹192,732 cr | 87.4 | 50.2 | more expensive than peers | 10.5 | 15.7% | 0.77 |
+| VIJAYA | Healthcare | ₹16,465 cr | 80.9 | 50.2 | more expensive than peers | 15.6 | 21.2% | 0.48 |
+| WOCKPHARMA | Healthcare | ₹38,699 cr | 94.4 | 50.2 | more expensive than peers | 7.5 | 7.8% | 0.41 |
+| ZYDUSLIFE | Healthcare | ₹120,279 cr | 28.8 | 50.2 | cheaper than peers | 4.3 | 14.7% | 0.46 |
+| ABB | Industrials | ₹157,639 cr | 100.3 | 41.0 | more expensive than peers | 16.9 | – | 0.02 |
+| ACE | Industrials | ₹15,739 cr | 30.8 | 41.0 | cheaper than peers | 6.9 | 25.2% | 0.07 |
+| ADANIPORTS | Industrials | ₹442,798 cr | 32.1 | 41.0 | cheaper than peers | 4.3 | 15.6% | 0.63 |
+| AFCONS | Industrials | ₹8,291 cr | 104.9 | 41.0 | more expensive than peers | 1.5 | 1.5% | 0.89 |
+| AIAENG | Industrials | ₹30,325 cr | 24.5 | 41.0 | cheaper than peers | 3.6 | 15.6% | 0.01 |
+| APARINDS | Industrials | ₹65,744 cr | 46.3 | 41.0 | in line with peers | 7.7 | 20.6% | 0.12 |
+| ARE&M | Industrials | ₹13,279 cr | 16.6 | 41.0 | cheaper than peers | 1.6 | 9.9% | 0.08 |
+| ASHOKLEY | Industrials | ₹88,302 cr | 24.8 | 41.0 | cheaper than peers | 6.7 | 22.6% | 3.77 |
+| ASTRAL | Industrials | ₹33,904 cr | 59.7 | 41.0 | more expensive than peers | 8.0 | 14.2% | 0.08 |
+| AZAD | Industrials | ₹16,732 cr | 122.0 | 41.0 | more expensive than peers | 10.5 | 9.0% | 0.36 |
+| BDL | Industrials | ₹41,532 cr | 85.0 | 41.0 | more expensive than peers | 9.2 | 11.2% | 0.00 |
+| BEL | Industrials | ₹310,081 cr | 47.7 | 41.0 | in line with peers | 11.8 | 26.7% | 0.00 |
+| BEML | Industrials | ₹19,773 cr | 33.8 | 41.0 | in line with peers | 6.9 | 5.8% | 0.22 |
+| BHARATFORG | Industrials | ₹89,427 cr | 128.2 | 41.0 | more expensive than peers | 7.6 | 6.7% | 0.68 |
+| BHEL | Industrials | ₹155,230 cr | 53.9 | 41.0 | more expensive than peers | 5.8 | 11.3% | 0.22 |
+| BLS | Industrials | ₹9,426 cr | 12.9 | 41.0 | cheaper than peers | 3.3 | 27.2% | 0.14 |
+| BLUESTARCO | Industrials | ₹36,184 cr | 67.7 | 41.0 | more expensive than peers | 10.4 | 16.2% | 0.22 |
+| CARBORUNIV | Industrials | ₹19,695 cr | 129.5 | 41.0 | more expensive than peers | 4.9 | 3.2% | 0.12 |
+| CEMPRO | Industrials | ₹23,744 cr | 35.4 | 41.0 | in line with peers | 8.4 | 26.7% | 0.35 |
+| CGPOWER | Industrials | ₹130,522 cr | 95.0 | 41.0 | more expensive than peers | 14.9 | 16.4% | 0.02 |
+| COCHINSHIP | Industrials | ₹30,044 cr | 48.0 | 41.0 | in line with peers | 5.0 | 10.7% | 0.39 |
+| CONCOR | Industrials | ₹31,036 cr | 26.0 | 41.0 | cheaper than peers | 2.3 | 9.3% | 0.08 |
+| CPPLUS | Industrials | ₹53,117 cr | 86.1 | 41.0 | more expensive than peers | 14.0 | 22.6% | 0.11 |
+| CUMMINSIND | Industrials | ₹120,227 cr | 53.4 | 41.0 | more expensive than peers | 14.5 | 27.8% | 0.00 |
+| CYIENT | Industrials | ₹13,766 cr | 38.9 | 41.0 | in line with peers | 2.7 | 6.9% | 0.49 |
+| DATAPATTNS | Industrials | ₹24,773 cr | 103.1 | 41.0 | more expensive than peers | 14.5 | 14.8% | 0.00 |
+| DELHIVERY | Industrials | ₹34,531 cr | 190.4 | 41.0 | more expensive than peers | 3.5 | 1.9% | 0.15 |
+| DOMS | Industrials | ₹13,419 cr | 68.6 | 41.0 | more expensive than peers | 10.5 | 15.9% | 0.19 |
+| ELECON | Industrials | ₹10,045 cr | 41.0 | 41.0 | in line with peers | 4.0 | 10.3% | 0.14 |
+| ELGIEQUIP | Industrials | ₹17,780 cr | 39.2 | 41.0 | in line with peers | 7.4 | 20.6% | 0.20 |
+| ENGINERSIN | Industrials | ₹17,449 cr | 19.5 | 41.0 | cheaper than peers | 5.2 | 29.7% | 0.00 |
+| ENRIN | Industrials | ₹121,722 cr | 68.6 | 41.0 | more expensive than peers | 20.4 | 34.4% | 0.05 |
+| ESCORTS | Industrials | ₹28,833 cr | 21.9 | 41.0 | cheaper than peers | 2.3 | 10.7% | 0.01 |
+| FINCABLES | Industrials | ₹18,481 cr | 20.3 | 41.0 | cheaper than peers | 2.8 | 14.9% | 0.00 |
+| GESHIP | Industrials | ₹22,055 cr | 5.3 | 41.0 | cheaper than peers | 1.2 | 26.0% | 0.04 |
+| GMRAIRPORT | Industrials | ₹107,409 cr | 245.7 | 41.0 | more expensive than peers | – | – | – |
+| GODREJIND | Industrials | ₹35,305 cr | 23.8 | 41.0 | cheaper than peers | 2.9 | 10.4% | 2.51 |
+| GRAPHITE | Industrials | ₹16,302 cr | 70.1 | 41.0 | more expensive than peers | 2.7 | 3.8% | 0.05 |
+| GRAVITA | Industrials | ₹10,746 cr | 27.0 | 41.0 | cheaper than peers | 4.1 | 16.2% | 0.33 |
+| GRSE | Industrials | ₹25,482 cr | 31.1 | 41.0 | cheaper than peers | 8.8 | 31.5% | 0.01 |
+| GVT&D | Industrials | ₹112,532 cr | 78.0 | 41.0 | more expensive than peers | 34.2 | 53.4% | 0.01 |
+| HAL | Industrials | ₹365,820 cr | 38.2 | 41.0 | in line with peers | 8.3 | 23.6% | 0.00 |
+| HAVELLS | Industrials | ₹70,663 cr | 42.5 | 41.0 | in line with peers | 7.2 | 18.0% | 0.02 |
+| HBLENGINE | Industrials | ₹20,572 cr | 35.1 | 41.0 | in line with peers | 8.3 | 26.2% | 0.02 |
+| HEGAM | Industrials | ₹11,861 cr | 27.2 | 41.0 | cheaper than peers | 4.5 | 12.3% | 0.45 |
+| HEGRAPHITE | Industrials | ₹11,289 cr | – | 41.0 | n/a | – | – | – |
+| HONAUT | Industrials | ₹25,883 cr | 46.6 | 41.0 | in line with peers | 5.5 | 12.8% | 0.02 |
+| INDIGO | Industrials | ₹212,628 cr | – | 41.0 | n/a | 42.6 | -60.1% | 17.39 |
+| INOXINDIA | Industrials | ₹20,382 cr | 81.1 | 41.0 | more expensive than peers | 16.6 | 23.6% | 0.02 |
+| INOXWIND | Industrials | ₹9,073 cr | 27.2 | 41.0 | cheaper than peers | 1.3 | 4.8% | 0.31 |
+| IRB | Industrials | ₹20,194 cr | 18.8 | 41.0 | cheaper than peers | 0.9 | 5.2% | 0.94 |
+| IRCON | Industrials | ₹10,238 cr | 21.0 | 41.0 | cheaper than peers | 1.5 | 7.3% | 0.87 |
+| JSWINFRA | Industrials | ₹81,903 cr | 52.4 | 41.0 | more expensive than peers | 4.6 | 9.9% | 0.45 |
+| JWL | Industrials | ₹8,708 cr | 53.9 | 41.0 | more expensive than peers | 2.9 | 5.3% | 0.49 |
+| JYOTICNC | Industrials | ₹25,524 cr | 84.6 | 41.0 | more expensive than peers | 11.9 | 15.6% | 0.44 |
+| KAJARIACER | Industrials | ₹19,629 cr | 33.3 | 41.0 | in line with peers | 6.6 | 20.0% | 0.13 |
+| KEC | Industrials | ₹7,728 cr | 18.3 | 41.0 | cheaper than peers | 1.3 | 7.2% | 1.04 |
+| KEI | Industrials | ₹35,781 cr | 33.9 | 41.0 | in line with peers | 5.0 | 15.8% | 0.05 |
+| KIRLOSBROS | Industrials | ₹12,449 cr | 33.1 | 41.0 | in line with peers | 4.8 | 15.8% | 0.11 |
+| KIRLOSENG | Industrials | ₹26,807 cr | 52.2 | 41.0 | more expensive than peers | 7.1 | 14.2% | 1.50 |
+| KPIL | Industrials | ₹22,330 cr | 18.8 | 41.0 | cheaper than peers | 2.6 | 15.2% | 0.34 |
+| KSB | Industrials | ₹11,207 cr | 47.0 | 41.0 | in line with peers | 6.6 | – | 0.00 |
+| LT | Industrials | ₹568,241 cr | 31.8 | 41.0 | cheaper than peers | 5.0 | 17.9% | 1.05 |
+| MAZDOCK | Industrials | ₹78,498 cr | 32.0 | 41.0 | cheaper than peers | 7.5 | 23.2% | 0.08 |
+| MMTC | Industrials | ₹7,779 cr | 25.8 | 41.0 | cheaper than peers | 3.4 | 14.4% | 0.00 |
+| MTARTECH | Industrials | ₹21,612 cr | 114.3 | 41.0 | more expensive than peers | 23.2 | 22.5% | 0.65 |
+| NAVA | Industrials | ₹15,371 cr | 16.3 | 41.0 | cheaper than peers | 1.7 | 11.2% | 0.26 |
+| NBCC | Industrials | ₹20,142 cr | 25.4 | 41.0 | cheaper than peers | 6.3 | 26.1% | 0.00 |
+| NCC | Industrials | ₹7,913 cr | 10.9 | 41.0 | cheaper than peers | 1.0 | 9.7% | 0.67 |
+| OLECTRA | Industrials | ₹8,149 cr | 44.9 | 41.0 | in line with peers | 6.3 | 15.0% | 0.21 |
+| POLYCAB | Industrials | ₹113,218 cr | 35.8 | 41.0 | in line with peers | 8.6 | 26.8% | 0.02 |
+| POWERINDIA | Industrials | ₹145,752 cr | 116.9 | 41.0 | more expensive than peers | 25.3 | 23.3% | 0.01 |
+| PTCIL | Industrials | ₹43,447 cr | 292.2 | 41.0 | more expensive than peers | 27.6 | 9.4% | 0.25 |
+| RHIM | Industrials | ₹7,320 cr | – | 41.0 | n/a | 2.0 | -8.6% | 0.12 |
+| RITES | Industrials | ₹8,888 cr | 21.9 | 41.0 | cheaper than peers | 3.3 | 16.3% | 0.00 |
+| RKFORGE | Industrials | ₹15,175 cr | 80.6 | 41.0 | more expensive than peers | 4.1 | 5.6% | 0.64 |
+| RRKABEL | Industrials | ₹19,290 cr | 28.7 | 41.0 | cheaper than peers | 6.3 | 25.0% | 0.19 |
+| RVNL | Industrials | ₹38,969 cr | 42.4 | 41.0 | in line with peers | 4.0 | 9.3% | 0.43 |
+| SCHNEIDER | Industrials | ₹26,969 cr | 167.3 | 41.0 | more expensive than peers | 33.0 | 21.8% | 0.68 |
+| SCI | Industrials | ₹11,622 cr | 5.8 | 41.0 | cheaper than peers | 1.1 | 21.3% | 0.24 |
+| SIEMENS | Industrials | ₹134,079 cr | 91.1 | 41.0 | more expensive than peers | 8.5 | – | 0.02 |
+| SRF | Industrials | ₹77,955 cr | 33.7 | 41.0 | in line with peers | 5.1 | 16.0% | 0.35 |
+| SUPREMEIND | Industrials | ₹41,021 cr | 36.3 | 41.0 | in line with peers | 6.4 | 18.7% | 0.01 |
+| SUZLON | Industrials | ₹49,022 cr | 21.7 | 41.0 | cheaper than peers | 4.7 | 24.9% | 0.07 |
+| SWANCORP | Industrials | ₹7,098 cr | 9.1 | 41.0 | cheaper than peers | 0.8 | 8.6% | 0.22 |
+| TARIL | Industrials | ₹9,088 cr | 29.8 | 41.0 | cheaper than peers | 5.5 | 20.5% | 0.34 |
+| TDPOWERSYS | Industrials | ₹21,752 cr | 60.2 | 41.0 | more expensive than peers | 15.8 | 29.4% | 0.00 |
+| TECHNOE | Industrials | ₹11,523 cr | 23.7 | 41.0 | cheaper than peers | 2.7 | 11.8% | 0.01 |
+| TEGA | Industrials | ₹12,155 cr | – | 41.0 | n/a | 3.8 | -4.3% | 3.45 |
+| THERMAX | Industrials | ₹31,721 cr | 53.9 | 41.0 | more expensive than peers | 5.8 | 11.0% | 0.53 |
+| TIINDIA | Industrials | ₹43,962 cr | 65.8 | 41.0 | more expensive than peers | 5.4 | 9.3% | 0.06 |
+| TIMKEN | Industrials | ₹23,192 cr | 51.1 | 41.0 | more expensive than peers | 7.4 | 15.4% | 0.00 |
+| TITAGARH | Industrials | ₹10,171 cr | 47.6 | 41.0 | in line with peers | 4.0 | 8.3% | 0.33 |
+| TRITURBINE | Industrials | ₹15,221 cr | 51.0 | 41.0 | more expensive than peers | 10.2 | 21.3% | 0.02 |
+| ZENTEC | Industrials | ₹17,835 cr | 84.7 | 41.0 | more expensive than peers | 9.0 | 12.1% | 0.01 |
+| ABREL | Real Estate | ₹14,647 cr | – | 35.0 | n/a | 3.2 | -3.4% | 0.79 |
+| ANANTRAJ | Real Estate | ₹16,119 cr | 26.6 | 35.0 | cheaper than peers | 2.7 | 11.4% | 0.13 |
+| BRIGADE | Real Estate | ₹19,969 cr | 27.5 | 35.0 | cheaper than peers | 2.8 | 11.1% | 0.83 |
+| DLF | Real Estate | ₹198,285 cr | 43.6 | 35.0 | more expensive than peers | 4.4 | 10.3% | 0.01 |
+| GODREJPROP | Real Estate | ₹55,890 cr | 41.4 | 35.0 | in line with peers | 2.9 | 7.0% | 1.02 |
+| LODHA | Real Estate | ₹124,407 cr | 28.6 | 35.0 | in line with peers | 4.9 | 18.6% | 0.41 |
+| OBEROIRLTY | Real Estate | ₹69,375 cr | 26.4 | 35.0 | cheaper than peers | 3.6 | 14.7% | 0.14 |
+| PHOENIXLTD | Real Estate | ₹80,125 cr | 61.4 | 35.0 | more expensive than peers | 8.8 | 12.9% | 0.54 |
+| PRESTIGE | Real Estate | ₹76,455 cr | 81.9 | 35.0 | more expensive than peers | 4.6 | 6.4% | 0.98 |
+| SIGNATURE | Real Estate | ₹12,082 cr | 10.4 | 35.0 | cheaper than peers | 6.3 | 87.5% | 1.50 |
+| SOBHA | Real Estate | ₹14,182 cr | 74.2 | 35.0 | more expensive than peers | 3.0 | 4.1% | 0.33 |
 | BAGMANE | Realty | – | – | 34.3 | n/a | – | – | – |
 | BIRET | Realty | ₹21,867 cr | 32.7 | 34.3 | in line with peers | 1.1 | – | – |
 | EMBASSY | Realty | ₹35,064 cr | 35.9 | 34.3 | in line with peers | 1.7 | – | – |
-| BBOX | Technology | ₹16,610 cr | 67.4 | 31.1 | more expensive than peers | 11.7 | 20.9% | 1.10 |
-| BSOFT | Technology | ₹8,419 cr | 13.8 | 31.1 | cheaper than peers | 1.9 | 15.3% | 0.04 |
-| CAMS | Technology | ₹18,229 cr | 35.7 | 31.1 | in line with peers | 12.6 | 38.2% | 0.04 |
-| COFORGE | Technology | ₹92,256 cr | 40.8 | 31.1 | more expensive than peers | 4.1 | 13.3% | 0.27 |
-| DIXON | Technology | ₹81,357 cr | 46.7 | 31.1 | more expensive than peers | 11.5 | 30.6% | 0.18 |
-| ECLERX | Technology | ₹14,192 cr | 20.0 | 31.1 | cheaper than peers | 4.9 | 26.2% | 0.18 |
-| EMMVEE | Technology | ₹18,932 cr | 13.2 | 31.1 | cheaper than peers | 4.3 | 53.1% | 0.25 |
-| FRACTAL | Technology | ₹14,301 cr | 38.6 | 31.1 | more expensive than peers | 4.1 | 13.6% | 0.04 |
-| FSL | Technology | ₹19,231 cr | 27.0 | 31.1 | in line with peers | 3.9 | 15.7% | 0.60 |
-| HCLTECH | Technology | ₹388,022 cr | 21.2 | 31.1 | cheaper than peers | 5.2 | 24.6% | 0.08 |
-| HEXT | Technology | ₹29,618 cr | 21.4 | 31.1 | cheaper than peers | 4.1 | 20.8% | 0.09 |
-| HFCL | Technology | ₹27,256 cr | 31.1 | 31.1 | in line with peers | 4.8 | 18.7% | 0.34 |
-| INFY | Technology | ₹476,608 cr | 15.7 | 31.1 | cheaper than peers | 4.9 | 30.0% | 0.09 |
-| INTELLECT | Technology | ₹8,002 cr | 22.7 | 31.1 | cheaper than peers | 2.4 | 11.1% | 0.03 |
-| ITI | Technology | ₹25,352 cr | 126.6 | 31.1 | more expensive than peers | 13.8 | 20.8% | 0.59 |
-| KAYNES | Technology | ₹18,291 cr | 70.2 | 31.1 | more expensive than peers | 3.7 | 5.6% | 0.37 |
-| KFINTECH | Technology | ₹16,834 cr | 48.5 | 31.1 | more expensive than peers | 10.4 | 22.6% | 0.05 |
-| KPITTECH | Technology | ₹14,399 cr | 27.1 | 31.1 | in line with peers | 3.9 | 15.3% | 0.21 |
-| LGEINDIA | Technology | ₹119,830 cr | 62.2 | 31.1 | more expensive than peers | 13.6 | 24.5% | 0.05 |
-| LTM | Technology | ₹129,421 cr | 24.8 | 31.1 | cheaper than peers | 5.0 | 21.0% | 0.09 |
-| LTTS | Technology | ₹46,719 cr | 34.5 | 31.1 | in line with peers | 6.6 | 20.2% | 0.08 |
-| MPHASIS | Technology | ₹47,145 cr | 23.6 | 31.1 | cheaper than peers | 4.4 | 19.6% | 0.30 |
-| NETWEB | Technology | ₹25,007 cr | 64.3 | 31.1 | more expensive than peers | 11.6 | 27.3% | 0.16 |
-| OFSS | Technology | ₹84,543 cr | 23.8 | 31.1 | cheaper than peers | 11.0 | 47.4% | 0.00 |
-| PAYTM | Technology | ₹116,656 cr | 137.8 | 31.1 | more expensive than peers | 7.0 | 5.3% | 0.02 |
-| PERSISTENT | Technology | ₹103,529 cr | 55.0 | 31.1 | more expensive than peers | 11.6 | 22.9% | 0.07 |
-| PGEL | Technology | ₹16,503 cr | 76.1 | 31.1 | more expensive than peers | 5.3 | 7.2% | 0.25 |
-| PINELABS | Technology | ₹19,791 cr | 123.3 | 31.1 | more expensive than peers | 3.3 | 3.3% | 0.06 |
-| PREMIERENE | Technology | ₹37,524 cr | 21.0 | 31.1 | cheaper than peers | 7.2 | 40.1% | 0.69 |
-| REDINGTON | Technology | ₹24,946 cr | 13.2 | 31.1 | cheaper than peers | 2.3 | 15.5% | 0.58 |
-| STLTECH | Technology | ₹33,051 cr | 46.7 | 31.1 | more expensive than peers | 7.3 | 22.9% | 0.22 |
-| SYRMA | Technology | ₹31,128 cr | 73.9 | 31.1 | more expensive than peers | 10.3 | 14.9% | 0.24 |
-| TATAELXSI | Technology | ₹24,113 cr | 35.7 | 31.1 | in line with peers | 8.3 | 23.9% | 0.05 |
-| TATATECH | Technology | ₹28,854 cr | 51.3 | 31.1 | more expensive than peers | 7.5 | 15.2% | 0.29 |
-| TCS | Technology | ₹949,784 cr | 18.4 | 31.1 | cheaper than peers | 8.0 | 45.6% | 0.10 |
-| TECHM | Technology | ₹163,890 cr | 29.7 | 31.1 | in line with peers | 5.5 | 19.2% | 0.07 |
-| TEJASNET | Technology | ₹8,016 cr | – | 31.1 | n/a | 3.2 | -27.9% | 1.97 |
-| URBANCO | Technology | ₹29,999 cr | – | 31.1 | n/a | 14.0 | -21.5% | 0.07 |
-| WAAREEENER | Technology | ₹68,749 cr | 18.6 | 31.1 | cheaper than peers | 4.3 | 26.7% | 0.31 |
-| WIPRO | Technology | ₹193,609 cr | 15.4 | 31.1 | cheaper than peers | 2.4 | 15.9% | 0.28 |
-| ZENSARTECH | Technology | ₹12,297 cr | 15.9 | 31.1 | cheaper than peers | 2.5 | 17.1% | 0.01 |
-| ACMESOLAR | Utilities | ₹30,597 cr | 37.5 | 24.0 | more expensive than peers | 3.5 | 11.5% | 3.30 |
-| ADANIENSOL | Utilities | ₹163,937 cr | 43.4 | 24.0 | more expensive than peers | 5.1 | 13.7% | 1.70 |
-| ADANIGREEN | Utilities | ₹200,132 cr | 110.5 | 24.0 | more expensive than peers | 9.8 | 7.3% | 3.75 |
-| ADANIPOWER | Utilities | ₹386,755 cr | 21.2 | 24.0 | in line with peers | 5.0 | 27.0% | 0.80 |
-| ATGL | Utilities | ₹60,451 cr | 94.3 | 24.0 | more expensive than peers | 11.6 | 13.3% | 0.53 |
-| CESC | Utilities | ₹16,884 cr | 10.9 | 24.0 | cheaper than peers | 1.4 | 12.2% | 1.71 |
-| CLEANMAX | Utilities | ₹15,293 cr | 87.6 | 24.0 | more expensive than peers | 3.2 | 4.0% | 2.98 |
-| ENRIN | Utilities | ₹117,231 cr | 65.8 | 24.0 | more expensive than peers | 19.6 | 34.4% | 0.05 |
-| GAIL | Utilities | ₹125,531 cr | 9.9 | 24.0 | cheaper than peers | 1.3 | 13.6% | 0.25 |
-| IGL | Utilities | ₹21,286 cr | 21.3 | 24.0 | in line with peers | 2.1 | 8.7% | 0.01 |
-| JPPOWER | Utilities | ₹9,053 cr | 24.0 | 24.0 | in line with peers | 1.2 | 3.8% | 0.23 |
-| JSWENERGY | Utilities | ₹92,613 cr | 39.8 | 24.0 | more expensive than peers | 2.5 | 7.8% | 2.07 |
-| MGL | Utilities | ₹10,719 cr | 16.2 | 24.0 | cheaper than peers | 1.6 | 10.3% | 0.05 |
-| NHPC | Utilities | ₹80,411 cr | 18.6 | 24.0 | cheaper than peers | 1.8 | 9.6% | 1.18 |
-| NLCINDIA | Utilities | ₹32,467 cr | 8.2 | 24.0 | cheaper than peers | 1.4 | 15.8% | 1.04 |
-| NTPC | Utilities | ₹317,420 cr | 10.7 | 24.0 | cheaper than peers | 1.5 | 14.5% | 1.26 |
-| NTPCGREEN | Utilities | ₹69,121 cr | 106.5 | 24.0 | more expensive than peers | 3.6 | 3.4% | 1.92 |
-| POWERGRID | Utilities | ₹252,558 cr | 15.6 | 24.0 | cheaper than peers | 2.4 | 15.7% | 1.46 |
-| RPOWER | Utilities | ₹7,399 cr | – | 24.0 | n/a | 0.5 | -2.3% | 0.86 |
-| SJVN | Utilities | ₹21,732 cr | 21.9 | 24.0 | in line with peers | 1.4 | 6.7% | 2.25 |
-| TATAPOWER | Utilities | ₹105,478 cr | 24.5 | 24.0 | in line with peers | 2.5 | 12.0% | 1.71 |
-| TORNTPOWER | Utilities | ₹59,546 cr | 24.6 | 24.0 | in line with peers | 2.8 | 12.1% | 1.08 |
-| VEDPOWER | Utilities | ₹13,598 cr | – | 24.0 | n/a | 1.0 | 0.9% | 0.65 |
+| BBOX | Technology | ₹16,772 cr | 68.0 | 31.1 | more expensive than peers | 11.9 | 20.9% | 1.10 |
+| BSOFT | Technology | ₹8,131 cr | 13.3 | 31.1 | cheaper than peers | 1.9 | 15.3% | 0.04 |
+| CAMS | Technology | ₹17,953 cr | 35.2 | 31.1 | in line with peers | 12.4 | 38.2% | 0.04 |
+| COFORGE | Technology | ₹91,487 cr | 40.5 | 31.1 | more expensive than peers | 4.1 | 13.3% | 0.27 |
+| DIXON | Technology | ₹80,745 cr | 46.1 | 31.1 | more expensive than peers | 11.4 | 30.6% | 0.18 |
+| ECLERX | Technology | ₹13,942 cr | 19.7 | 31.1 | cheaper than peers | 4.8 | 26.2% | 0.18 |
+| EMMVEE | Technology | ₹18,645 cr | 13.3 | 31.1 | cheaper than peers | 4.2 | 53.1% | 0.25 |
+| FRACTAL | Technology | ₹14,377 cr | 38.8 | 31.1 | more expensive than peers | 4.1 | 13.6% | 0.04 |
+| FSL | Technology | ₹19,902 cr | 28.0 | 31.1 | in line with peers | 4.1 | 15.7% | 0.60 |
+| HCLTECH | Technology | ₹373,108 cr | 20.4 | 31.1 | cheaper than peers | 5.0 | 24.6% | 0.08 |
+| HEXT | Technology | ₹29,141 cr | 21.0 | 31.1 | cheaper than peers | 4.0 | 20.8% | 0.09 |
+| HFCL | Technology | ₹27,308 cr | 31.1 | 31.1 | in line with peers | 4.8 | 18.7% | 0.34 |
+| INFY | Technology | ₹466,555 cr | 15.3 | 31.1 | cheaper than peers | 4.8 | 30.0% | 0.09 |
+| INTELLECT | Technology | ₹7,638 cr | 21.6 | 31.1 | cheaper than peers | 2.3 | 11.1% | 0.03 |
+| ITI | Technology | ₹25,487 cr | 127.3 | 31.1 | more expensive than peers | 13.8 | 20.8% | 0.59 |
+| KAYNES | Technology | ₹19,763 cr | 76.7 | 31.1 | more expensive than peers | 4.0 | 5.6% | 0.37 |
+| KFINTECH | Technology | ₹16,529 cr | 47.6 | 31.1 | more expensive than peers | 10.2 | 22.6% | 0.05 |
+| KPITTECH | Technology | ₹13,884 cr | 26.2 | 31.1 | in line with peers | 3.8 | 15.3% | 0.21 |
+| LGEINDIA | Technology | ₹119,138 cr | 62.9 | 31.1 | more expensive than peers | 13.5 | 24.5% | 0.05 |
+| LTM | Technology | ₹124,493 cr | 24.6 | 31.1 | cheaper than peers | 4.8 | 21.0% | 0.09 |
+| LTTS | Technology | ₹46,245 cr | 34.7 | 31.1 | in line with peers | 6.5 | 20.2% | 0.08 |
+| MPHASIS | Technology | ₹45,464 cr | 22.7 | 31.1 | cheaper than peers | 4.2 | 19.6% | 0.30 |
+| NETWEB | Technology | ₹26,623 cr | 70.0 | 31.1 | more expensive than peers | 12.4 | 27.3% | 0.16 |
+| OFSS | Technology | ₹83,367 cr | 23.4 | 31.1 | cheaper than peers | 10.8 | 47.4% | 0.00 |
+| PAYTM | Technology | ₹113,221 cr | 133.7 | 31.1 | more expensive than peers | 6.8 | 5.3% | 0.02 |
+| PERSISTENT | Technology | ₹101,192 cr | 53.8 | 31.1 | more expensive than peers | 11.3 | 22.9% | 0.07 |
+| PGEL | Technology | ₹16,316 cr | 75.6 | 31.1 | more expensive than peers | 5.3 | 7.2% | 0.25 |
+| PINELABS | Technology | ₹20,024 cr | 124.8 | 31.1 | more expensive than peers | 3.4 | 3.3% | 0.06 |
+| PREMIERENE | Technology | ₹37,208 cr | 20.8 | 31.1 | cheaper than peers | 7.1 | 40.1% | 0.69 |
+| REDINGTON | Technology | ₹24,876 cr | 13.9 | 31.1 | cheaper than peers | 2.3 | 15.5% | 0.58 |
+| STLTECH | Technology | ₹34,437 cr | 48.7 | 31.1 | more expensive than peers | 7.6 | 22.9% | 0.22 |
+| SYRMA | Technology | ₹30,833 cr | 73.2 | 31.1 | more expensive than peers | 10.2 | 14.9% | 0.24 |
+| TATAELXSI | Technology | ₹23,328 cr | 34.8 | 31.1 | in line with peers | 8.0 | 23.9% | 0.05 |
+| TATATECH | Technology | ₹28,690 cr | 51.0 | 31.1 | more expensive than peers | 7.5 | 15.2% | 0.29 |
+| TCS | Technology | ₹904,522 cr | 17.5 | 31.1 | cheaper than peers | 7.6 | 45.6% | 0.10 |
+| TECHM | Technology | ₹167,290 cr | 28.8 | 31.1 | in line with peers | 5.4 | 19.2% | 0.07 |
+| TEJASNET | Technology | ₹7,774 cr | – | 31.1 | n/a | 3.1 | -27.9% | 1.97 |
+| URBANCO | Technology | ₹32,186 cr | – | 31.1 | n/a | 15.0 | -21.5% | 0.07 |
+| WAAREEENER | Technology | ₹67,791 cr | 18.7 | 31.1 | cheaper than peers | 4.2 | 26.7% | 0.31 |
+| WIPRO | Technology | ₹188,533 cr | 15.0 | 31.1 | cheaper than peers | 2.4 | 15.9% | 0.28 |
+| ZENSARTECH | Technology | ₹12,524 cr | 16.1 | 31.1 | cheaper than peers | 2.6 | 17.1% | 0.01 |
+| ACMESOLAR | Utilities | ₹28,769 cr | 35.3 | 22.6 | more expensive than peers | 3.3 | 11.5% | 3.30 |
+| ADANIENSOL | Utilities | ₹166,835 cr | 43.8 | 22.6 | more expensive than peers | 5.2 | 13.7% | 1.70 |
+| ADANIGREEN | Utilities | ₹201,697 cr | 116.8 | 22.6 | more expensive than peers | 9.8 | 7.3% | 3.75 |
+| ADANIPOWER | Utilities | ₹385,694 cr | 21.2 | 22.6 | in line with peers | 5.0 | 27.0% | 0.80 |
+| ATGL | Utilities | ₹60,264 cr | 94.0 | 22.6 | more expensive than peers | 11.6 | 13.3% | 0.53 |
+| CESC | Utilities | ₹16,501 cr | 10.6 | 22.6 | cheaper than peers | 1.3 | 12.2% | 1.71 |
+| CLEANMAX | Utilities | ₹15,313 cr | 84.2 | 22.6 | more expensive than peers | 3.2 | 4.0% | 2.98 |
+| GAIL | Utilities | ₹124,900 cr | 9.9 | 22.6 | cheaper than peers | 1.3 | 13.6% | 0.25 |
+| IGL | Utilities | ₹20,959 cr | 21.0 | 22.6 | in line with peers | 2.1 | 8.7% | 0.01 |
+| JPPOWER | Utilities | ₹8,930 cr | 23.7 | 22.6 | in line with peers | 1.2 | 3.8% | 0.23 |
+| JSWENERGY | Utilities | ₹91,816 cr | 39.4 | 22.6 | more expensive than peers | 2.5 | 7.8% | 2.07 |
+| MGL | Utilities | ₹10,782 cr | 16.3 | 22.6 | cheaper than peers | 1.6 | 10.3% | 0.05 |
+| NHPC | Utilities | ₹79,105 cr | 18.3 | 22.6 | in line with peers | 1.8 | 9.6% | 1.18 |
+| NLCINDIA | Utilities | ₹31,858 cr | 8.0 | 22.6 | cheaper than peers | 1.4 | 15.8% | 1.04 |
+| NTPC | Utilities | ₹316,402 cr | 10.6 | 22.6 | cheaper than peers | 1.5 | 14.5% | 1.26 |
+| NTPCGREEN | Utilities | ₹68,380 cr | 105.4 | 22.6 | more expensive than peers | 3.6 | 3.4% | 1.92 |
+| POWERGRID | Utilities | ₹246,466 cr | 16.0 | 22.6 | cheaper than peers | 2.3 | 15.7% | 1.46 |
+| RPOWER | Utilities | ₹7,184 cr | – | 22.6 | n/a | 0.4 | -2.3% | 0.86 |
+| SJVN | Utilities | ₹21,299 cr | 21.5 | 22.6 | in line with peers | 1.4 | 6.7% | 2.25 |
+| TATAPOWER | Utilities | ₹104,488 cr | 24.3 | 22.6 | in line with peers | 2.5 | 12.0% | 1.71 |
+| TORNTPOWER | Utilities | ₹59,103 cr | 24.4 | 22.6 | in line with peers | 2.8 | 12.1% | 1.08 |
+| VEDPOWER | Utilities | ₹13,622 cr | – | 22.6 | n/a | 1.0 | 0.9% | 0.65 |
 
 **P/E (price to earnings):** How many rupees investors pay for ₹1 of the company's yearly profit. A P/E of 25 means ₹25 for every ₹1 of profit. High P/E = market expects strong growth (or it's expensive).
 
@@ -1330,12 +1330,12 @@ Score = average percentile across 3Y and 5Y CAGR, Sharpe, Sortino, worst fall an
 
 | Asset | Price ₹ | 1Y | 3Y CAGR | 5Y CAGR | Volatility | Worst fall (5Y) |
 |---|---|---|---|---|---|---|
-| Gold (₹ per 10 g) | 108,742 | -11.4% | 24.8% | 20.4% | 22.4% | -33.4% |
-| Silver (₹ per kg) | 129,962 | -22.6% | 23.9% | 19.3% | 45.7% | -64.9% |
-| Brent crude (₹ per barrel) | 8,479 | 50.2% | 8.8% | 10.4% | 39.9% | -48.4% |
-| USD/INR | 92 | 3.5% | 3.5% | 4.3% | 5.3% | -4.8% |
-| Nippon India Gold BeES (gold ETF) | 103 | -3.9% | 24.4% | 20.0% | 22.6% | -31.7% |
-| Bharat Bond ETF April 2030 | 1,610 | 2.8% | 7.1% | 6.2% | 3.0% | -3.5% |
+| Gold (₹ per 10 g) | 112,631 | -7.9% | 26.2% | 21.2% | 22.4% | -33.4% |
+| Silver (₹ per kg) | 138,161 | -17.5% | 26.4% | 20.6% | 45.8% | -64.9% |
+| Brent crude (₹ per barrel) | 8,368 | 48.5% | 8.4% | 9.8% | 39.9% | -48.4% |
+| USD/INR | 93 | 3.3% | 3.7% | 4.4% | 5.3% | -4.8% |
+| Nippon India Gold BeES (gold ETF) | 102 | -3.2% | 24.3% | 20.1% | 22.6% | -31.7% |
+| Bharat Bond ETF April 2030 | 1,611 | 2.9% | 7.1% | 6.2% | 3.0% | -3.5% |
 
 Gold, silver and crude are international prices converted at each day's USD/INR rate, before Indian import duty and GST. The ETFs trade on NSE in rupees.
 
