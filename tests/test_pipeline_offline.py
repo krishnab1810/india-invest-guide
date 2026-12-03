@@ -28,9 +28,11 @@ def test_pipeline_end_to_end(tmp_path, monkeypatch):
     idx = pd.bdate_range(end="2026-11-27", periods=252 * 6)
     syms = ["AAA", "BBB", "CCC"]
 
-    monkeypatch.setattr(equity, "fetch_nifty50_constituents", lambda: pd.DataFrame(
-        {"Symbol": syms, "Company Name": ["A Ltd", "B Ltd", "C Ltd"],
-         "Industry": ["IT", "IT", "Banks"]}))
+    members = lambda: pd.DataFrame({"Symbol": syms, "Company Name": ["A Ltd", "B Ltd", "C Ltd"],
+                                    "Industry": ["IT", "IT", "Banks"]})
+    # Both lists are faked so the test never reaches the real NSE, even when the machine is online (CI).
+    monkeypatch.setattr(equity, "fetch_nifty500_constituents", members)
+    monkeypatch.setattr(equity, "fetch_nifty50_constituents", members)
 
     def fake_prices(tickers, years=6):
         return pd.DataFrame({t: _walk(i) for i, t in enumerate(tickers)}, index=idx)
