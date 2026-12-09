@@ -1,12 +1,12 @@
 # Research simulation
 
-_Run 09 Dec 2026, 02:29 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
+_Run 10 Dec 2026, 02:46 IST. Real data, no AI model: each scenario follows a research skill's data steps and checks the results._
 
 **6 of 8 scenarios passed.**
 
 | Scenario | Skill | Result | Tool calls | Checks passed | Warnings |
 |---|---|---|---|---|---|
-| Company snapshot: Reliance | company-snapshot | pass | 4 | 6/6 | 0 |
+| Company snapshot: Reliance | company-snapshot | pass | 4 | 5/5 | 0 |
 | Full analysis data: HDFC Bank | full-analysis | pass | 9 | 10/10 | 0 |
 | DCF valuation: Asian Paints | dcf-valuation | FAIL | 3 | 3/3 | 0 |
 | USD reporter: Infosys | full-analysis | FAIL | 3 | 2/2 | 0 |
@@ -19,11 +19,10 @@ _Run 09 Dec 2026, 02:29 IST. Real data, no AI model: each scenario follows a res
 
 Quote, profile, peers and news for one company.
 
-- ✅ price is positive: ₹1339.0
-- ✅ quote and profile prices agree (±5%): quote ₹1339.0 vs profile ₹1327.1
-- ✅ market cap available: ₹1,795,894 cr
-- ✅ market cap ≈ price × shares (±10%): ₹1,795,894 cr vs ₹1,811,998 cr
-- ✅ P/E is blank or positive: P/E 21.870468
+- ✅ price is positive: ₹1327.0999755859375
+- ✅ quote and profile prices agree (±5%): quote ₹1327.1 vs profile ₹1324.9
+- ✅ market cap available: ₹1,792,917 cr (computed from price × shares)
+- ✅ P/E is blank or positive: P/E 21.834213
 - ✅ peer table includes the company: 9 rows
 - ✅ news found: 12 headlines
 - ✅ ownership data present: 0.51862997
@@ -32,13 +31,13 @@ Quote, profile, peers and news for one company.
 
 ```json
 {
-  "price": 1339.0,
-  "pe": 21.870468,
-  "market_cap_crore": 1795894.44,
+  "price": 1327.099976,
+  "pe": 21.834213,
+  "market_cap_crore": 1792917.3,
   "sector": "Energy",
   "peers": 9,
   "held_by_promoters_insiders": 0.51863,
-  "held_by_institutions": 0.28484,
+  "held_by_institutions": 0.28489,
   "pe_vs_peers": "more expensive than peers"
 }
 ```
@@ -53,10 +52,10 @@ Statements, performance, technicals and macro for a bank.
 - ✅ balance sheet available: 4
 - ✅ latest net income present: 70479.34
 - ✅ statement currency stated: INR
-- ✅ beta in a plausible range (0–3): 1.0726116316238747
+- ✅ beta in a plausible range (0–3): 1.0720509989005957
 - ✅ 5-year history available
-- ✅ RSI between 0 and 100: 69.32080258711443
-- ✅ USD/INR plausible (60–130): 92.5250015258789
+- ✅ RSI between 0 and 100: 69.73038673518683
+- ✅ USD/INR plausible (60–130): 92.427001953125
 - ✅ RBI repo rate plausible (2–10%): 0.055
 
 <details><summary>Key numbers</summary>
@@ -65,12 +64,12 @@ Statements, performance, technicals and macro for a bank.
 {
   "net_income_latest": 70479.34,
   "units": "₹ crore (EPS in ₹, shares as count)",
-  "cagr_3y": 0.036405,
-  "beta_3y": 1.072612,
+  "cagr_3y": 0.03238,
+  "beta_3y": 1.072051,
   "max_drawdown_5y": -0.317356,
-  "rsi_14": 69.320803,
+  "rsi_14": 69.730387,
   "roe": 0.11005,
-  "pb": 2.205709
+  "pb": 2.194565
 }
 ```
 </details>
@@ -99,9 +98,9 @@ Statements reported in USD, converted to rupees.
 Search, profile and rank two funds.
 
 - ✅ fund found: parag parikh flexi: 1 matches
-- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6467739665992736
+- ✅ parag parikh flexi: beta plausible (0.3–1.5): 0.6469299053625884
 - ✅ fund found: hdfc flexi cap: 1 matches
-- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8602389155659091
+- ✅ hdfc flexi cap: beta plausible (0.3–1.5): 0.8600249953382786
 - ✅ ranking returns funds
 - ✅ both funds in the same category: Flexi Cap Fund / Flexi Cap Fund
 - ✅ live profile matches nightly ranking: Parag Parikh Flexi Cap Fund (3Y CAGR within 1 pt): difference 0.00 pts
@@ -114,19 +113,19 @@ Search, profile and rank two funds.
   "funds": [
     {
       "name": "Parag Parikh Flexi Cap Fund",
-      "cagr_3y": 0.119725,
-      "cagr_5y": 0.12679,
-      "sharpe_3y": 0.546279,
+      "cagr_3y": 0.120674,
+      "cagr_5y": 0.122669,
+      "sharpe_3y": 0.555743,
       "max_drawdown_5y": -0.175669,
       "category_rank": 9.0
     },
     {
       "name": "HDFC Flexi Cap Fund",
-      "cagr_3y": 0.160186,
-      "cagr_5y": 0.188264,
-      "sharpe_3y": 0.774394,
+      "cagr_3y": 0.157567,
+      "cagr_5y": 0.184607,
+      "sharpe_3y": 0.753451,
       "max_drawdown_5y": -0.13321,
-      "category_rank": 2.0
+      "category_rank": 4.0
     }
   ]
 }
@@ -158,9 +157,9 @@ RBI, inflation, growth, market gauges and news.
     "2025",
     7.566662
   ],
-  "india_vix": 14.96,
-  "brent": 90.730003,
-  "top_headline": "RBI Monetary Policy Review December 2026"
+  "india_vix": 14.43,
+  "brent": 87.970001,
+  "top_headline": "Press Releases"
 }
 ```
 </details>
@@ -169,9 +168,9 @@ RBI, inflation, growth, market gauges and news.
 
 Gold in rupees vs gold ETFs, government bond yields, liquid funds.
 
-- ✅ gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000): ₹112754.75645764841
+- ✅ gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000): ₹114801.62719904352
 - ✅ gold ETF has 3 years of history
-- ✅ gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year): 1.8 pts
+- ✅ gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year): 2.7 pts
 - ✅ 10-year G-sec yield plausible (4–10%): 0.0738
 - ✅ bond data is recent (within 6 months): 2026-10
 - ✅ liquid funds are steady (median volatility under 2%): 0.001687
@@ -180,13 +179,13 @@ Gold in rupees vs gold ETFs, government bond yields, liquid funds.
 
 ```json
 {
-  "gold_per_10g": 112754.756458,
-  "gold_cagr_3y": 0.278248,
-  "etf_cagr_3y": 0.260079,
+  "gold_per_10g": 114801.627199,
+  "gold_cagr_3y": 0.285937,
+  "etf_cagr_3y": 0.258968,
   "gsec_10y": 0.0738,
   "gsec_month": "2026-10",
   "term_spread": 0.0177,
-  "liquid_median_cagr_1y": 0.065432
+  "liquid_median_cagr_1y": 0.06549
 }
 ```
 </details>
@@ -207,157 +206,157 @@ Valuation and quality across Nifty and mid-cap banks.
   "banks": [
     {
       "symbol": "HDFCBANK",
-      "pb": 2.205709,
+      "pb": 2.194565,
       "roe": 0.11005,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "BANKBARODA",
-      "pb": 0.865162,
+      "pb": 0.871227,
       "roe": 0.11885,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "PNB",
-      "pb": 1.072059,
+      "pb": 1.096485,
       "roe": 0.15059,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "FEDERALBNK",
-      "pb": 2.073143,
+      "pb": 2.041959,
       "roe": 0.13272,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "IDFCFIRSTB",
-      "pb": 1.451767,
+      "pb": 1.447604,
       "roe": 0.06255,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "AUBANK",
-      "pb": 3.337917,
+      "pb": 3.327604,
       "roe": 0.15716,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "AXISBANK",
-      "pb": 1.92083,
+      "pb": 1.909119,
       "roe": 0.13885,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "BANDHANBNK",
-      "pb": 0.960842,
+      "pb": 0.975142,
       "roe": 0.07258,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "BANKINDIA",
-      "pb": 0.852123,
+      "pb": 0.878742,
       "roe": 0.1407,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "MAHABANK",
-      "pb": 2.060082,
+      "pb": 2.174897,
       "roe": 0.23286,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "CANBK",
-      "pb": 0.942538,
+      "pb": 0.964088,
       "roe": 0.1512,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "CENTRALBK",
-      "pb": 0.730731,
+      "pb": 0.739217,
       "roe": 0.1201,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "CUB",
-      "pb": 1.900907,
+      "pb": 1.915505,
       "roe": 0.14113,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "ICICIBANK",
-      "pb": 3.062355,
+      "pb": 3.06015,
       "roe": 0.1649,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "IDBI",
-      "pb": 1.131432,
+      "pb": 1.124164,
       "roe": 0.11817,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "INDIANB",
-      "pb": 1.432654,
+      "pb": 1.440173,
       "roe": 0.1614,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "IOB",
-      "pb": 1.436483,
+      "pb": 1.463217,
       "roe": 0.17863,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "INDUSINDBK",
-      "pb": 1.07529,
+      "pb": 1.121742,
       "roe": 0.04513,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "J&KBANK",
-      "pb": 0.890537,
+      "pb": 0.894805,
       "roe": 0.14542,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "KARURVYSYA",
-      "pb": 2.122236,
+      "pb": 2.138561,
       "roe": 0.20989,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "KOTAKBANK",
-      "pb": 2.646399,
+      "pb": 2.645889,
       "roe": 0.11835,
       "pb_label": "more expensive than peers"
     },
     {
       "symbol": "RBLBANK",
-      "pb": 1.463863,
+      "pb": 1.481672,
       "roe": 0.04045,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "SBIN",
-      "pb": 1.54352,
+      "pb": 1.556577,
       "roe": 0.14672,
       "pb_label": "in line with peers"
     },
     {
       "symbol": "UCOBANK",
-      "pb": 0.863027,
+      "pb": 0.860863,
       "roe": 0.08898,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "UNIONBANK",
-      "pb": 1.135257,
+      "pb": 1.128837,
       "roe": 0.16291,
       "pb_label": "cheaper than peers"
     },
     {
       "symbol": "YESBANK",
-      "pb": 1.0289,
+      "pb": 1.061397,
       "roe": 0.08173,
       "pb_label": "cheaper than peers"
     }

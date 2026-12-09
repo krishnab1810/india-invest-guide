@@ -10,7 +10,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.79,
+        "seconds": 1.35,
         "sources": 1,
         "error": ""
       },
@@ -20,7 +20,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.11,
+        "seconds": 0.65,
         "sources": 1,
         "error": ""
       },
@@ -30,7 +30,7 @@
           "symbol": "RELIANCE"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.3,
         "sources": 2,
         "error": ""
       },
@@ -41,7 +41,7 @@
           "days": 30
         },
         "ok": true,
-        "seconds": 0.4,
+        "seconds": 0.46,
         "sources": 12,
         "error": ""
       }
@@ -50,31 +50,25 @@
       {
         "name": "price is positive",
         "passed": true,
-        "detail": "₹1339.0",
+        "detail": "₹1327.0999755859375",
         "level": "error"
       },
       {
         "name": "quote and profile prices agree (±5%)",
         "passed": true,
-        "detail": "quote ₹1339.0 vs profile ₹1327.1",
+        "detail": "quote ₹1327.1 vs profile ₹1324.9",
         "level": "error"
       },
       {
         "name": "market cap available",
         "passed": true,
-        "detail": "₹1,795,894 cr",
-        "level": "error"
-      },
-      {
-        "name": "market cap ≈ price × shares (±10%)",
-        "passed": true,
-        "detail": "₹1,795,894 cr vs ₹1,811,998 cr",
+        "detail": "₹1,792,917 cr (computed from price × shares)",
         "level": "error"
       },
       {
         "name": "P/E is blank or positive",
         "passed": true,
-        "detail": "P/E 21.870468",
+        "detail": "P/E 21.834213",
         "level": "error"
       },
       {
@@ -97,13 +91,13 @@
       }
     ],
     "highlights": {
-      "price": 1339.0,
-      "pe": 21.870468,
-      "market_cap_crore": 1795894.44,
+      "price": 1327.099976,
+      "pe": 21.834213,
+      "market_cap_crore": 1792917.3,
       "sector": "Energy",
       "peers": 9,
       "held_by_promoters_insiders": 0.51863,
-      "held_by_institutions": 0.28484,
+      "held_by_institutions": 0.28489,
       "pe_vs_peers": "more expensive than peers"
     },
     "aborted": "",
@@ -120,7 +114,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.15,
+        "seconds": 0.4,
         "sources": 1,
         "error": ""
       },
@@ -130,7 +124,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.56,
         "sources": 1,
         "error": ""
       },
@@ -141,7 +135,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.13,
+        "seconds": 0.22,
         "sources": 1,
         "error": ""
       },
@@ -153,7 +147,7 @@
           "period": "quarterly"
         },
         "ok": true,
-        "seconds": 0.11,
+        "seconds": 0.31,
         "sources": 1,
         "error": ""
       },
@@ -164,7 +158,7 @@
           "statement": "balance"
         },
         "ok": true,
-        "seconds": 0.1,
+        "seconds": 0.27,
         "sources": 1,
         "error": ""
       },
@@ -174,7 +168,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.25,
+        "seconds": 0.67,
         "sources": 2,
         "error": ""
       },
@@ -184,7 +178,7 @@
           "symbol": "HDFCBANK"
         },
         "ok": true,
-        "seconds": 0.11,
+        "seconds": 0.3,
         "sources": 1,
         "error": ""
       },
@@ -200,7 +194,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.88,
+        "seconds": 2.43,
         "sources": 1,
         "error": ""
       }
@@ -239,7 +233,7 @@
       {
         "name": "beta in a plausible range (0–3)",
         "passed": true,
-        "detail": "1.0726116316238747",
+        "detail": "1.0720509989005957",
         "level": "error"
       },
       {
@@ -251,13 +245,13 @@
       {
         "name": "RSI between 0 and 100",
         "passed": true,
-        "detail": "69.32080258711443",
+        "detail": "69.73038673518683",
         "level": "error"
       },
       {
         "name": "USD/INR plausible (60–130)",
         "passed": true,
-        "detail": "92.5250015258789",
+        "detail": "92.427001953125",
         "level": "error"
       },
       {
@@ -270,12 +264,12 @@
     "highlights": {
       "net_income_latest": 70479.34,
       "units": "₹ crore (EPS in ₹, shares as count)",
-      "cagr_3y": 0.036405,
-      "beta_3y": 1.072612,
+      "cagr_3y": 0.03238,
+      "beta_3y": 1.072051,
       "max_drawdown_5y": -0.317356,
-      "rsi_14": 69.320803,
+      "rsi_14": 69.730387,
       "roe": 0.11005,
-      "pb": 2.205709
+      "pb": 2.194565
     },
     "aborted": "",
     "passed": true
@@ -291,7 +285,7 @@
           "symbol": "ASIANPAINT"
         },
         "ok": true,
-        "seconds": 0.23,
+        "seconds": 0.63,
         "sources": 1,
         "error": ""
       },
@@ -302,7 +296,7 @@
           "statement": "cashflow"
         },
         "ok": true,
-        "seconds": 0.13,
+        "seconds": 0.33,
         "sources": 1,
         "error": ""
       },
@@ -313,7 +307,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.1,
+        "seconds": 0.28,
         "sources": 1,
         "error": ""
       }
@@ -354,7 +348,7 @@
           "statement": "income"
         },
         "ok": true,
-        "seconds": 0.25,
+        "seconds": 0.6,
         "sources": 1,
         "error": ""
       },
@@ -362,7 +356,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.67,
+        "seconds": 1.25,
         "sources": 1,
         "error": ""
       },
@@ -372,7 +366,7 @@
           "symbol": "INFY"
         },
         "ok": true,
-        "seconds": 0.18,
+        "seconds": 0.45,
         "sources": 1,
         "error": ""
       }
@@ -406,7 +400,7 @@
           "query": "parag parikh flexi"
         },
         "ok": true,
-        "seconds": 4.12,
+        "seconds": 4.19,
         "sources": 1,
         "error": ""
       },
@@ -416,7 +410,7 @@
           "scheme_code": 122639
         },
         "ok": true,
-        "seconds": 1.95,
+        "seconds": 1.94,
         "sources": 3,
         "error": ""
       },
@@ -436,7 +430,7 @@
           "scheme_code": 118955
         },
         "ok": true,
-        "seconds": 1.93,
+        "seconds": 1.98,
         "sources": 3,
         "error": ""
       },
@@ -447,7 +441,7 @@
           "top_n": 5
         },
         "ok": true,
-        "seconds": 0.0,
+        "seconds": 0.01,
         "sources": 1,
         "error": ""
       }
@@ -462,7 +456,7 @@
       {
         "name": "parag parikh flexi: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.6467739665992736",
+        "detail": "0.6469299053625884",
         "level": "error"
       },
       {
@@ -474,7 +468,7 @@
       {
         "name": "hdfc flexi cap: beta plausible (0.3–1.5)",
         "passed": true,
-        "detail": "0.8602389155659091",
+        "detail": "0.8600249953382786",
         "level": "error"
       },
       {
@@ -506,19 +500,19 @@
       "funds": [
         {
           "name": "Parag Parikh Flexi Cap Fund",
-          "cagr_3y": 0.119725,
-          "cagr_5y": 0.12679,
-          "sharpe_3y": 0.546279,
+          "cagr_3y": 0.120674,
+          "cagr_5y": 0.122669,
+          "sharpe_3y": 0.555743,
           "max_drawdown_5y": -0.175669,
           "category_rank": 9.0
         },
         {
           "name": "HDFC Flexi Cap Fund",
-          "cagr_3y": 0.160186,
-          "cagr_5y": 0.188264,
-          "sharpe_3y": 0.774394,
+          "cagr_3y": 0.157567,
+          "cagr_5y": 0.184607,
+          "sharpe_3y": 0.753451,
           "max_drawdown_5y": -0.13321,
-          "category_rank": 2.0
+          "category_rank": 4.0
         }
       ]
     },
@@ -542,7 +536,7 @@
         "tool": "market_indicators",
         "args": {},
         "ok": true,
-        "seconds": 0.51,
+        "seconds": 1.21,
         "sources": 1,
         "error": ""
       },
@@ -552,7 +546,7 @@
           "indicator": "gdp_growth"
         },
         "ok": true,
-        "seconds": 0.25,
+        "seconds": 0.15,
         "sources": 1,
         "error": ""
       },
@@ -562,7 +556,7 @@
           "indicator": "cpi_inflation"
         },
         "ok": true,
-        "seconds": 0.04,
+        "seconds": 0.06,
         "sources": 1,
         "error": ""
       },
@@ -573,7 +567,7 @@
           "days": 14
         },
         "ok": true,
-        "seconds": 0.44,
+        "seconds": 0.48,
         "sources": 12,
         "error": ""
       }
@@ -637,9 +631,9 @@
         "2025",
         7.566662
       ],
-      "india_vix": 14.96,
-      "brent": 90.730003,
-      "top_headline": "RBI Monetary Policy Review December 2026"
+      "india_vix": 14.43,
+      "brent": 87.970001,
+      "top_headline": "Press Releases"
     },
     "aborted": "",
     "passed": true
@@ -653,7 +647,7 @@
         "tool": "commodities",
         "args": {},
         "ok": true,
-        "seconds": 0.73,
+        "seconds": 1.83,
         "sources": 1,
         "error": ""
       },
@@ -661,7 +655,7 @@
         "tool": "bond_yields",
         "args": {},
         "ok": true,
-        "seconds": 0.77,
+        "seconds": 0.87,
         "sources": 2,
         "error": ""
       },
@@ -681,7 +675,7 @@
       {
         "name": "gold price in rupees per 10 g is plausible (₹30,000–₹3,00,000)",
         "passed": true,
-        "detail": "₹112754.75645764841",
+        "detail": "₹114801.62719904352",
         "level": "error"
       },
       {
@@ -693,7 +687,7 @@
       {
         "name": "gold ETF and international gold in ₹ agree over 3 years (within 4 pts a year)",
         "passed": true,
-        "detail": "1.8 pts",
+        "detail": "2.7 pts",
         "level": "error"
       },
       {
@@ -716,13 +710,13 @@
       }
     ],
     "highlights": {
-      "gold_per_10g": 112754.756458,
-      "gold_cagr_3y": 0.278248,
-      "etf_cagr_3y": 0.260079,
+      "gold_per_10g": 114801.627199,
+      "gold_cagr_3y": 0.285937,
+      "etf_cagr_3y": 0.258968,
       "gsec_10y": 0.0738,
       "gsec_month": "2026-10",
       "term_spread": 0.0177,
-      "liquid_median_cagr_1y": 0.065432
+      "liquid_median_cagr_1y": 0.06549
     },
     "aborted": "",
     "passed": true
@@ -744,7 +738,7 @@
           ]
         },
         "ok": true,
-        "seconds": 1.71,
+        "seconds": 2.98,
         "sources": 2,
         "error": ""
       }
@@ -774,157 +768,157 @@
       "banks": [
         {
           "symbol": "HDFCBANK",
-          "pb": 2.205709,
+          "pb": 2.194565,
           "roe": 0.11005,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "BANKBARODA",
-          "pb": 0.865162,
+          "pb": 0.871227,
           "roe": 0.11885,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "PNB",
-          "pb": 1.072059,
+          "pb": 1.096485,
           "roe": 0.15059,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "FEDERALBNK",
-          "pb": 2.073143,
+          "pb": 2.041959,
           "roe": 0.13272,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "IDFCFIRSTB",
-          "pb": 1.451767,
+          "pb": 1.447604,
           "roe": 0.06255,
           "pb_label": "in line with peers"
         },
         {
           "symbol": "AUBANK",
-          "pb": 3.337917,
+          "pb": 3.327604,
           "roe": 0.15716,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "AXISBANK",
-          "pb": 1.92083,
+          "pb": 1.909119,
           "roe": 0.13885,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "BANDHANBNK",
-          "pb": 0.960842,
+          "pb": 0.975142,
           "roe": 0.07258,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "BANKINDIA",
-          "pb": 0.852123,
+          "pb": 0.878742,
           "roe": 0.1407,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "MAHABANK",
-          "pb": 2.060082,
+          "pb": 2.174897,
           "roe": 0.23286,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "CANBK",
-          "pb": 0.942538,
+          "pb": 0.964088,
           "roe": 0.1512,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "CENTRALBK",
-          "pb": 0.730731,
+          "pb": 0.739217,
           "roe": 0.1201,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "CUB",
-          "pb": 1.900907,
+          "pb": 1.915505,
           "roe": 0.14113,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "ICICIBANK",
-          "pb": 3.062355,
+          "pb": 3.06015,
           "roe": 0.1649,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "IDBI",
-          "pb": 1.131432,
+          "pb": 1.124164,
           "roe": 0.11817,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "INDIANB",
-          "pb": 1.432654,
+          "pb": 1.440173,
           "roe": 0.1614,
           "pb_label": "in line with peers"
         },
         {
           "symbol": "IOB",
-          "pb": 1.436483,
+          "pb": 1.463217,
           "roe": 0.17863,
           "pb_label": "in line with peers"
         },
         {
           "symbol": "INDUSINDBK",
-          "pb": 1.07529,
+          "pb": 1.121742,
           "roe": 0.04513,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "J&KBANK",
-          "pb": 0.890537,
+          "pb": 0.894805,
           "roe": 0.14542,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "KARURVYSYA",
-          "pb": 2.122236,
+          "pb": 2.138561,
           "roe": 0.20989,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "KOTAKBANK",
-          "pb": 2.646399,
+          "pb": 2.645889,
           "roe": 0.11835,
           "pb_label": "more expensive than peers"
         },
         {
           "symbol": "RBLBANK",
-          "pb": 1.463863,
+          "pb": 1.481672,
           "roe": 0.04045,
           "pb_label": "in line with peers"
         },
         {
           "symbol": "SBIN",
-          "pb": 1.54352,
+          "pb": 1.556577,
           "roe": 0.14672,
           "pb_label": "in line with peers"
         },
         {
           "symbol": "UCOBANK",
-          "pb": 0.863027,
+          "pb": 0.860863,
           "roe": 0.08898,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "UNIONBANK",
-          "pb": 1.135257,
+          "pb": 1.128837,
           "roe": 0.16291,
           "pb_label": "cheaper than peers"
         },
         {
           "symbol": "YESBANK",
-          "pb": 1.0289,
+          "pb": 1.061397,
           "roe": 0.08173,
           "pb_label": "cheaper than peers"
         }
