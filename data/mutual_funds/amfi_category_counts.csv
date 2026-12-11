@@ -11,10 +11,10 @@ Close Ended,Income,Income,Direct,IDCW,49
 Close Ended,Income,Income,Regular,Growth,44
 Close Ended,Income,Income,Regular,IDCW,49
 Close Ended,Income,Income,Regular,Other,4165
-Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Direct,Growth,7
-Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Direct,IDCW,8
-Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Regular,Growth,7
-Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Regular,IDCW,8
+Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Direct,Growth,8
+Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Direct,IDCW,9
+Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Regular,Growth,8
+Close Ended,Income/Debt Oriented Scheme,Fixed Term Plan,Regular,IDCW,9
 Close Ended,Income/Debt Oriented Scheme,Other Debt Scheme,Direct,Growth,1
 Close Ended,Income/Debt Oriented Scheme,Other Debt Scheme,Direct,IDCW,1
 Close Ended,Income/Debt Oriented Scheme,Other Debt Scheme,Regular,Growth,2
@@ -177,8 +177,8 @@ Open Ended,Equity Scheme,Value Fund,Regular,Other,5
 Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Direct,Growth,6
 Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Direct,Other,1
 Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Regular,Growth,1
-Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Regular,IDCW,1
-Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Regular,Other,4
+Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Regular,IDCW,2
+Open Ended,Exchange Traded Funds (ETFs),Debt ETF,Regular,Other,3
 Open Ended,Exchange Traded Funds (ETFs),ETFs investing overseas,Regular,Other,3
 Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Direct,Growth,14
 Open Ended,Exchange Traded Funds (ETFs),Equity ETF,Direct,Other,10
@@ -340,10 +340,10 @@ Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Direct,Oth
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Regular,Growth,31
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Regular,IDCW,105
 Open Ended,Income/Debt Oriented Scheme,Ultra Short to Short Term Fund,Regular,Other,11
-Open Ended,Index Funds,Debt Funds,Direct,Growth,21
-Open Ended,Index Funds,Debt Funds,Direct,IDCW,16
-Open Ended,Index Funds,Debt Funds,Regular,Growth,20
-Open Ended,Index Funds,Debt Funds,Regular,IDCW,16
+Open Ended,Index Funds,Debt Funds,Direct,Growth,23
+Open Ended,Index Funds,Debt Funds,Direct,IDCW,17
+Open Ended,Index Funds,Debt Funds,Regular,Growth,22
+Open Ended,Index Funds,Debt Funds,Regular,IDCW,17
 Open Ended,Index Funds,Equity Funds,Direct,Growth,102
 Open Ended,Index Funds,Equity Funds,Direct,IDCW,37
 Open Ended,Index Funds,Equity Funds,Direct,Other,11
