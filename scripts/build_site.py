@@ -67,7 +67,11 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
               f'<meta property="og:title" content="{esc(title)} | {esc(SITE["name"])}">\n'
               f'<meta property="og:description" content="{desc}">\n'
               '<meta property="og:type" content="website">\n<meta property="og:locale" content="en_IN">\n'
-              '<meta name="twitter:card" content="summary">\n')
+              '<meta name="twitter:card" content="summary_large_image">\n')
+    if site_url:
+        social += (f'<meta property="og:image" content="{esc(site_url)}og.png">\n'
+                   '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                   f'<meta property="og:image:alt" content="{esc(SITE["name"])}: Indian stocks and mutual funds, explained">\n')
     legal_links = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in LEGAL)
     contact = contact_html()
     return f"""<!doctype html>
@@ -772,7 +776,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
     shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
 

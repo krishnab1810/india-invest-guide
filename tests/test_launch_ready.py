@@ -90,3 +90,15 @@ def test_rename_is_one_config_edit(tmp_path):
     finally:
         site.SITE.clear()
         site.SITE.update(original)
+
+
+def test_pages_have_link_preview_image():
+    import importlib.util
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("build_site", root / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    html = mod.page("index.html", "Home", "<h1>x</h1>", "today")
+    assert 'property="og:image"' in html and "og.png" in html and "summary_large_image" in html
+    assert (root / "site" / "og.png").exists()

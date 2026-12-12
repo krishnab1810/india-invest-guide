@@ -1,28 +1,28 @@
 {
   "_comment": "Hand-maintained policy facts that have no free API. Update after every RBI MPC meeting.",
-  "as_of": "2026-10-07",
+  "as_of": "2026-12-04",
   "rbi": {
-    "repo_rate": 0.055,
-    "standing_deposit_facility_rate": 0.0525,
-    "marginal_standing_facility_rate": 0.0575,
+    "repo_rate": 0.06,
+    "standing_deposit_facility_rate": 0.0575,
+    "marginal_standing_facility_rate": 0.0625,
     "stance": "calibrated tightening",
-    "last_decision": "Repo rate raised 25 bps to 5.50% on 7 Oct 2026 (first hike since Feb 2023), citing West Asia conflict, crude oil volatility and broadening inflation.",
-    "next_meeting": "2026-12-02 to 2026-12-04",
-    "source": "RBI, Resolution of the Monetary Policy Committee, October 5 to 7, 2026",
-    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+    "last_decision": "Repo rate raised 50 bps to 6.00% on 4 Dec 2026 (5–1 vote; one member preferred 25 bps), after CPI inflation rose to 6.1% in October, above the 6% upper tolerance level.",
+    "next_meeting": "2027-02-03 to 2027-02-05",
+    "source": "RBI, Resolution of the Monetary Policy Committee, December 2 to 4, 2026",
+    "source_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
   },
   "inflation": {
-    "cpi_latest": 0.048,
-    "cpi_latest_month": "2026-08",
-    "rbi_cpi_projection_fy27": 0.052,
-    "rbi_core_projection_fy27": 0.044,
+    "cpi_latest": 0.061,
+    "cpi_latest_month": "2026-10",
+    "rbi_cpi_projection_fy27": 0.053,
+    "rbi_core_projection_fy27": 0.043,
     "inflation_target": 0.04,
-    "source": "RBI MPC Resolution, October 2026",
-    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+    "source": "RBI MPC Resolution, December 2026",
+    "source_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
   },
   "growth": {
-    "rbi_real_gdp_projection_fy27": 0.071,
-    "source": "RBI MPC Resolution, October 2026 (projection raised from 6.7%)",
-    "source_url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"
+    "rbi_real_gdp_projection_fy27": 0.075,
+    "source": "RBI MPC Resolution, December 2026 (projection raised from 7.1%)",
+    "source_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116"
   }
 }
