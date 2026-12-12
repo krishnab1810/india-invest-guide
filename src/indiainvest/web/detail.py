@@ -156,7 +156,8 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
         parts.append(f'<div class="pricechart" data-src="../data/prices/{esc(sym)}.json" '
                      f'data-bench="../data/prices/NIFTY50.json" data-name="{esc(name)}">{static}</div>'
                      '<p class="small muted">Dividend-adjusted closing prices. Pick a range, tick the box to '
-                     'compare with the Nifty 50, and move over the chart to read any date.</p>')
+                     'compare with the Nifty 50, and move over the chart to read any date. '
+                     f'<a href="../compare.html?items=s:{esc(sym)}">Compare with another stock or fund</a>.</p>')
         years = calendar_returns(prices[ticker])
         if len(years) >= 2:
             nyears = calendar_returns(prices["^NSEI"]) if "^NSEI" in prices else {}
@@ -284,7 +285,8 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
                                 note="₹1 lakh invested five years ago (or at launch, if later). Weekly NAVs; "
                                      "the fund's costs are already deducted from NAV."))
         parts.append(f'<p><a href="../calculators.html?fund={int(row["scheme_code"])}">Try a monthly SIP in this fund</a> '
-                     "with real past NAVs.</p>")
+                     f'with real past NAVs, or <a href="../compare.html?items=f:{int(row["scheme_code"])}">compare it '
+                     "with another fund or stock</a>.</p>")
         bname = "Nifty 50 index fund"
         dd = {"This fund": drawdown(series["This fund"])}
         if bname in series:

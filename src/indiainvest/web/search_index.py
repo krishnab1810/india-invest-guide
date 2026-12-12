@@ -16,6 +16,10 @@ SITE_URL = SITE["url"] or "https://example.invalid/"
 
 # Pages and things people look for that have no detail page of their own.
 TOPICS = [
+    ("Tool", "Stock screener", "Filter stocks by return, risk, P/E, ROE and debt", "screener.html",
+     "screener screen filter scan stocks low pe high roe debt free dividend"),
+    ("Tool", "Compare stocks and funds", "Two or three side by side", "compare.html",
+     "compare comparison versus vs side by side"),
     ("Commodity", "Gold", "Price in ₹ per 10 g, returns and risk", "commodities.html",
      "gold bullion sona yellow metal gold etf gold bees"),
     ("Commodity", "Silver", "Price in ₹ per kg, returns and risk", "commodities.html", "silver chandi"),

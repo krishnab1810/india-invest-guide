@@ -18,20 +18,20 @@ plain-English explanation and honest risk numbers, and every addition should kee
 
 | # | Gap | Them | Us | Status |
 |---|-----|------|----|--------|
-| 1 | Interactive price chart: 1M / 6M / 1Y / 3Y / 5Y, price in ₹, hover for the date and value | Yes | Fixed 5-year chart rebased to 100 | **This round** |
-| 2 | Year-by-year returns compared with the index | Yes | No | **This round** |
-| 3 | Profit margins and EPS over time | Yes | Revenue and profit only | **This round** |
-| 4 | Quarterly results chart | Yes | Table only | **This round** |
-| 5 | Cash flow (operating cash, capex, free cash flow) and debt over time | Yes | No | **This round** (nightly download extended) |
-| 6 | Automatic "what stands out" strengths and points to check | Yes (pros and cons) | No | **This round** (neutral wording, guardrail-checked) |
+| 1 | Interactive price chart: 1M / 6M / 1Y / 3Y / 5Y, price in ₹, hover for the date and value | Yes | Fixed 5-year chart rebased to 100 | **Done** |
+| 2 | Year-by-year returns compared with the index | Yes | No | **Done** |
+| 3 | Profit margins and EPS over time | Yes | Revenue and profit only | **Done** |
+| 4 | Quarterly results chart | Yes | Table only | **Done** |
+| 5 | Cash flow (operating cash, capex, free cash flow) and debt over time | Yes | No | **Done** (nightly download extended) |
+| 6 | Automatic "what stands out" strengths and points to check | Yes (pros and cons) | No | **Done** (neutral wording, guardrail-checked) |
 | 7 | Revenue missing for many companies (Yahoo renamed the line) | n/a | Broken | Fixed in PR #13 |
 | 8 | 10+ years of financials | Yes | 4 years (Yahoo's limit) | Needs a new data source |
 | 9 | Shareholding pattern by quarter (promoter, FII, DII, pledge) | Yes | One snapshot | Needs NSE/BSE filings data |
 | 10 | Historical P/E band (is today's P/E high for this stock?) | Yes | No | Possible with 4 years of EPS; later |
 | 11 | Dividend history | Yes | Yield only | Possible from Yahoo; later |
 | 12 | Corporate announcements, annual reports, concall links | Yes | No | Link out to NSE/BSE pages; later |
-| 13 | Stock screener (filter by P/E, ROE, debt, returns) | Yes | Sort and sector filter only | Later |
-| 14 | Compare two stocks or two funds side by side | Yes | No | Later |
+| 13 | Stock screener (filter by P/E, ROE, debt, returns) | Yes | Sort and sector filter only | **Done** (screener.html) |
+| 14 | Compare two stocks or two funds side by side | Yes | No | **Done** (compare.html) |
 | 15 | Fund expense ratio, holdings, manager, AUM | Yes | Not shown (noted on each page) | Needs AMFI/AMC data |
 | 16 | Watchlist, alerts, portfolio tracker | Yes (login) | No | Out of scope without accounts |
 | 17 | Technical indicators (RSI, moving averages) on the chart | Tickertape, Moneycontrol | AI tool only | Later; keep it explanatory |
