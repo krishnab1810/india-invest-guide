@@ -85,3 +85,11 @@ def test_sensex_is_tracked_charted_and_searchable():
                            for t in ("^NSEI", "^BSESN", "^NSEBANK", "^CRSLDX")})
     html = mod.market_charts({"raw": {"prices": prices}})
     assert "Sensex" in html
+
+
+def test_sitemap_escapes_ampersand_symbols():
+    import xml.etree.ElementTree as ET
+    from indiainvest.web import search_index
+    xml = search_index.sitemap(["index.html", "stocks/M&M.html"])
+    ET.fromstring(xml)                                  # must parse
+    assert "stocks/M%26M.html" in xml

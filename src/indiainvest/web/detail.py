@@ -9,7 +9,7 @@ import pandas as pd
 
 from ..analytics import metrics
 from ..analytics.explain import GLOSSARY
-from .charts import bar_chart, line_chart, weekly
+from .charts import bar_chart, drawdown, line_chart, rolling_cagr, weekly
 from .fmt import crore, esc, indian, isnan, lakh, num, pct, signed_class
 
 
@@ -43,8 +43,47 @@ def _metric_row(label: str, value: str, meaning: str, cls: str = "") -> str:
 
 
 # ------------------------------------------------------------------ stocks
+def range_52w(price, low, high) -> str:
+    """Where today's price sits between its 52-week low and high, as a small bar."""
+    if any(isnan(v) for v in (price, low, high)) or high <= low:
+        return ""
+    pos = min(max((price - low) / (high - low), 0), 1)
+    below_high, above_low = price / high - 1, price / low - 1
+    return (f'<h2>The last 52 weeks</h2>'
+            f'<div class="range52" role="img" aria-label="52-week low ₹{num(low, 2)}, high ₹{num(high, 2)}, '
+            f'last close ₹{num(price, 2)}"><span class="lo">Low<br><strong>₹{num(low, 2)}</strong></span>'
+            f'<span class="track"><span class="mark" style="left:{pos * 100:.1f}%"></span></span>'
+            f'<span class="hi">High<br><strong>₹{num(high, 2)}</strong></span></div>'
+            f'<p>The last close is {pct(abs(below_high))} below its 52-week high and {pct(above_low)} above its low.</p>')
+
+
+def peers_table(sym: str, peers: pd.DataFrame, has_page: set, group: str) -> str:
+    """Similar companies, largest first, with the stock itself highlighted."""
+    if peers is None or len(peers) < 2:
+        return ""
+    rows = ""
+    for _, p in peers.iterrows():
+        psym = p["symbol"]
+        company = p.get("company") if isinstance(p.get("company"), str) else psym
+        me = psym == sym
+        name = esc(company) if me or psym not in has_page else f'<a href="{esc(psym)}.html">{esc(company)}</a>'
+        rows += (f'<tr{" class=me" if me else ""}><td class="text name">{name}'
+                 f'<div class="small muted">{esc(psym)}</div></td>'
+                 f'<td>{crore(p.get("market_cap"))}</td>'
+                 f'<td class="{signed_class(p.get("cagr_1y"))}">{pct(p.get("cagr_1y"))}</td>'
+                 f'<td class="{signed_class(p.get("cagr_3y"))}">{pct(p.get("cagr_3y"))}</td>'
+                 f'<td>{num(p.get("pe"), 1)}</td><td>{pct(p.get("roe"))}</td>'
+                 f'<td>{pct(p.get("max_drawdown_5y"), 0)}</td></tr>')
+    return (f"<h2>Similar companies</h2><p>The largest tracked companies in {esc(group)}, "
+            "by market value. The highlighted row is this company.</p>"
+            "<div class='scroll'><table class='compact peers'><thead><tr><th class='text'>Company</th>"
+            "<th>Market cap</th><th>1 year</th><th>3 years a year</th><th>P/E</th><th>ROE</th>"
+            f"<th>Worst fall</th></tr></thead><tbody>{rows}</tbody></table></div>")
+
+
 def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.DataFrame,
-               statements: dict, nifty_row: pd.Series | None) -> str:
+               statements: dict, nifty_row: pd.Series | None, peers: pd.DataFrame | None = None,
+               has_page: set | None = None, peer_group: str = "") -> str:
     name = (fund.get("company") if fund is not None and isinstance(fund.get("company"), str) else None) or sym
     sector = fund.get("sector") if fund is not None and isinstance(fund.get("sector"), str) else ""
     ticker = f"{sym}.NS"
@@ -74,6 +113,8 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
             lines.append(f"Its P/E of {num(fund['pe'], 1)} is {rel} the median of its sector peers "
                          f"({num(fund['pe_sector_median'], 1)}).")
     parts.append('<div class="panel summary">' + "".join(f"<p>{l}</p>" for l in lines) + "</div>")
+    if fund is not None:
+        parts.append(range_52w(stock.get("last_value"), fund.get("low_52w"), fund.get("high_52w")))
 
     # Price chart vs Nifty
     if ticker in prices:
@@ -83,6 +124,13 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
         parts.append(line_chart({name: s, "Nifty 50": n}, label=f"{name} share price compared with the Nifty 50",
                                 rebase=True, note="Both start at 100 five years ago, so the lines show growth, "
                                                   "not price. Weekly closing prices, dividend-adjusted."))
+        dd = {name: drawdown(s), "Nifty 50": drawdown(n) if n is not None else None}
+        if not dd[name].empty and dd[name].min() < -0.02:
+            parts.append("<h2>Falls from its peak</h2>")
+            parts.append(line_chart(dd, label=f"How far {name} was below its previous high, compared with the Nifty 50",
+                                    kind="pct", note="0% means the price was at a new high. −30% means it was 30% "
+                                                     "below its highest price so far. Deep, long dips are what "
+                                                     "test an investor's patience."))
 
     # Key numbers
     rows = [
@@ -119,6 +167,8 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
                      "A higher P/E than peers can reflect faster expected growth or a pricier share; the "
                      "numbers alone don't say which.</p><table class='compact'><thead><tr><th class='text'>Measure</th>"
                      f"<th>{esc(sym)}</th><th>Sector median</th></tr></thead><tbody>{vrows}</tbody></table>")
+
+    parts.append(peers_table(sym, peers, has_page or set(), peer_group or sector))
 
     # Revenue and profit
     st = statements.get(sym) or {}
@@ -214,6 +264,27 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
                                      "the fund's costs are already deducted from NAV."))
         parts.append(f'<p><a href="../calculators.html?fund={int(row["scheme_code"])}">Try a monthly SIP in this fund</a> '
                      "with real past NAVs.</p>")
+        bname = "Nifty 50 index fund"
+        dd = {"This fund": drawdown(series["This fund"])}
+        if bname in series:
+            dd[bname] = drawdown(series[bname])
+        if dd["This fund"].min() < -0.02:
+            parts.append("<h2>Falls from its peak</h2>")
+            parts.append(line_chart(dd, label=f"How far {name} was below its previous high", kind="pct",
+                                    note="0% means the NAV was at a new high. −20% means ₹1 lakh at the "
+                                         "previous high had become ₹0.80 lakh."))
+        roll = {"This fund": rolling_cagr(nav, 3)}
+        if bench is not None and group == "Equity":
+            roll[bname] = rolling_cagr(bench, 3).loc[lambda s: s.index >= roll["This fund"].index.min()] \
+                if not roll["This fund"].empty else None
+        if len(roll["This fund"]) > 26:
+            last5 = roll["This fund"].index[-1] - pd.DateOffset(years=5)
+            roll = {k: v.loc[v.index >= last5] for k, v in roll.items() if v is not None}
+            parts.append("<h2>Every three-year stretch</h2>")
+            parts.append(line_chart(roll, label=f"Yearly return of {name} over each three-year holding period",
+                                    kind="pct", note="Each point is the yearly return of someone who invested "
+                                                     "three years before that date and held on. A line that stays "
+                                                     "above 0% means no three-year holder lost money."))
 
     med = (lambda k: cat_row.get(f"median_{k}") if cat_row is not None else None)
     rows = [

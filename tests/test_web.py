@@ -136,3 +136,37 @@ def test_stock_with_no_prices_gets_no_page():
     prices = pd.DataFrame({"AAA.NS": [1.0, 2.0], "NEWCO.NS": [np.nan, np.nan]})
     assert bs.has_prices(prices, "AAA") and not bs.has_prices(prices, "NEWCO")
     assert not bs.has_prices(prices, "MISSING")
+
+
+def test_drawdown_and_rolling_series():
+    s = pd.Series([100.0, 120.0, 90.0, 130.0], index=pd.date_range("2024-01-05", periods=4, freq="W-FRI"))
+    dd = charts.drawdown(s)
+    assert dd.tolist() == [0.0, 0.0, -0.25, 0.0]
+    svg = charts.line_chart({"x": dd}, label="dd", kind="pct")
+    assert ">0.0%<" in svg and "-0.0%" not in svg and ">10.0%<" not in svg    # top edge is 0%
+    r = charts.rolling_cagr(series(n=1300), 3)
+    assert not r.empty and r.index.min() > series(n=1300).index.min() + pd.DateOffset(years=2)
+
+
+def test_scatter_chart_labels_and_axes():
+    pts = [{"name": f"Cat {i}", "x": 0.01 * i, "y": 0.05 + 0.01 * i, "show": True} for i in range(1, 6)]
+    svg = charts.scatter_chart(pts, label="Risk and return", x_label="Volatility", y_label="Return")
+    assert svg.count("<circle") == 5 and svg.count('class="dotlabel"') >= 3
+    assert "-5.0%" not in svg                       # volatility axis never starts below zero
+    assert charts.scatter_chart(pts[:1], label="x", x_label="a", y_label="b") == ""
+
+
+def test_stock_page_range_and_peers():
+    sp, _ = _stock_and_fund_pages()
+    s = series()
+    prices = pd.DataFrame({"TEST.NS": s, "^NSEI": series(seed=3)})
+    stock = pd.Series({"symbol": "TEST", "last_value": 150.0, "last_date": s.index[-1]})
+    fund = pd.Series({"company": "Test Ltd", "sector": "Technology", "low_52w": 100.0, "high_52w": 200.0})
+    peers = pd.DataFrame([{"symbol": "TEST", "company": "Test Ltd", "market_cap": 2e12, "cagr_3y": 0.1},
+                          {"symbol": "PEER", "company": "Peer Ltd", "market_cap": 1e12, "cagr_3y": 0.2}])
+    page = detail.stock_page("TEST", stock, fund, prices, {}, None, peers=peers, has_page={"PEER", "TEST"},
+                             peer_group="Software")
+    assert "The last 52 weeks" in page and "left:50.0%" in page and "25.0% below its 52-week high" in page
+    assert "Similar companies" in page and 'href="PEER.html"' in page and 'href="TEST.html"' not in page
+    assert "Falls from its peak" in page
+    assert not guardrail.find_violations(page)

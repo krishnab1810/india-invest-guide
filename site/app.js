@@ -87,4 +87,17 @@
     if (buttons.length) select(buttons[0]);
   });
   ids.forEach(applyFilters);
+
+  // Buttons that set a filter elsewhere on the page, e.g. a sector in the overview table.
+  document.querySelectorAll("[data-set-filter]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const sel = document.querySelector(
+        `select[data-filter-for="${b.dataset.setFilter}"][data-field="${b.dataset.field}"]`);
+      if (!sel) return;
+      sel.value = b.dataset.value;
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+      const target = document.getElementById("all-stocks") || sel;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 })();
