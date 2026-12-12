@@ -240,6 +240,11 @@ def with_total_revenue(df: pd.DataFrame) -> pd.DataFrame:
 
 STATEMENT_LINES = {"Total Revenue": "revenue", "Operating Income": "operating_income",
                    "Net Income": "net_income", "Diluted EPS": "eps"}
+# Annual cash flow and balance sheet lines for the company pages (money in crore, like the income lines).
+CASHFLOW_LINES = {"Operating Cash Flow": "operating_cash_flow", "Capital Expenditure": "capex",
+                  "Free Cash Flow": "free_cash_flow", "Cash Dividends Paid": "dividends_paid"}
+BALANCE_LINES = {"Total Debt": "total_debt", "Stockholders Equity": "equity",
+                 "Cash And Cash Equivalents": "cash", "Total Assets": "total_assets"}
 
 
 def statement_summary(symbol: str) -> dict:
@@ -272,4 +277,17 @@ def statement_summary(symbol: str) -> dict:
                     row[name] = v if name == "eps" else v / 1e7
             if row:
                 out[key][period] = row
+    # Cash flow and balance sheet, annual only: merged into the same yearly rows.
+    for attr, lines in (("cashflow", CASHFLOW_LINES), ("balance_sheet", BALANCE_LINES)):
+        try:
+            df = getattr(t, attr)
+        except Exception:
+            continue
+        if df is None or df.empty:
+            continue
+        for col in list(df.columns)[:5]:
+            period = pd.Timestamp(col).strftime("%Y-%m-%d")
+            for src, name in lines.items():
+                if src in df.index and pd.notna(df.at[src, col]):
+                    out["annual"].setdefault(period, {})[name] = float(df.at[src, col]) / 1e7
     return out

@@ -170,3 +170,54 @@ def test_stock_page_range_and_peers():
     assert "Similar companies" in page and 'href="PEER.html"' in page and 'href="TEST.html"' not in page
     assert "Falls from its peak" in page
     assert not guardrail.find_violations(page)
+
+
+def test_price_points_daily_recent_weekly_older():
+    s = series(n=1300)
+    pts = detail.price_points(s)
+    assert pts[-1][0] == s.index[-1].strftime("%Y-%m-%d")
+    recent = [p for p in pts if p[0] >= (s.index[-1] - pd.DateOffset(months=12)).strftime("%Y-%m-%d")]
+    assert len(recent) > 200 and len(pts) < 600                # daily for a year, weekly before
+
+
+def test_calendar_returns():
+    idx = pd.to_datetime(["2023-12-29", "2024-06-28", "2024-12-31", "2025-12-31", "2026-06-30"])
+    s = pd.Series([100.0, 110.0, 120.0, 90.0, 99.0], index=idx)
+    r = detail.calendar_returns(s)
+    assert list(r) == ["2024", "2025", "2026 so far"]
+    assert abs(r["2024"] - 0.2) < 1e-9 and abs(r["2025"] + 0.25) < 1e-9 and abs(r["2026 so far"] - 0.1) < 1e-9
+
+
+def _statements(lender=False):
+    years = ["2023-03-31", "2024-03-31", "2025-03-31", "2026-03-31"]
+    annual = {}
+    for i, y in enumerate(years):
+        annual[y] = {"revenue": 1000.0 * 1.15 ** i, "operating_income": 200.0 * 1.15 ** i,
+                     "net_income": 120.0 * 1.2 ** i, "eps": 10.0 + i, "operating_cash_flow": 150.0 + 10 * i,
+                     "capex": -50.0, "free_cash_flow": 100.0 + 10 * i, "total_debt": 100.0, "cash": 300.0,
+                     "equity": 900.0}
+    return {"currency": "INR", "annual": annual,
+            "quarterly": {"2026-06-30": {"revenue": 400.0, "net_income": 50.0},
+                          "2026-09-30": {"revenue": 420.0, "net_income": 55.0}}}
+
+
+def test_financials_sections_and_lender_exception():
+    html = "".join(detail.financials(_statements(), "Test Ltd", "Technology"))
+    for h in ("Revenue and profit", "Profit margins", "Earnings per share", "Latest quarters", "Cash flow",
+              "Debt and cash", "net cash of"):
+        assert h in html, h
+    bank = "".join(detail.financials(_statements(), "Test Bank", "Financial Services"))
+    assert "Cash flow</h2>" not in bank and "Debt and cash" not in bank and "borrowing and lending" in bank
+    assert "Operating margin" not in bank
+
+
+def test_standouts_are_neutral_facts():
+    stock = pd.Series({"cagr_3y": 0.20, "max_drawdown_5y": -0.6, "volatility_3y": 0.5})
+    fund = pd.Series({"roe": 0.22, "roe_sector_median": 0.15, "pe": 60.0, "pe_sector_median": 25.0,
+                      "debt_to_equity": 0.1})
+    html = detail.standouts(stock, fund, _statements(), pd.Series({"cagr_3y": 0.08}), "Technology")
+    assert "Strong points in the numbers" in html and "Points to look into" in html
+    assert "Net profit rose every year" in html and "more cash than debt" in html
+    assert "well above its sector median" in html and "fallen 60%" in html
+    assert not guardrail.find_violations(html)
+    assert detail.standouts(pd.Series(dtype=object), None, {}, None, "") == ""

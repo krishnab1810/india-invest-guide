@@ -43,6 +43,34 @@ def _metric_row(label: str, value: str, meaning: str, cls: str = "") -> str:
 
 
 # ------------------------------------------------------------------ stocks
+def price_points(s: pd.Series) -> list[list]:
+    """Closing prices for the interactive chart: daily for the last 13 months, weekly before that."""
+    s = s.dropna()
+    if s.empty:
+        return []
+    s.index = pd.to_datetime(s.index)
+    cut = s.index[-1] - pd.DateOffset(months=13)
+    older = s.loc[s.index < cut].resample("W-FRI").last().dropna()
+    both = pd.concat([older, s.loc[s.index >= cut]])
+    return [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in both.items()]
+
+
+def calendar_returns(s: pd.Series, years: int = 6) -> dict[str, float]:
+    """Price change in each calendar year (last close of the year against the year before);
+    the latest year is labelled 'YYYY so far'."""
+    s = s.dropna()
+    if s.empty:
+        return {}
+    s.index = pd.to_datetime(s.index)
+    ends = s.groupby(s.index.year).last()
+    out = {}
+    for y in ends.index[1:]:
+        label = f"{y} so far" if y == s.index[-1].year and s.index[-1].month < 12 else str(y)
+        out[label] = float(ends[y] / ends[y - 1] - 1) if (y - 1) in ends.index else None
+    out = {k: v for k, v in out.items() if v is not None}
+    return dict(list(out.items())[-years:])
+
+
 def range_52w(price, low, high) -> str:
     """Where today's price sits between its 52-week low and high, as a small bar."""
     if any(isnan(v) for v in (price, low, high)) or high <= low:
@@ -113,6 +141,7 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
             lines.append(f"Its P/E of {num(fund['pe'], 1)} is {rel} the median of its sector peers "
                          f"({num(fund['pe_sector_median'], 1)}).")
     parts.append('<div class="panel summary">' + "".join(f"<p>{l}</p>" for l in lines) + "</div>")
+    after_summary = len(parts)
     if fund is not None:
         parts.append(range_52w(stock.get("last_value"), fund.get("low_52w"), fund.get("high_52w")))
 
@@ -120,10 +149,25 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
     if ticker in prices:
         s = weekly(prices[ticker])
         n = weekly(prices["^NSEI"]) if "^NSEI" in prices else None
-        parts.append("<h2>Price over five years</h2>")
-        parts.append(line_chart({name: s, "Nifty 50": n}, label=f"{name} share price compared with the Nifty 50",
-                                rebase=True, note="Both start at 100 five years ago, so the lines show growth, "
-                                                  "not price. Weekly closing prices, dividend-adjusted."))
+        parts.append("<h2>Share price</h2>")
+        static = line_chart({name: s, "Nifty 50": n}, label=f"{name} share price compared with the Nifty 50",
+                            rebase=True, note="Both start at 100 five years ago, so the lines show growth, "
+                                              "not price. Weekly closing prices, dividend-adjusted.")
+        parts.append(f'<div class="pricechart" data-src="../data/prices/{esc(sym)}.json" '
+                     f'data-bench="../data/prices/NIFTY50.json" data-name="{esc(name)}">{static}</div>'
+                     '<p class="small muted">Dividend-adjusted closing prices. Pick a range, tick the box to '
+                     'compare with the Nifty 50, and move over the chart to read any date.</p>')
+        years = calendar_returns(prices[ticker])
+        if len(years) >= 2:
+            nyears = calendar_returns(prices["^NSEI"]) if "^NSEI" in prices else {}
+            labels = list(years)
+            parts.append("<h2>Year by year</h2>")
+            parts.append(bar_chart(labels, {name: [round(years[y] * 100, 1) for y in labels],
+                                            "Nifty 50": [round(nyears[y] * 100, 1) if y in nyears else None
+                                                         for y in labels]},
+                                   label=f"{name} price change each calendar year compared with the Nifty 50",
+                                   unit="%", note="Price change in each calendar year, in %; the latest year "
+                                                  "is the year so far. Good and bad years both happen."))
         dd = {name: drawdown(s), "Nifty 50": drawdown(n) if n is not None else None}
         if not dd[name].empty and dd[name].min() < -0.02:
             parts.append("<h2>Falls from its peak</h2>")
@@ -170,37 +214,13 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
 
     parts.append(peers_table(sym, peers, has_page or set(), peer_group or sector))
 
-    # Revenue and profit
+    # Financials and what stands out
     st = statements.get(sym) or {}
-    annual = st.get("annual") or {}
-    if annual:
-        periods = sorted(annual)[-4:]
-        cur = st.get("currency", "INR")
-        unit = "₹ crore" if cur == "INR" else f"{cur} crore"
-        rev = [annual[p].get("revenue") for p in periods]
-        prof = [annual[p].get("net_income") for p in periods]
-        parts.append("<h2>Revenue and profit</h2>")
-        parts.append(bar_chart([_fy(p) for p in periods], {"Revenue": rev, "Net profit": prof},
-                               label=f"{name} yearly revenue and net profit ({unit})", unit=f" {unit}",
-                               note=f"In {unit}; L = lakh (1L crore = ₹1 lakh crore)." if cur == "INR"
-                               else f"Reported in {cur}, in crore (10 million) {cur}; L = lakh."))
-        g_rev = _growth(rev[-1], rev[0], len(periods) - 1)
-        g_prof = _growth(prof[-1], prof[0], len(periods) - 1)
-        bits = []
-        if g_rev is not None:
-            bits.append(f"revenue grew {pct(g_rev)} a year")
-        if g_prof is not None:
-            bits.append(f"net profit {pct(g_prof)} a year")
-        if bits:
-            parts.append(f"<p>From {_fy(periods[0])} to {_fy(periods[-1])}, {' and '.join(bits)}.</p>")
-        q = st.get("quarterly") or {}
-        if q:
-            qp = sorted(q)[-5:]
-            qrows = "".join(f"<tr><td class='text'>{pd.Timestamp(p):%b %Y}</td><td>{indian(q[p]['revenue']) if q[p].get('revenue') else '–'}</td>"
-                            f"<td>{indian(q[p]['net_income']) if q[p].get('net_income') else '–'}</td>"
-                            f"<td>{num(q[p].get('eps'))}</td></tr>" for p in reversed(qp))
-            parts.append(f"<h3>Latest quarters</h3><div class='scroll'><table class='compact'><thead><tr><th class='text'>Quarter ended</th>"
-                         f"<th>Revenue ({unit})</th><th>Net profit ({unit})</th><th>EPS</th></tr></thead><tbody>{qrows}</tbody></table></div>")
+    parts.extend(financials(st, name, sector))
+    notes = standouts(stock, fund, st, nifty_row, sector)
+    if notes:
+        # Shown near the top, right after the summary panel.
+        parts.insert(after_summary, notes)
 
     # Ownership
     if fund is not None and not isnan(fund.get("held_by_promoters_insiders")):
@@ -217,7 +237,8 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
 
     if fund is not None and isinstance(fund.get("pe_label"), str):
         parts.append('<p class="small muted">Valuation labels compare numbers; they are not a view on whether to own the share.</p>')
-    return "\n".join(parts)
+    parts.append('<script src="../stockchart.js" defer></script>')
+    return "\n".join(p for p in parts if p)
 
 
 # ------------------------------------------------------------------ funds
@@ -335,3 +356,188 @@ def monthly_nav(nav: pd.Series, years: int = 10) -> list[list]:
     if out and out[-1][0] != s.index[-1].strftime("%Y-%m-%d"):
         out.append([s.index[-1].strftime("%Y-%m-%d"), round(float(s.iloc[-1]), 4)])
     return out
+
+
+# ------------------------------------------------------------------ financials
+LENDERS = ("Financial Services",)        # banks, NBFCs, insurers: debt and cash flow mean something else
+
+
+def _series(annual: dict, periods: list[str], key: str) -> list[float | None]:
+    out = []
+    for p in periods:
+        v = annual[p].get(key)
+        out.append(None if v is None or isnan(v) else float(v))
+    return out
+
+
+def _ratio(a, b):
+    return None if a is None or b is None or b == 0 else a / b
+
+
+def financials(st: dict, name: str, sector: str) -> list[str]:
+    annual = st.get("annual") or {}
+    if not annual:
+        return []
+    cur = st.get("currency", "INR")
+    unit = "₹ crore" if cur == "INR" else f"{cur} crore"
+    lakh_note = (f"In {unit}; L = lakh (1L crore = ₹1 lakh crore)." if cur == "INR"
+                 else f"Reported in {cur}, in crore (10 million) {cur}; L = lakh.")
+    periods = sorted(annual)[-4:]
+    fy = [_fy(p) for p in periods]
+    rev, prof = _series(annual, periods, "revenue"), _series(annual, periods, "net_income")
+    op = _series(annual, periods, "operating_income")
+    out = ["<h2>Revenue and profit</h2>",
+           bar_chart(fy, {"Revenue": rev, "Net profit": prof}, label=f"{name} yearly revenue and net profit ({unit})",
+                     unit=f" {unit}", note=lakh_note)]
+    g_rev = _growth(rev[-1], rev[0], len(periods) - 1)
+    g_prof = _growth(prof[-1], prof[0], len(periods) - 1)
+    bits = []
+    if g_rev is not None:
+        bits.append(f"revenue grew {pct(g_rev)} a year")
+    if g_prof is not None:
+        bits.append(f"net profit {pct(g_prof)} a year")
+    if bits:
+        out.append(f"<p>From {_fy(periods[0])} to {_fy(periods[-1])}, {' and '.join(bits)}.</p>")
+
+    # Margins
+    opm = [_ratio(o, r) for o, r in zip(op, rev)]
+    npm = [_ratio(n, r) for n, r in zip(prof, rev)]
+    if sum(v is not None for v in npm) >= 2:
+        series = {"Net margin": [round(v * 100, 1) if v is not None else None for v in npm]}
+        if sector not in LENDERS and sum(v is not None for v in opm) >= 2:
+            series = {"Operating margin": [round(v * 100, 1) if v is not None else None for v in opm], **series}
+        out += ["<h3>Profit margins</h3>",
+                bar_chart(fy, series, label=f"{name} profit margins by year (%)", unit="%",
+                          note="Profit as a share of revenue, in %. " + (
+                              "Operating margin is profit from the business before interest and tax; net margin "
+                              "is what is left for shareholders." if "Operating margin" in series
+                              else "Net margin is what is left for shareholders."))]
+
+    # EPS
+    eps = _series(annual, periods, "eps")
+    if sum(v is not None for v in eps) >= 2:
+        out += ["<h3>Earnings per share</h3>",
+                bar_chart(fy, {"EPS": eps}, label=f"{name} earnings per share by year",
+                          unit=f" {'₹' if cur == 'INR' else cur}",
+                          note=f"Net profit divided by the number of shares, in {'₹' if cur == 'INR' else cur}. "
+                               "Share price divided by EPS gives the P/E.")]
+
+    # Quarterly
+    q = st.get("quarterly") or {}
+    if len(q) >= 2:
+        qp = sorted(q)[-5:]
+        ql = [pd.Timestamp(p).strftime("%b %y") for p in qp]
+        qrev, qprof = _series(q, qp, "revenue"), _series(q, qp, "net_income")
+        series = {k: v for k, v in (("Revenue", qrev), ("Net profit", qprof)) if any(x is not None for x in v)}
+        if series:
+            out += ["<h3>Latest quarters</h3>",
+                    bar_chart(ql, series, label=f"{name} quarterly revenue and net profit ({unit})", unit=f" {unit}",
+                              note=f"Three-month results, in {unit}. Many businesses are seasonal, so compare a "
+                                   "quarter with the same quarter a year earlier.")]
+        qrows = "".join(f"<tr><td class='text'>{pd.Timestamp(p):%b %Y}</td><td>{indian(q[p]['revenue']) if q[p].get('revenue') else '–'}</td>"
+                        f"<td>{indian(q[p]['net_income']) if q[p].get('net_income') else '–'}</td>"
+                        f"<td>{num(q[p].get('eps'))}</td></tr>" for p in reversed(qp))
+        out.append(f"<div class='scroll'><table class='compact'><thead><tr><th class='text'>Quarter ended</th>"
+                   f"<th>Revenue ({unit})</th><th>Net profit ({unit})</th><th>EPS</th></tr></thead><tbody>{qrows}</tbody></table></div>")
+
+    # Cash flow and debt (not meaningful the same way for lenders)
+    if sector in LENDERS:
+        if any(annual[p].get("operating_cash_flow") is not None for p in periods):
+            out.append("<p class='small muted'>Cash flow and debt charts are left out for banks, lenders and "
+                       "insurers: borrowing and lending is their business, so these numbers don't mean what they "
+                       "do for other companies.</p>")
+        return out
+    ocf, capex, fcf = (_series(annual, periods, k) for k in ("operating_cash_flow", "capex", "free_cash_flow"))
+    if sum(v is not None for v in ocf) >= 2:
+        out += ["<h2>Cash flow</h2>",
+                bar_chart(fy, {"Cash from operations": ocf,
+                               "Spent on assets (capex)": [abs(v) if v is not None else None for v in capex],
+                               "Free cash flow": fcf},
+                          label=f"{name} cash from operations, capital spending and free cash flow ({unit})",
+                          unit=f" {unit}", note=f"{lakh_note} Free cash flow is the cash from running the business "
+                                                "minus what was spent on factories, equipment and other assets.")]
+        conv = [_ratio(o, n) for o, n in zip(ocf, prof)]
+        good = [c for c in conv if c is not None]
+        if good:
+            avg = sum(good) / len(good)
+            out.append(f"<p>Over these years, cash from operations averaged {num(avg, 1)}× net profit. "
+                       "Around 1× or more means reported profit has been turning into actual cash.</p>")
+    debt, cash, eq = (_series(annual, periods, k) for k in ("total_debt", "cash", "equity"))
+    if sum(v is not None for v in debt) >= 2:
+        out += ["<h2>Debt and cash</h2>",
+                bar_chart(fy, {"Total debt": debt, "Cash": cash},
+                          label=f"{name} total debt and cash at each year end ({unit})", unit=f" {unit}",
+                          note=f"{lakh_note} Year-end balances. Debt includes lease liabilities where reported.")]
+        if debt[-1] is not None and cash[-1] is not None:
+            net = debt[-1] - cash[-1]
+            de = _ratio(debt[-1], eq[-1])
+            line = (f"At the end of {fy[-1]} it had more cash than debt (net cash of {indian(-net)} {unit})."
+                    if net < 0 else f"At the end of {fy[-1]}, debt exceeded cash by {indian(net)} {unit}.")
+            if de is not None:
+                line += f" Debt was {num(de)}× shareholders' equity."
+            out.append(f"<p>{line}</p>")
+    return out
+
+
+def standouts(stock: pd.Series, fund: pd.Series | None, st: dict, nifty_row: pd.Series | None, sector: str) -> str:
+    """Plain facts that stand out, in two lists. Describes the numbers only; no view on owning the share."""
+    good, check = [], []
+    f = fund if fund is not None else pd.Series(dtype=object)
+    roe, roe_med = f.get("roe"), f.get("roe_sector_median")
+    if not isnan(roe) and roe >= 0.15:
+        good.append(f"Return on equity of {pct(roe)}" + (f", above its sector's {pct(roe_med)}" if not isnan(roe_med)
+                                                         and roe > roe_med else "") + ".")
+    c3, n3 = stock.get("cagr_3y"), (nifty_row.get("cagr_3y") if nifty_row is not None else None)
+    if not isnan(c3) and not isnan(n3):
+        if c3 > n3:
+            good.append(f"Share price grew {pct(c3)} a year over three years, ahead of the Nifty 50's {pct(n3)}.")
+        elif c3 < n3 - 0.05:
+            check.append(f"Share price grew {pct(c3)} a year over three years, behind the Nifty 50's {pct(n3)}.")
+    annual = st.get("annual") or {}
+    periods = sorted(annual)[-4:]
+    rev = _series(annual, periods, "revenue") if periods else []
+    prof = _series(annual, periods, "net_income") if periods else []
+    g = _growth(rev[-1], rev[0], len(rev) - 1) if len(rev) >= 3 else None
+    if g is not None and g >= 0.10:
+        good.append(f"Revenue grew {pct(g)} a year from {_fy(periods[0])} to {_fy(periods[-1])}.")
+    if len(prof) >= 3 and all(p is not None for p in prof):
+        if all(b > a for a, b in zip(prof, prof[1:])):
+            good.append(f"Net profit rose every year from {_fy(periods[0])} to {_fy(periods[-1])}.")
+        elif prof[-1] < prof[-2]:
+            check.append(f"Net profit fell in {_fy(periods[-1])}, from {indian(prof[-2])} to {indian(prof[-1])} crore.")
+        if prof[-1] < 0:
+            check.append(f"It made a loss in {_fy(periods[-1])}.")
+    if sector not in LENDERS and periods:
+        fcf = [v for v in _series(annual, periods, "free_cash_flow") if v is not None]
+        if len(fcf) >= 3 and all(v > 0 for v in fcf):
+            good.append("Free cash flow was positive in every year shown.")
+        elif len(fcf) >= 3 and sum(v < 0 for v in fcf) >= 2:
+            check.append(f"Free cash flow was negative in {sum(v < 0 for v in fcf)} of the last {len(fcf)} years.")
+        last = annual[periods[-1]]
+        d, c = last.get("total_debt"), last.get("cash")
+        if d is not None and c is not None and c > d:
+            good.append("It holds more cash than debt.")
+        de = f.get("debt_to_equity")
+        if not isnan(de) and de > 1:                      # stored as a ratio (Yahoo's % / 100)
+            check.append(f"Debt is {num(de)}× shareholders' equity, which is high for a non-financial company.")
+    pe, pe_med = f.get("pe"), f.get("pe_sector_median")
+    if not isnan(pe) and not isnan(pe_med) and pe_med > 0 and pe > 1.5 * pe_med:
+        check.append(f"P/E of {num(pe, 1)} is well above its sector median of {num(pe_med, 1)}: "
+                     "the price already assumes faster growth than its peers.")
+    dd = stock.get("max_drawdown_5y")
+    if not isnan(dd) and dd < -0.5:
+        check.append(f"It has fallen {pct(abs(dd), 0)} from a peak in the last five years.")
+    vol = stock.get("volatility_3y")
+    if not isnan(vol) and vol > 0.45:
+        check.append(f"Price swings are large: volatility of {pct(vol)} a year.")
+    if not good and not check:
+        return ""
+    lst = lambda items: "".join(f"<li>{esc(i)}</li>" for i in items)
+    cols = ""
+    if good:
+        cols += f'<div class="so-col so-good"><h3>Strong points in the numbers</h3><ul>{lst(good)}</ul></div>'
+    if check:
+        cols += f'<div class="so-col so-check"><h3>Points to look into</h3><ul>{lst(check)}</ul></div>'
+    return (f'<h2>What stands out</h2><div class="standouts">{cols}</div>'
+            '<p class="small muted">Picked automatically from the numbers on this page. They describe the past and '
+            'are not a view on whether to own the share.</p>')

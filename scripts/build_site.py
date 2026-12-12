@@ -719,10 +719,14 @@ def build_details(ctx: dict, updated: str) -> int:
         if not ctx["fund_ratios"].empty else pd.DataFrame()
     nifty = ctx["indices"].set_index("index").loc["Nifty 50"] if not ctx["indices"].empty and \
         "Nifty 50" in set(ctx["indices"]["index"]) else None
+    (OUT / "data" / "prices").mkdir(parents=True, exist_ok=True)
+    if "^NSEI" in prices:
+        (OUT / "data" / "prices" / "NIFTY50.json").write_text(json.dumps(detail.price_points(prices["^NSEI"])))
     for _, s in ctx["stocks"].iterrows():
         sym = s["symbol"]
         if not has_prices(prices, sym) or pd.isna(s.get("last_date")):
             continue          # e.g. a new listing with no trading history yet
+        (OUT / "data" / "prices" / f"{sym}.json").write_text(json.dumps(detail.price_points(prices[f"{sym}.NS"])))
         f = fu.loc[sym] if sym in fu.index else None
         name = f.get("company") if f is not None and isinstance(f.get("company"), str) else sym
         peers, group = similar_companies(universe, sym)
@@ -776,7 +780,7 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png", "stockchart.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
     shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
 
