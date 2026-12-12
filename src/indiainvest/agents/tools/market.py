@@ -147,6 +147,8 @@ def financial_statements(symbol: str, statement: str, period: str = "annual") ->
             ("balance", "annual"): "balance_sheet", ("balance", "quarterly"): "quarterly_balance_sheet",
             ("cashflow", "annual"): "cashflow", ("cashflow", "quarterly"): "quarterly_cashflow"}
     df = getattr(t, attr[(statement, period)])
+    if statement == "income":
+        df = equity.with_total_revenue(df)
     if df is None or df.empty:
         raise ValueError(f"No {period} {statement} statement available for {symbol}.")
     rows = [r for r in STATEMENT_ROWS[statement] if r in df.index]

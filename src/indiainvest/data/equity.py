@@ -221,6 +221,23 @@ def fetch_fundamentals(symbols: list[str], pause: float = 0.3) -> pd.DataFrame:
     return pd.DataFrame(rows)[cols]
 
 
+REVENUE_FALLBACKS = ("Operating Revenue",)
+
+
+def with_total_revenue(df: pd.DataFrame) -> pd.DataFrame:
+    """Yahoo sometimes drops the "Total Revenue" line and reports only "Operating Revenue".
+    Fill Total Revenue from it so every caller finds revenue under one name."""
+    if df is None or df.empty:
+        return df
+    for alt in REVENUE_FALLBACKS:
+        if alt in df.index:
+            df = df.copy()
+            total = df.loc["Total Revenue"] if "Total Revenue" in df.index else pd.Series(float("nan"), index=df.columns)
+            df.loc["Total Revenue"] = total.combine_first(df.loc[alt])
+            break
+    return df
+
+
 STATEMENT_LINES = {"Total Revenue": "revenue", "Operating Income": "operating_income",
                    "Net Income": "net_income", "Diluted EPS": "eps"}
 
@@ -241,6 +258,7 @@ def statement_summary(symbol: str) -> dict:
     for key, attr in (("annual", "income_stmt"), ("quarterly", "quarterly_income_stmt")):
         try:
             df = getattr(t, attr)
+            df = with_total_revenue(df)
         except Exception:
             continue
         if df is None or df.empty:

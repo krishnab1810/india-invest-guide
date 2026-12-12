@@ -125,3 +125,14 @@ def test_site_builds_detail_pages_from_sample():
     assert 'href="stocks/RELIANCE.html"' in (out / "stocks.html").read_text()
     for f in list((out / "stocks").glob("*.html")) + list((out / "funds").glob("*.html"))[:20]:
         assert not guardrail.find_violations(f.read_text()), f.name
+
+
+def test_stock_with_no_prices_gets_no_page():
+    """A new listing can join the index before it trades (Bagmane REIT, Dec 2026): its price column is
+    empty and its last_date blank. The site must still build, without a page for it."""
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    prices = pd.DataFrame({"AAA.NS": [1.0, 2.0], "NEWCO.NS": [np.nan, np.nan]})
+    assert bs.has_prices(prices, "AAA") and not bs.has_prices(prices, "NEWCO")
+    assert not bs.has_prices(prices, "MISSING")

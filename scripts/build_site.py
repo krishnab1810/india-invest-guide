@@ -433,6 +433,12 @@ def link_fund(ctx, r) -> str:
     return esc(r["scheme_name"])
 
 
+def has_prices(prices, sym: str) -> bool:
+    """True if the stock has at least one price; new listings can appear in the index before they trade."""
+    col = f"{sym}.NS"
+    return col in prices and not prices[col].dropna().empty
+
+
 def link_stock(ctx, sym: str, company: str) -> str:
     inner = f"<strong>{esc(sym)}</strong><div class=small>{esc(company)}</div>"
     if sym in ctx.get("stock_pages", set()):
@@ -645,8 +651,8 @@ def build_details(ctx: dict, updated: str) -> int:
         "Nifty 50" in set(ctx["indices"]["index"]) else None
     for _, s in ctx["stocks"].iterrows():
         sym = s["symbol"]
-        if f"{sym}.NS" not in prices:
-            continue
+        if not has_prices(prices, sym) or pd.isna(s.get("last_date")):
+            continue          # e.g. a new listing with no trading history yet
         f = fu.loc[sym] if sym in fu.index else None
         name = f.get("company") if f is not None and isinstance(f.get("company"), str) else sym
         body = detail.stock_page(sym, s, f, prices, raw["statements"], nifty)
@@ -732,7 +738,7 @@ def main() -> int:
         "fund_pages": set(),
         "stock_pages": set(),
     }
-    ctx["stock_pages"] = {s for s in ctx["stocks"].get("symbol", []) if f"{s}.NS" in ctx["raw"]["prices"]}
+    ctx["stock_pages"] = {s for s in ctx["stocks"].get("symbol", []) if has_prices(ctx["raw"]["prices"], s)}
     details = build_details(ctx, updated)
     pages = {
         "index.html": ("Indian stocks and mutual funds, explained", home),
