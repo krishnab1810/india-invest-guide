@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parents[3] / "config" / "site.json"
-DEFAULTS = {"name": "India Invest Guide", "url": "", "contact_email": "", "goatcounter_code": "", "owner_line": ""}
+DEFAULTS = {"name": "India Invest Guide", "url": "", "contact_email": "", "goatcounter_code": "", "owner_line": "", "designer": ""}
 
 
 def load(path: Path = CONFIG) -> dict:
@@ -42,3 +42,9 @@ def analytics_snippet() -> str:
         return ""
     return (f'<script data-goatcounter="https://{escape(code)}.goatcounter.com/count" async '
             'src="https://gc.zgo.at/count.js"></script>')
+
+
+def credit_html() -> str:
+    """Quiet designer credit for the footer."""
+    who = SITE["designer"]
+    return f'<p class="credit">Designed &amp; built by <span>{escape(who)}</span></p>' if who else ""

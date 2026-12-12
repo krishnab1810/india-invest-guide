@@ -88,6 +88,16 @@
   });
   ids.forEach(applyFilters);
 
+  // The big search box on the home page cover opens the site search in the header.
+  document.querySelectorAll("[data-focus-search]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const input = document.querySelector("#site-search input");
+      if (!input) return;
+      input.scrollIntoView({ block: "center", behavior: "smooth" });
+      input.focus({ preventScroll: true });
+    });
+  });
+
   // Buttons that set a filter elsewhere on the page, e.g. a sector in the overview table.
   document.querySelectorAll("[data-set-filter]").forEach((b) => {
     b.addEventListener("click", () => {
