@@ -38,7 +38,7 @@ NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "
 
 
 from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index
-from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html  # noqa: E402
+from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html, credit_html  # noqa: E402
 from indiainvest.web.charts import line_chart, scatter_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -81,7 +81,7 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | {esc(SITE["name"])}</title>
 <meta name="description" content="{desc}">
-{share}{social}<link rel="preload" href="{up}fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{('<meta name="author" content="' + esc(SITE["designer"]) + '">' + chr(10)) if SITE["designer"] else ""}{share}{social}<link rel="preload" href="{up}fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231c2340'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e3a21a' font-family='Georgia'>₹</text></svg>">
 </head>
@@ -99,6 +99,7 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <footer class="site-foot"><div class="wrap">
 <p>{esc(DISCLAIMER)}</p>
 <p>Data last updated {esc(updated)}. {legal_links}{" · " + contact if contact else ""}</p>
+{credit_html()}
 </div></footer>
 <script src="{up}app.js"></script>
 <script src="{up}search.js"></script>
@@ -137,7 +138,7 @@ def hero(cat: pd.DataFrame, funds: pd.DataFrame, indices: pd.DataFrame) -> str:
             bench = float(b.median())
             items.append(("Nifty 50 index fund", "the benchmark, dividends included", bench, True))
     if not items:
-        return "<section class='hero'><h1>Indian stocks and mutual funds, explained</h1></section>"
+        return ""
     items.sort(key=lambda t: t[2], reverse=True)
     vals = [1e5 * (1 + c) ** 3 for _, _, c, _ in items]
     # Bars show the gain on top of the ₹1 lakh, so differences between categories are visible.
@@ -160,7 +161,7 @@ def hero(cat: pd.DataFrame, funds: pd.DataFrame, indices: pd.DataFrame) -> str:
     lede += (f"The typical {best[0].lower()} turned it into {lakh(vals[0])}. "
              f"In {beat} of {len(cat)} equity fund categories, most funds beat the index.")
     return f"""<section class="hero">
-<h1>What ₹1 lakh became in three years</h1>
+<h2>What ₹1 lakh became in three years</h2>
 <p class="lede">{esc(lede)}</p>
 <ul class="rupee-bars" aria-label="Value of ₹1 lakh after three years">{''.join(lis)}</ul>
 <p class="rupee-note">Bar length shows the gain on top of the ₹1 lakh. Direct-plan, growth-option funds;
@@ -208,24 +209,97 @@ def research_list(items: list[dict], limit: int | None = None) -> str:
     return f'<ul class="report-list">{lis}</ul>'
 
 
+ICONS = {   # simple 24px line icons, drawn in currentColor
+    "funds": '<path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/>',
+    "stocks": '<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>',
+    "commodities": '<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.75 1.75 0 010 3.5h-3a1.75 1.75 0 000 3.5h4"/>',
+    "bonds": '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>',
+    "ipo": '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/>',
+    "calculators": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+    "research": '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    "learn": '<path d="M4 6l8-3 8 3-8 3z"/><path d="M7 8v5c0 1.7 2.2 3 5 3s5-1.3 5-3V8"/>',
+}
+
+
+def icon(name: str) -> str:
+    return (f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
+def cover_line(prices: pd.DataFrame) -> str:
+    """The Nifty 50's real five-year path, drawn faintly across the cover as decoration."""
+    if "^NSEI" not in prices:
+        return ""
+    s = weekly(prices["^NSEI"], 5)
+    if len(s) < 10:
+        return ""
+    lo, hi = float(s.min()), float(s.max())
+    n = len(s) - 1
+    pts = " ".join(f"{i / n * 1200:.1f},{(1 - (float(v) - lo) / (hi - lo or 1)) * 150 + 20:.1f}"
+                   for i, v in enumerate(s.values))
+    return (f'<svg class="cover-line" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline points="{pts}"/><polygon points="0,190 {pts} 1200,190"/></svg>')
+
+
+def cover(ctx) -> str:
+    nstocks, nfunds = len(ctx["stock_pages"]), len(ctx["fund_pages"])
+    ncat = ctx["cat"]["category"].nunique() if not ctx["cat"].empty else 0
+    tiles = [(f"{nstocks:,}", "stocks covered"), (f"{nfunds:,}", "mutual funds tracked"),
+             (str(ncat), "SEBI fund categories")]
+    idx = ctx["indices"].set_index("index") if not ctx["indices"].empty else pd.DataFrame()
+    if "Nifty 50" in idx.index:
+        r = idx.loc["Nifty 50"]
+        tiles.append((num(r["last_value"], 0), f"Nifty 50, {pct(r['cagr_1y'])} in a year"))
+    repo = ctx["policy"].get("rbi", {}).get("repo_rate")
+    if repo is not None:
+        tiles.append((pct(repo, 2), "RBI repo rate"))
+    tiles_html = "".join(f'<li><strong>{esc(v)}</strong><span>{esc(k)}</span></li>' for v, k in tiles)
+    sig = (f'<p class="signature">Designed by <span>{esc(SITE["designer"])}</span></p>'
+           if SITE["designer"] else "")
+    return f"""<section class="cover">
+{cover_line(ctx["raw"]["prices"])}
+<div class="cover-inner">
+<p class="eyebrow">Free · No login · Updated every trading night</p>
+<h1>Indian stocks and mutual funds, <em>explained.</em></h1>
+<p class="cover-lede">Returns, risk and worst falls for every Nifty 500 company and every direct-plan fund, with
+each number told in plain English. No tips, no ads, no jargon left unexplained.</p>
+<div class="cover-actions">
+<button type="button" class="cover-search" data-focus-search>{icon("research")}<span>Search any stock or fund…</span><kbd>/</kbd></button>
+<a class="btn" href="stocks.html">Explore stocks</a><a class="btn ghost" href="funds.html">Compare funds</a>
+</div>
+<ul class="cover-stats">{tiles_html}</ul>
+{sig}
+</div>
+</section>"""
+
+
+SECTIONS = [
+    ("funds", "funds.html", "Mutual funds", "Every direct-plan equity, debt and hybrid fund, ranked on returns, "
+     "risk and consistency within its SEBI category."),
+    ("stocks", "stocks.html", "Stocks", "About 500 of India's largest companies: performance, worst falls, "
+     "financials, and how each is priced against its sector."),
+    ("commodities", "commodities.html", "Commodities", "Gold, silver and crude oil in rupees, year by year, "
+     "and how they moved compared with shares."),
+    ("bonds", "bonds.html", "Bonds", "India's interest rates, what rising yields do to bond prices, and a "
+     "calculator to try it."),
+    ("ipo", "ipo.html", "IPOs", "How an IPO works in India, mainboard versus SME, and a lot-size and "
+     "listing-gain calculator."),
+    ("calculators", "calculators.html", "Calculators", "SIP and lump-sum calculators, and a replay of a real "
+     "fund's past NAVs."),
+    ("research", "research.html", "Research", "Reports by an AI research team that cites every number and "
+     "sets out the bull and bear case."),
+    ("learn", "learn.html", "Learn", "Plain-English explanations of every number on the site, from CAGR to "
+     "drawdown."),
+]
+
+
 def home(ctx) -> str:
-    body = hero(ctx["cat"], ctx["funds"], ctx["indices"])
+    body = cover(ctx)
+    body += hero(ctx["cat"], ctx["funds"], ctx["indices"])
     body += market_strip(ctx["indices"], ctx["policy"])
-    body += """<h2>What's on this site</h2><div class="cols three">
-<div><h3><a href="funds.html">Mutual funds</a></h3><p>Every direct-plan equity, debt and hybrid fund in
-22 SEBI categories, ranked on returns, risk and consistency. Sort and search all of them.</p></div>
-<div><h3><a href="stocks.html">Stocks</a></h3><p>About 500 of India’s largest listed companies: how they have performed, how
-bumpy the ride was, and whether they are priced above or below their sector peers.</p></div>
-<div><h3><a href="commodities.html">Commodities</a></h3><p>Gold, silver and crude oil in rupees, the rupee itself and a
-gold ETF: year-by-year returns and how each has moved compared with shares.</p></div>
-<div><h3><a href="bonds.html">Bonds</a></h3><p>India's 10-year and 3-month rates, what rising yields do to bond
-prices and bond funds, and a calculator to try it yourself.</p></div>
-<div><h3><a href="ipo.html">IPOs</a></h3><p>How an IPO works in India, who can bid, mainboard versus SME, what to
-read in the prospectus, and a calculator for lot size and listing-day gains.</p></div>
-<div><h3><a href="research.html">Research</a></h3><p>Reports written by an AI research team that
-checks live data, cites every number and lays out the bull and bear case.</p></div>
-<div><h3><a href="learn.html">Learn</a></h3><p>Plain-English explanations of every number on the
-site, from CAGR to P/E to drawdown.</p></div></div>"""
+    cards = "".join(f'<li><a class="card" href="{h}">{icon(k)}<strong>{esc(t)}</strong><span>{esc(d)}</span></a></li>'
+                    for k, h, t, d in SECTIONS)
+    body += f'<h2>Explore the site</h2><ul class="cards">{cards}</ul>'
     body += "<h2>Latest research</h2>" + research_list(ctx["research"], 5)
     body += disclaimer_box()
     return body

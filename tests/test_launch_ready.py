@@ -102,3 +102,15 @@ def test_pages_have_link_preview_image():
     html = mod.page("index.html", "Home", "<h1>x</h1>", "today")
     assert 'property="og:image"' in html and "og.png" in html and "summary_large_image" in html
     assert (root / "site" / "og.png").exists()
+
+
+def test_designer_credit_on_every_page():
+    import importlib.util
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("build_site", root / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    html = mod.page("stocks.html", "Stocks", "<h1>x</h1>", "today")
+    assert 'class="credit"' in html and "Krishna Umesh Boob" in html
+    assert '<meta name="author" content="Krishna Umesh Boob">' in html
