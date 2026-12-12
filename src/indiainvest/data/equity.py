@@ -290,4 +290,19 @@ def statement_summary(symbol: str) -> dict:
             for src, name in lines.items():
                 if src in df.index and pd.notna(df.at[src, col]):
                     out["annual"].setdefault(period, {})[name] = float(df.at[src, col]) / 1e7
+            if attr == "balance_sheet":
+                for src in ("Ordinary Shares Number", "Share Issued"):     # share count, not scaled
+                    if src in df.index and pd.notna(df.at[src, col]):
+                        out["annual"].setdefault(period, {})["shares"] = float(df.at[src, col])
+                        break
+    # Dividends per share by calendar year (₹, as paid), last 7 years.
+    try:
+        div = t.dividends
+    except Exception:
+        div = None
+    if div is not None and len(div):
+        div.index = pd.to_datetime(div.index).tz_localize(None) if getattr(div.index, "tz", None) else pd.to_datetime(div.index)
+        by_year = div.groupby(div.index.year).sum()
+        out["dividends"] = {str(int(y)): round(float(v), 4) for y, v in by_year.items()
+                            if y >= pd.Timestamp.today().year - 7 and v > 0}
     return out

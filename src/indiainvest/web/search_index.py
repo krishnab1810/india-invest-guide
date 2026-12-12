@@ -16,6 +16,11 @@ SITE_URL = SITE["url"] or "https://example.invalid/"
 
 # Pages and things people look for that have no detail page of their own.
 TOPICS = [
+    ("Tool", "Tax on investment gains", "LTCG, STCG and a tax calculator", "tax.html",
+     "tax ltcg stcg capital gains 12.5 20 1.25 lakh exemption calculator debt fund slab income tax"),
+    ("Page", "This week in the market", "Gainers, fallers, sectors and 52-week highs", "week.html",
+     "this week weekly gainers losers top movers market today sectors 52 week high low"),
+    ("Page", "My list", "Your starred stocks and funds", "mylist.html", "watchlist my list favourites starred saved"),
     ("Tool", "Stock screener", "Filter stocks by return, risk, P/E, ROE and debt", "screener.html",
      "screener screen filter scan stocks low pe high roe debt free dividend"),
     ("Tool", "Compare stocks and funds", "Two or three side by side", "compare.html",

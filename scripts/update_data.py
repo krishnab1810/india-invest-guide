@@ -192,6 +192,18 @@ def update_mutual_funds(settings: dict, status: dict) -> dict:
     funds = funds.sort_values(["asset_group", "category", "category_rank"], na_position="last")
     funds.to_csv(float_format="%.6f", path_or_buf=config.MF_DIR / "fund_metrics.csv", index=False)
 
+    # Expense ratios (kept from the last good download if today's fails).
+    try:
+        ter = mf.match_expense_ratios(funds, mf.fetch_expense_ratios(session))
+        if len(ter) < len(funds) * 0.5:
+            raise ValueError(f"only {len(ter)} of {len(funds)} funds matched")
+        ter.to_csv(config.MF_DIR / "expense_ratios.csv", index=False, float_format="%.6f")
+        status["expense_ratios"] = "ok"
+        log(f"Expense ratios: {len(ter)}/{len(funds)} funds")
+    except Exception as err:
+        status["expense_ratios"] = f"failed ({type(err).__name__}); kept previous"
+        traceback.print_exc()
+
     cat = compare.category_summary(funds, out["bench_row"])
     cat.insert(0, "asset_group", cat.index.str.lower().map(group_of))
     # Only equity funds are fairly compared with the Nifty 50.

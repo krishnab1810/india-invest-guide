@@ -188,10 +188,11 @@
       ["Debt / equity", (c) => num(c.d.de)], ["Dividend yield", (c) => pct(c.d.dy, 2)]);
     if (anyF) rows.push(
       ["Sharpe ratio", (c) => num(c.d.sh)], ["Consistency (3-year periods that made money)", (c) => pct(c.d.cons, 0)],
-      ["Rank in category", (c) => (c.d.rank ? `${c.d.rank} of ${c.d.of}` : "–")]);
+      ["Rank in category", (c) => (c.d.rank ? `${c.d.rank} of ${c.d.of}` : "–")],
+      ["Cost a year (expense ratio)", (c) => pct(c.d.ter, 2)]);
     const head = chosen.map((c, i) => `<th scope="col"><span class="key-dot ${COLORS[i]}"></span>${esc(c.name)}</th>`).join("");
     const body = rows.map(([label, f]) => `<tr><th scope="row" class="text">${label}</th>` +
-      chosen.map((c) => `<td>${c.kind === "s" && /Sharpe|Consistency|Rank/.test(label) ||
+      chosen.map((c) => `<td>${c.kind === "s" && /Sharpe|Consistency|Rank|Cost/.test(label) ||
         c.kind === "f" && /Market cap|P\/E|P\/B|ROE|Debt|Dividend/.test(label) ? "–" : f(c)}</td>`).join("") + "</tr>").join("");
     return `<h2>Side by side</h2><div class="scroll"><table class="metrics cmp-table"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
       `<p class="small muted">Stocks are measured on price; funds on NAV after costs. <a href="learn.html">What these numbers mean</a>.</p>`;

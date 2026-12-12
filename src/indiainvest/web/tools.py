@@ -49,7 +49,7 @@ def fund_records(funds: pd.DataFrame, pages: set) -> list[dict]:
     cols = {"scheme_code": "c", "scheme_name": "n", "fund_house": "h", "category": "cat", "asset_group": "g",
             "cagr_1y": "r1", "cagr_3y": "r3", "cagr_5y": "r5", "volatility_3y": "vol", "sharpe_3y": "sh",
             "max_drawdown_5y": "dd", "roll3y_pct_positive": "cons", "category_rank": "rank",
-            "funds_in_category": "of", "beta_3y": "beta", "alpha_3y": "alpha"}
+            "funds_in_category": "of", "beta_3y": "beta", "alpha_3y": "alpha", "ter_direct": "ter"}
     out = []
     for _, r in funds.iterrows():
         code = int(r["scheme_code"])

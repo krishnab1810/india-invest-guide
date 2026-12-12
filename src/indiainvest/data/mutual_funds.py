@@ -7,6 +7,7 @@ Sources
 
 from __future__ import annotations
 
+import io
 import re
 import time
 from typing import Iterable
@@ -251,3 +252,45 @@ def fetch_nav_history(code: int, session: requests.Session | None = None,
             last_err = err
             time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"NAV history for {code} failed: {last_err}")
+
+
+# ------------------------------------------------------------------ expense ratios
+# AMFI publishes every scheme's Total Expense Ratio (TER). An open, MIT-licensed tracker republishes the latest
+# AMFI figures daily as one CSV (github.com/captn3m0/india-mutual-fund-ter-tracker); reading that is simpler and
+# steadier than AMFI's own export.
+TER_URL = "https://raw.githubusercontent.com/captn3m0/india-mutual-fund-ter-tracker/main/data.csv"
+TER_SOURCE = "AMFI, via the open india-mutual-fund-ter-tracker"
+
+
+def _ter_key(name: str) -> str:
+    s = str(name).lower().replace("&", " and ")
+    s = re.sub(r"\b(the|fund|scheme|plan|direct|regular|growth|option)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def fetch_expense_ratios(session=None, url: str = TER_URL) -> pd.DataFrame:
+    get = (session or requests).get
+    r = get(url, timeout=60)
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text))
+    need = {"Scheme Name", "Direct Plan - Total TER (%)", "Regular Plan - Total TER (%)"}
+    if not need <= set(df.columns):
+        raise ValueError(f"TER file columns changed: {sorted(set(df.columns))[:6]}")
+    return df
+
+
+def match_expense_ratios(funds: pd.DataFrame, ter: pd.DataFrame) -> pd.DataFrame:
+    """scheme_code, ter_direct, ter_regular (fractions) for the funds whose names match."""
+    lookup = {}
+    for _, r in ter.iterrows():
+        lookup.setdefault(_ter_key(r["Scheme Name"]), r)
+    rows = []
+    for _, f in funds.iterrows():
+        m = lookup.get(_ter_key(f["scheme_name"]))
+        if m is None:
+            continue
+        d, g = m["Direct Plan - Total TER (%)"], m["Regular Plan - Total TER (%)"]
+        if pd.notna(d) and 0 < float(d) < 5:
+            rows.append({"scheme_code": int(f["scheme_code"]), "ter_direct": round(float(d) / 100, 6),
+                         "ter_regular": round(float(g) / 100, 6) if pd.notna(g) and float(g) > 0 else float("nan")})
+    return pd.DataFrame(rows, columns=["scheme_code", "ter_direct", "ter_regular"])

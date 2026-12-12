@@ -71,6 +71,11 @@ def calendar_returns(s: pd.Series, years: int = 6) -> dict[str, float]:
     return dict(list(out.items())[-years:])
 
 
+def watch_button(key: str) -> str:
+    return (f'<button type="button" class="watch" data-watch="{esc(key)}" aria-pressed="false">'
+            '<span class="ico" aria-hidden="true">☆</span> <span class="lbl">Add to my list</span></button>')
+
+
 def range_52w(price, low, high) -> str:
     """Where today's price sits between its 52-week low and high, as a small bar."""
     if any(isnan(v) for v in (price, low, high)) or high <= low:
@@ -117,6 +122,7 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
     ticker = f"{sym}.NS"
     parts = [f'<p class="crumbs"><a href="../stocks.html">Stocks</a></p>',
              f"<h1>{esc(name)}</h1>",
+             watch_button(f"s:{sym}"),
              f'<p class="lede">{esc(sym)} on NSE{", " + esc(sector) if sector else ""}. '
              f'Last close ₹{num(stock["last_value"], 2)} on {esc(pd.Timestamp(stock["last_date"]).strftime("%d %b %Y"))}.</p>']
 
@@ -169,6 +175,8 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
                                    label=f"{name} price change each calendar year compared with the Nifty 50",
                                    unit="%", note="Price change in each calendar year, in %; the latest year "
                                                   "is the year so far. Good and bad years both happen."))
+        parts.append(sip_section(prices[ticker], prices["^NSEI"] if "^NSEI" in prices else None, name,
+                                 "Nifty 50"))
         dd = {name: drawdown(s), "Nifty 50": drawdown(n) if n is not None else None}
         if not dd[name].empty and dd[name].min() < -0.02:
             parts.append("<h2>Falls from its peak</h2>")
@@ -213,6 +221,10 @@ def stock_page(sym: str, stock: pd.Series, fund: pd.Series | None, prices: pd.Da
                      "numbers alone don't say which.</p><table class='compact'><thead><tr><th class='text'>Measure</th>"
                      f"<th>{esc(sym)}</th><th>Sector median</th></tr></thead><tbody>{vrows}</tbody></table>")
 
+    st_all = statements.get(sym) or {}
+    if ticker in prices:
+        parts.append(valuation_history(st_all, prices[ticker], fund, name))
+    parts.append(dividends_section(st_all, fund, name))
     parts.append(peers_table(sym, peers, has_page or set(), peer_group or sector))
 
     # Financials and what stands out
@@ -250,6 +262,7 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
     rank, n = row.get("category_rank"), row.get("funds_in_category")
     parts = [f'<p class="crumbs"><a href="../funds.html">Mutual funds</a></p>',
              f"<h1>{esc(name)}</h1>",
+             watch_button(f"f:{int(row['scheme_code'])}"),
              f'<p class="lede">{esc(house)} Mutual Fund. {esc(group)} fund, SEBI category: {esc(cat)}. '
              f'Direct plan, growth option. NAV ₹{num(row["nav"], 4)}.</p>']
 
@@ -271,6 +284,13 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
                      + _fall_in_rupees(row["max_drawdown_5y"]))
     if not isnan(row.get("roll3y_pct_positive")):
         lines.append(f"{pct(row['roll3y_pct_positive'], 0)} of all three-year holding periods made money.")
+    ter, ter_med = row.get("ter_direct"), row.get("ter_cat_median")
+    if ter is not None and not isnan(ter):
+        rel = ""
+        if ter_med is not None and not isnan(ter_med):
+            rel = (" — about the category median" if abs(ter - ter_med) < 0.0005 else
+                   f", {'below' if ter < ter_med else 'above'} the category median of {pct(ter_med, 2)}")
+        lines.append(f"It costs {pct(ter, 2)} a year (direct plan){rel}.")
     parts.append('<div class="panel summary">' + "".join(f"<p>{l}</p>" for l in lines) + "</div>")
 
     if nav is not None and not nav.empty:
@@ -309,6 +329,11 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
                                                      "three years before that date and held on. A line that stays "
                                                      "above 0% means no three-year holder lost money."))
 
+    if nav is not None and not nav.empty:
+        parts.append(sip_section(nav, bench if group == "Equity" else None, name, "Nifty 50 index fund",
+                                 calc_link=f'<a href="../calculators.html?fund={int(row["scheme_code"])}">Try your '
+                                           "own amount and dates</a>."))
+
     med = (lambda k: cat_row.get(f"median_{k}") if cat_row is not None else None)
     rows = [
         ("Return, 1 year", "cagr_1y", pct, "Change in NAV over the last 12 months."),
@@ -344,7 +369,8 @@ def fund_page(row: pd.Series, nav: pd.Series | None, bench: pd.Series | None, be
         parts.append(f"<h2>Highest-scoring funds in {esc(cat)}</h2><div class='scroll'><table class='compact'><thead>"
                      "<tr><th>Rank</th><th class='text'>Fund</th><th>3 years a year</th><th>Worst fall</th></tr></thead>"
                      f"<tbody>{prow}</tbody></table></div>")
-    parts.append("<p class='small muted'>Not shown yet: expense ratio, portfolio holdings and fund manager. "
+    parts.append(costs_section(row))
+    parts.append("<p class='small muted'>Not shown yet: portfolio holdings and fund manager. "
                  "Check the fund's factsheet on the fund house's website for these.</p>")
     return "\n".join(parts)
 
@@ -543,3 +569,175 @@ def standouts(stock: pd.Series, fund: pd.Series | None, st: dict, nifty_row: pd.
     return (f'<h2>What stands out</h2><div class="standouts">{cols}</div>'
             '<p class="small muted">Picked automatically from the numbers on this page. They describe the past and '
             'are not a view on whether to own the share.</p>')
+
+
+# ------------------------------------------------------------------ SIP returns
+def xirr(flows: list[tuple[pd.Timestamp, float]]) -> float | None:
+    """Yearly rate that makes the dated cash flows sum to zero (money in negative, out positive)."""
+    if len(flows) < 2:
+        return None
+    t0 = flows[0][0]
+    yrs = [(d - t0).days / 365.0 for d, _ in flows]
+    amts = [a for _, a in flows]
+
+    def npv(r):
+        return sum(a / (1 + r) ** y for a, y in zip(amts, yrs))
+
+    lo, hi = -0.99, 10.0
+    if npv(lo) * npv(hi) > 0:
+        return None
+    for _ in range(200):                      # bisection: slow but never diverges
+        mid = (lo + hi) / 2
+        if npv(lo) * npv(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def sip_result(prices: pd.Series, years: int, monthly: float = 5000.0) -> dict | None:
+    """A monthly SIP on the first trading day of each month for `years` years, valued at the last price."""
+    s = prices.dropna()
+    if s.empty:
+        return None
+    s.index = pd.to_datetime(s.index)
+    end = s.index[-1]
+    start = end - pd.DateOffset(years=years)
+    if s.index[0] > start + pd.Timedelta(days=10):
+        return None                                    # not enough history
+    window = s.loc[s.index > start]
+    buys = window.groupby(window.index.to_period("M")).head(1)
+    buys = buys.loc[buys.index < end]
+    if len(buys) < years * 12 - 1:
+        return None
+    buys = buys.iloc[-years * 12:]                      # exactly 12 instalments a year
+    units = sum(monthly / float(v) for v in buys.values)
+    invested = monthly * len(buys)
+    value = units * float(s.iloc[-1])
+    flows = [(d, -monthly) for d in buys.index] + [(end, value)]
+    return {"years": years, "months": len(buys), "invested": invested, "value": value, "xirr": xirr(flows)}
+
+
+def sip_section(series: pd.Series, bench: pd.Series | None, name: str, bench_name: str, monthly: float = 5000.0,
+                calc_link: str = "") -> str:
+    rows = ""
+    for y in (1, 3, 5):
+        r = sip_result(series, y, monthly)
+        if r is None:
+            continue
+        b = sip_result(bench, y, monthly) if bench is not None else None
+        bcell = (f"<td>{lakh(b['value'])}</td><td class='{signed_class(b['xirr'])}'>{pct(b['xirr'])}</td>"
+                 if b and b["xirr"] is not None else "<td>–</td><td>–</td>") if bench is not None else ""
+        rows += (f"<tr><td class='text'>{y} year{'s' if y > 1 else ''}</td><td>{lakh(r['invested'])}</td>"
+                 f"<td>{lakh(r['value'])}</td><td class='{signed_class(r['xirr'])}'>{pct(r['xirr'])}</td>{bcell}</tr>")
+    if not rows:
+        return ""
+    bhead = f"<th>{esc(bench_name)}: became</th><th>{esc(bench_name)}: a year</th>" if bench is not None else ""
+    return (f"<h2>₹{monthly:,.0f} a month (SIP)</h2>"
+            f"<p>What a monthly SIP of ₹{monthly:,.0f} in {esc(name)} would have become, investing on the first "
+            "trading day of each month and valued at the latest price.</p>"
+            "<div class='scroll'><table class='compact sip'><thead><tr><th class='text'>For the last</th>"
+            f"<th>You put in</th><th>It became</th><th>Return a year (XIRR)</th>{bhead}</tr></thead>"
+            f"<tbody>{rows}</tbody></table></div>"
+            "<p class='small muted'>XIRR is the yearly return that accounts for each instalment going in on a "
+            f"different date. Before tax; past results only.{(' ' + calc_link) if calc_link else ''}</p>")
+
+
+# ------------------------------------------------------------------ valuation history and dividends
+def pe_history(st: dict, prices: pd.Series) -> list[tuple[str, float]]:
+    """Trailing P/E at each financial year end: market value then / that year's net profit.
+    Only for rupee reporters with a share count; loss years are skipped."""
+    if st.get("currency", "INR") != "INR":
+        return []
+    annual = st.get("annual") or {}
+    s = prices.dropna()
+    if s.empty:
+        return []
+    s.index = pd.to_datetime(s.index)
+    out = []
+    for p in sorted(annual):
+        row = annual[p]
+        ni, sh = row.get("net_income"), row.get("shares")
+        d = pd.Timestamp(p)
+        if not ni or not sh or ni <= 0 or d < s.index[0]:
+            continue
+        price = float(s.loc[:d].iloc[-1])
+        out.append((_fy(p), price * sh / (ni * 1e7)))
+    return out
+
+
+def valuation_history(st: dict, prices: pd.Series, fund: pd.Series | None, name: str) -> str:
+    hist = pe_history(st, prices)
+    pe_now = fund.get("pe") if fund is not None else None
+    if len(hist) < 2:
+        return ""
+    labels = [h[0] for h in hist]
+    vals = [round(h[1], 1) for h in hist]
+    if pe_now is not None and not isnan(pe_now):
+        labels.append("Now")
+        vals.append(round(float(pe_now), 1))
+    avg = sum(h[1] for h in hist) / len(hist)
+    line = ""
+    if pe_now is not None and not isnan(pe_now):
+        rel = ("higher than" if pe_now > avg * 1.1 else "lower than" if pe_now < avg * 0.9 else "close to")
+        line = (f"<p>Today's P/E of {num(pe_now, 1)} is {rel} its average of {num(avg, 1)} at the last "
+                f"{len(hist)} year-ends. A P/E above its own history means the market is paying more for each "
+                "rupee of profit than it used to: it may expect faster growth, or the share may simply cost more.</p>")
+    return ("<h2>P/E over time</h2>"
+            + bar_chart(labels, {"P/E": vals}, label=f"{name} price-to-earnings ratio at each financial year end",
+                        note="Share price at each year end divided by that year's earnings per share. 'Now' uses "
+                             "today's price and the latest yearly profit. Prices are dividend-adjusted, so older "
+                             "P/Es read slightly low.")
+            + line)
+
+
+def dividends_section(st: dict, fund: pd.Series | None, name: str) -> str:
+    div = st.get("dividends") or {}
+    if len(div) < 2:
+        return ""
+    years = sorted(div)[-7:]
+    vals = [div[y] for y in years]
+    labels = [f"{y} so far" if y == str(pd.Timestamp.today().year) else y for y in years]
+    dy = fund.get("dividend_yield") if fund is not None else None
+    full = [v for y, v in zip(years, vals) if y != str(pd.Timestamp.today().year)]
+    paid_every = len(full) >= 3 and all(v > 0 for v in full)
+    bits = []
+    if dy is not None and not isnan(dy):
+        bits.append(f"At today's price, the last year's dividends are a yield of {pct(dy, 2)}.")
+    if paid_every:
+        bits.append(f"It paid a dividend in every year from {years[0]} to {full and years[len(full) - 1]}.")
+    return ("<h2>Dividends</h2>"
+            + bar_chart(labels, {"Dividend per share": vals}, label=f"{name} dividends per share by calendar year (₹)",
+                        unit=" ₹", note="Total dividends per share paid in each calendar year, in ₹, by payment "
+                                        "date. Special one-off dividends are included.")
+            + (f"<p>{' '.join(bits)}</p>" if bits else ""))
+
+
+# ------------------------------------------------------------------ fund costs
+def cost_drag(ter: float, years: int = 10, gross: float = 0.12, amount: float = 1e5) -> float:
+    """Rupees a yearly cost takes out of `amount` over `years`, against the same growth with no cost."""
+    return amount * ((1 + gross) ** years - (1 + gross - ter) ** years)
+
+
+def rupees(v: float) -> str:
+    return "₹" + indian(round(v, -2))
+
+
+def costs_section(row: pd.Series) -> str:
+    d, g, med = row.get("ter_direct"), row.get("ter_regular"), row.get("ter_cat_median")
+    if d is None or isnan(d):
+        return ""
+    facts = f"<dt>Direct plan (this page)</dt><dd>{pct(d, 2)} a year</dd>"
+    if g is not None and not isnan(g):
+        facts += f"<dt>Regular plan, same fund</dt><dd>{pct(g, 2)} a year</dd>"
+    if med is not None and not isnan(med):
+        facts += f"<dt>Median direct plan in the category</dt><dd>{pct(med, 2)} a year</dd>"
+    text = (f"On ₹1 lakh growing 12% a year before costs, a {pct(d, 2)} yearly cost adds up to about "
+            f"{rupees(cost_drag(d))} over 10 years.")
+    if g is not None and not isnan(g) and g > d:
+        text += (f" At the regular plan's {pct(g, 2)} it would be about {rupees(cost_drag(g))}: the difference "
+                 "pays the distributor.")
+    return (f"<h2>What it costs</h2><div class='panel'><dl class='facts'>{facts}</dl>"
+            f"<p>{text}</p><p class='small muted'>Total expense ratio as published by AMFI, including GST. It is "
+            "taken out of the NAV every day, so every return on this page is already after costs. The 12% is an "
+            "illustration, not a forecast.</p></div>")
