@@ -29,17 +29,16 @@ DATA = ROOT / "data"
 OUT = ROOT / "_site"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-LEGAL = [("disclaimer.html", "Disclaimer"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
+LEGAL = [("about.html", "About"), ("disclaimer.html", "Disclaimer"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
 NAV = [("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
-       ("screener.html", "Screener"), ("compare.html", "Compare"),
+       ("screener.html", "Screener"), ("compare.html", "Compare"), ("week.html", "This week"),
        ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("ipo.html", "IPOs"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
-       ("learn.html", "Learn"),
-       ("about.html", "About")]
+       ("learn.html", "Learn")]
 
 
-from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index, tools
-from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html, credit_html  # noqa: E402
+from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index, tax, tools, week
+from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html, credit_html, verify_meta  # noqa: E402
 from indiainvest.web.charts import line_chart, scatter_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
@@ -83,13 +82,15 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <title>{esc(title)} | {esc(SITE["name"])}</title>
 <meta name="description" content="{desc}">
 {('<meta name="author" content="' + esc(SITE["designer"]) + '">' + chr(10)) if SITE["designer"] else ""}{share}{social}<link rel="preload" href="{up}fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}style.css">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem("iig-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}}catch(e){{}}</script>
+<link rel="stylesheet" href="{up}style.css">{verify_meta()}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231c2340'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e3a21a' font-family='Georgia'>₹</text></svg>">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{up}index.html">{brand_html()}</a>
 <nav aria-label="Main"><ul class="nav">{nav}</ul></nav>
+<a class="mylist-link" href="{up}mylist.html">★ My list <span data-watch-count></span></a>
 <form id="site-search" class="search" role="search" data-base="{up}" autocomplete="off">
 <input type="search" placeholder="Search stocks, funds, gold, bonds…  ( / )" aria-label="Search the whole site" aria-expanded="false" aria-controls="search-results">
 <div class="results" id="search-results" hidden></div></form>
@@ -101,9 +102,11 @@ def page(filename: str, title: str, body: str, updated: str, depth: int = 0, des
 <p>{esc(DISCLAIMER)}</p>
 <p>Data last updated {esc(updated)}. {legal_links}{" · " + contact if contact else ""}</p>
 {credit_html()}
+<p><button type="button" class="theme-toggle" data-theme-toggle>Dark mode</button></p>
 </div></footer>
 <script src="{up}app.js"></script>
 <script src="{up}search.js"></script>
+<script src="{up}watchlist.js"></script>
 {analytics_snippet()}
 </body>
 </html>
@@ -114,6 +117,25 @@ NOT_FOUND = """<div class="prose"><h1>Page not found</h1>
 <p class="lede">That page does not exist, or it has moved.</p>
 <p>Try the search box at the top (press <strong>/</strong>), or go to the <a href="index.html">home page</a>,
 <a href="funds.html">mutual funds</a> or <a href="stocks.html">stocks</a>.</p></div>"""
+
+
+MYLIST = """<h1>My list</h1>
+<p class="lede">Stocks and funds you have starred, with their latest numbers. Your list is kept only in this browser
+on this device: there is no account, and nothing is sent to us.</p>
+<div id="mylist"><p class="muted">Loading…</p></div>
+<p class="small muted">Clearing your browser's site data empties the list.</p>"""
+
+
+def with_costs(funds: pd.DataFrame, ter: pd.DataFrame) -> pd.DataFrame:
+    """Add ter_direct / ter_regular and each fund's category median cost."""
+    if funds.empty:
+        return funds
+    if ter.empty:
+        funds["ter_direct"] = funds["ter_regular"] = float("nan")
+    else:
+        funds = funds.merge(ter, on="scheme_code", how="left")
+    funds["ter_cat_median"] = funds.groupby("category")["ter_direct"].transform("median")
+    return funds
 
 
 def disclaimer_box() -> str:
@@ -298,6 +320,7 @@ def home(ctx) -> str:
     body = cover(ctx)
     body += hero(ctx["cat"], ctx["funds"], ctx["indices"])
     body += market_strip(ctx["indices"], ctx["policy"])
+    body += week.home_teaser(ctx)
     cards = "".join(f'<li><a class="card" href="{h}">{icon(k)}<strong>{esc(t)}</strong><span>{esc(d)}</span></a></li>'
                     for k, h, t, d in SECTIONS)
     body += f'<h2>Explore the site</h2><ul class="cards">{cards}</ul>'
@@ -363,6 +386,7 @@ def funds_page(ctx) -> str:
             f'{td_pct(r["volatility_3y"], False)}{td(r["sharpe_3y"], num(r["sharpe_3y"]))}'
             f'{td_pct(r["max_drawdown_5y"], False, 0)}'
             f'{td_pct(r["roll3y_pct_positive"], False, 0)}'
+            f'{td(r.get("ter_direct"), pct(r.get("ter_direct"), 2))}'
             f'{td(r["composite_score"], "–" if isnan(r["composite_score"]) else num(r["composite_score"] * 100, 0))}'
             "</tr>")
     return f"""<h1>Mutual funds</h1>
@@ -379,11 +403,13 @@ compared fairly. Pick a category, then sort any column.</p>
 <th>1 year</th><th title="Compound annual growth rate">3 years a year</th><th>5 years a year</th>
 <th title="How much it swings in a typical year">Volatility</th><th title="Return per unit of risk">Sharpe</th>
 <th title="Biggest fall from a peak, last 5 years">Worst fall</th>
-<th title="Share of all 3-year holding periods that made money">Consistency</th><th>Score</th>
+<th title="Share of all 3-year holding periods that made money">Consistency</th>
+<th title="Total expense ratio of the direct plan, a year">Cost</th><th>Score</th>
 </tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="small muted">Score is the average percentile within the category across 3- and 5-year returns,
 Sharpe, Sortino, worst fall and consistency. Funds with under 3 years of history are not scored.
-Not shown yet: expense ratio and holdings. <a href="learn.html">What these numbers mean</a>.</p>
+Cost is the direct plan's total expense ratio, already taken out of the NAV and so of the returns shown.
+Not shown yet: holdings. <a href="learn.html">What these numbers mean</a>.</p>
 {disclaimer_box()}"""
 
 
@@ -636,6 +662,7 @@ def calculators_page(ctx) -> str:
     return f"""<h1>Calculators</h1>
 <p class="lede">See how regular investing adds up. The first two use a steady return you choose; the third
 replays a real fund's past NAVs. None of them predict what will happen next.</p>
+<p>Selling? See <a href="tax.html">how gains are taxed</a>, with a tax calculator.</p>
 <section class="calc" id="sip">
 <h2>SIP growth</h2>
 <form class="calc-form" oninput="sipCalc()" onsubmit="return false">
@@ -666,6 +693,7 @@ def learn_page(ctx) -> str:
     items = "".join(f"<dt id='{k}'>{esc(t)}</dt><dd>{esc(d)}</dd>" for k, (t, d) in GLOSSARY.items())
     return f"""<div class="prose"><h1>Learn</h1>
 <p class="lede">Every number on this site, explained for someone who has never invested.</p>
+<p>Also: <a href="tax.html">how gains are taxed</a>, with a calculator, and <a href="week.html">what moved this week</a>.</p>
 <h2>What you can invest in</h2>
 <dl class="glossary">
 <dt>Shares (equity)</dt><dd>A small piece of a company. If the company grows its profits, the share
@@ -857,7 +885,7 @@ def main() -> int:
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
     for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png", "stockchart.js", "screener.js",
-                  "compare.js"):
+                  "compare.js", "watchlist.js", "tax.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
     shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
 
@@ -873,7 +901,8 @@ def main() -> int:
     if not yields.empty:
         yields = yields.loc[yields.index >= yields.index.max() - pd.DateOffset(years=5)]
     ctx = {
-        "funds": read_csv(DATA / "mutual_funds" / "fund_metrics.csv"),
+        "funds": with_costs(read_csv(DATA / "mutual_funds" / "fund_metrics.csv"),
+                            read_csv(DATA / "mutual_funds" / "expense_ratios.csv")),
         "cat": read_csv(DATA / "mutual_funds" / "category_summary.csv"),
         "stocks": read_csv(DATA / "equity" / "stock_metrics.csv"),
         "fund_ratios": fu,
@@ -893,6 +922,7 @@ def main() -> int:
     }
     ctx["stock_pages"] = {s for s in ctx["stocks"].get("symbol", []) if has_prices(ctx["raw"]["prices"], s)}
     details = build_details(ctx, updated)
+    ctx["week"] = week.compute(ctx, lambda code: load_nav(ctx["raw"]["base"], code))
     ctx["stock_records"] = tools.stock_records(ctx["stocks"], ctx["fund_ratios"], ctx["stock_pages"])
     tools.write_data(OUT, ctx["stock_records"], tools.fund_records(ctx["funds"], ctx["fund_pages"]))
     pages = {
@@ -901,6 +931,9 @@ def main() -> int:
         "stocks.html": ("Stocks", stocks_page),
         "screener.html": ("Stock screener", tools.screener_page),
         "compare.html": ("Compare stocks and funds", tools.compare_page),
+        "week.html": ("This week in the market", week.week_page),
+        "mylist.html": ("My list", lambda ctx: MYLIST),
+        "tax.html": ("Tax on investment gains", tax.tax_page),
         "commodities.html": ("Commodities", commodities_bonds.commodities_page),
         "bonds.html": ("Bonds", commodities_bonds.bonds_page),
         "ipo.html": ("IPOs", ipo.ipo_page),
@@ -914,6 +947,10 @@ def main() -> int:
         "about.html": ("About", about_page),
     }
     descriptions = {
+        "tax.html": "How gains on Indian shares and mutual funds are taxed for 2026-27, in plain words, "
+                    "with a capital gains tax calculator.",
+        "week.html": "What moved in Indian markets this week: indices, sectors, biggest gainers and fallers, "
+                     "52-week highs and lows, and mutual fund categories.",
         "screener.html": "Filter about 500 Indian stocks by returns, volatility, worst fall, P/E, ROE, debt and "
                          "dividend yield. Free, no login.",
         "compare.html": "Compare two or three Indian stocks or mutual funds side by side: growth of ₹1 lakh, "

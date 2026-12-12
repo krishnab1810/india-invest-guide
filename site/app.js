@@ -111,3 +111,17 @@
     });
   });
 })();
+
+// Dark / light theme: remembered in this browser only.
+(function () {
+  const btn = document.querySelector("[data-theme-toggle]");
+  if (!btn) return;
+  const root = document.documentElement;
+  const paint = () => { btn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"; };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("iig-theme", root.dataset.theme); } catch (e) { /* private mode */ }
+    paint();
+  });
+  paint();
+})();

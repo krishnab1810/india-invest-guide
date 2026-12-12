@@ -27,13 +27,13 @@ plain-English explanation and honest risk numbers, and every addition should kee
 | 7 | Revenue missing for many companies (Yahoo renamed the line) | n/a | Broken | Fixed in PR #13 |
 | 8 | 10+ years of financials | Yes | 4 years (Yahoo's limit) | Needs a new data source |
 | 9 | Shareholding pattern by quarter (promoter, FII, DII, pledge) | Yes | One snapshot | Needs NSE/BSE filings data |
-| 10 | Historical P/E band (is today's P/E high for this stock?) | Yes | No | Possible with 4 years of EPS; later |
-| 11 | Dividend history | Yes | Yield only | Possible from Yahoo; later |
+| 10 | Historical P/E band (is today's P/E high for this stock?) | Yes | No | **Done** (P/E at each year end vs today) |
+| 11 | Dividend history | Yes | Yield only | **Done** (dividends per share by year) |
 | 12 | Corporate announcements, annual reports, concall links | Yes | No | Link out to NSE/BSE pages; later |
 | 13 | Stock screener (filter by P/E, ROE, debt, returns) | Yes | Sort and sector filter only | **Done** (screener.html) |
 | 14 | Compare two stocks or two funds side by side | Yes | No | **Done** (compare.html) |
-| 15 | Fund expense ratio, holdings, manager, AUM | Yes | Not shown (noted on each page) | Needs AMFI/AMC data |
-| 16 | Watchlist, alerts, portfolio tracker | Yes (login) | No | Out of scope without accounts |
+| 15 | Fund expense ratio, holdings, manager, AUM | Yes | Not shown (noted on each page) | **Expense ratio done** (AMFI TER, nightly); holdings, manager, AUM later |
+| 16 | Watchlist, alerts, portfolio tracker | Yes (login) | No | **Watchlist done** (kept in the browser, no login); alerts and portfolio later |
 | 17 | Technical indicators (RSI, moving averages) on the chart | Tickertape, Moneycontrol | AI tool only | Later; keep it explanatory |
 | 18 | Hindi and other Indian languages | Some | English only | Later |
 
@@ -44,3 +44,12 @@ plain-English explanation and honest risk numbers, and every addition should kee
 - Optional custom domain.
 - Refresh `data/macro/india_policy.json` after each RBI meeting (next: 3-5 Feb 2027).
 - Have someone familiar with SEBI rules read the Disclaimer and Terms pages.
+
+## Added in round 5
+
+- SIP returns (₹5,000 a month, XIRR over 1/3/5 years) on every fund and stock page, against the Nifty 50.
+- "This week" page and a home-page teaser: indices, sector moves, biggest gainers and fallers, 52-week highs and lows, fund categories.
+- Watchlist ("My list"), stored only in the visitor's browser.
+- Tax on investment gains: rules table for 2026-27 and a calculator (`src/indiainvest/web/tax.py` holds the rates; update after each budget).
+- Dark mode (follows the device, with a button in the footer) and print-friendly pages.
+- Launch settings: `config/site.json` takes `contact_email`, `goatcounter_code` and `google_site_verification`; each turns on when filled in.
