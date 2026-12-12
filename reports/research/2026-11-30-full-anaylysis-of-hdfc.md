@@ -1,4 +1,4 @@
-# Full anaylysis of hdfc
+# Full analysis of HDFC Bank
 
 _Researched 30 Nov 2026 with google / gemini-3.5-flash-lite._
 
