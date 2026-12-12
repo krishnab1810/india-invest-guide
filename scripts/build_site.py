@@ -31,13 +31,14 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 LEGAL = [("disclaimer.html", "Disclaimer"), ("privacy.html", "Privacy"), ("terms.html", "Terms")]
 
-NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
+NAV = [("funds.html", "Mutual funds"), ("stocks.html", "Stocks"),
+       ("screener.html", "Screener"), ("compare.html", "Compare"),
        ("commodities.html", "Commodities"), ("bonds.html", "Bonds"), ("ipo.html", "IPOs"), ("market.html", "Market"), ("calculators.html", "Calculators"), ("research.html", "Research"),
        ("learn.html", "Learn"),
        ("about.html", "About")]
 
 
-from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index
+from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index, tools
 from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html, credit_html  # noqa: E402
 from indiainvest.web.charts import line_chart, scatter_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
@@ -265,7 +266,7 @@ def cover(ctx) -> str:
 each number told in plain English. No tips, no ads, no jargon left unexplained.</p>
 <div class="cover-actions">
 <button type="button" class="cover-search" data-focus-search>{icon("research")}<span>Search any stock or fund…</span><kbd>/</kbd></button>
-<a class="btn" href="stocks.html">Explore stocks</a><a class="btn ghost" href="funds.html">Compare funds</a>
+<a class="btn" href="stocks.html">Explore stocks</a><a class="btn ghost" href="compare.html">Compare side by side</a>
 </div>
 <ul class="cover-stats">{tiles_html}</ul>
 {sig}
@@ -446,6 +447,7 @@ def stocks_page(ctx) -> str:
     return f"""<h1>Stocks</h1>
 <p class="lede">About 500 of India’s largest listed companies (the Nifty 500): past returns, how rough the ride was, and how their price compares
 with sector peers. "Cheaper than peers" describes the price; it is not a reason to buy.</p>
+<p><a class="btn small-btn" href="screener.html">Open the screener</a> <a class="btn ghost-dark small-btn" href="compare.html">Compare stocks</a></p>
 {sector_overview(df)}
 <div class="table-tools"><label>Sector<select data-filter-for="stocks" data-field="sector">
 <option value="">All sectors</option>{opts}</select></label>
@@ -854,7 +856,8 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "research").mkdir(parents=True)
-    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png", "stockchart.js"):
+    for asset in ("style.css", "app.js", "calc.js", "bonds.js", "ipo.js", "search.js", "og.png", "stockchart.js", "screener.js",
+                  "compare.js"):
         shutil.copy(ROOT / "site" / asset, OUT / asset)
     shutil.copytree(ROOT / "site" / "fonts", OUT / "fonts")
 
@@ -890,10 +893,14 @@ def main() -> int:
     }
     ctx["stock_pages"] = {s for s in ctx["stocks"].get("symbol", []) if has_prices(ctx["raw"]["prices"], s)}
     details = build_details(ctx, updated)
+    ctx["stock_records"] = tools.stock_records(ctx["stocks"], ctx["fund_ratios"], ctx["stock_pages"])
+    tools.write_data(OUT, ctx["stock_records"], tools.fund_records(ctx["funds"], ctx["fund_pages"]))
     pages = {
         "index.html": ("Indian stocks and mutual funds, explained", home),
         "funds.html": ("Mutual funds", funds_page),
         "stocks.html": ("Stocks", stocks_page),
+        "screener.html": ("Stock screener", tools.screener_page),
+        "compare.html": ("Compare stocks and funds", tools.compare_page),
         "commodities.html": ("Commodities", commodities_bonds.commodities_page),
         "bonds.html": ("Bonds", commodities_bonds.bonds_page),
         "ipo.html": ("IPOs", ipo.ipo_page),
@@ -907,6 +914,10 @@ def main() -> int:
         "about.html": ("About", about_page),
     }
     descriptions = {
+        "screener.html": "Filter about 500 Indian stocks by returns, volatility, worst fall, P/E, ROE, debt and "
+                         "dividend yield. Free, no login.",
+        "compare.html": "Compare two or three Indian stocks or mutual funds side by side: growth of ₹1 lakh, "
+                        "returns, risk and valuation.",
         "commodities.html": "Gold, silver and crude oil in rupees, the rupee and a gold ETF: returns, risk, "
                             "year-by-year performance and how they move with Indian shares.",
         "bonds.html": "India's 10-year government bond yield and 3-month rate, how yields move bond prices, "
