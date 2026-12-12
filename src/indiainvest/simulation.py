@@ -184,6 +184,9 @@ def dcf_chain(s: Sim, symbol: str = "ASIANPAINT") -> None:
     s.check("average free cash flow positive", fcf > 0, f"₹{fcf:,.0f} cr")
     revs = [(y, _num(inc["periods"][y].get("Total Revenue"))) for y in sorted(inc["periods"])]
     revs = [(y, r) for y, r in revs if r]
+    s.check("revenue history (≥2 years)", len(revs) >= 2, f"{len(revs)} years with revenue")
+    if len(revs) < 2:
+        raise StepFailed("Yahoo returned too few years of revenue to estimate growth")
     n_years = len(revs) - 1
     cagr = s.call("calculate", expression=f"({revs[-1][1]}/{revs[0][1]})**(1/{n_years})-1")["result"]
     growth = min(max(cagr, 0.04), 0.15)
@@ -212,8 +215,15 @@ def usd_reporter(s: Sim, symbol: str = "INFY") -> None:
     ccy = inc.get("reporting_currency")
     s.check("reporting currency detected", ccy in ("USD", "INR"), ccy or "")
     s.check("warning given when not INR", ccy == "INR" or "warning" in inc, inc.get("warning", "")[:60])
-    rev = _num(inc["periods"][sorted(inc["periods"])[-1]].get("Total Revenue"))
+    revs = [_num(inc["periods"][p].get("Total Revenue")) for p in sorted(inc["periods"])]
+    revs = [r for r in revs if r is not None]       # the newest column can be blank
+    s.check("revenue available", bool(revs), "")
+    if not revs:
+        raise StepFailed("Yahoo returned no revenue figures")
     usdinr = (mkt.get("USD/INR") or {}).get("last")
+    rev = revs[-1]
+    if usdinr is None and ccy == "USD":
+        raise StepFailed("USD/INR rate unavailable")
     rev_cr = rev * usdinr / 10 if ccy == "USD" else rev
     s.check("converted revenue is large-cap scale (> ₹10,000 cr)", rev_cr and rev_cr > 10_000, f"₹{rev_cr:,.0f} cr")
     mcap = _num(f.get("market_cap_crore_inr"))

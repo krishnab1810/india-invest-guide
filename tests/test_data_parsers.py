@@ -133,3 +133,13 @@ def test_shares_filled_from_balance_sheet():
     assert info["impliedSharesOutstanding"] == 4e7 and info["_shares_from_balance_sheet"]
     row = equity.normalise_fundamentals(info)
     assert row["market_cap"] == 4e9 and row["market_cap_estimated"]
+
+
+def test_total_revenue_filled_from_operating_revenue():
+    """Yahoo dropped "Total Revenue" for many Indian companies in Dec 2026, leaving "Operating Revenue"."""
+    cols = pd.to_datetime(["2026-03-31", "2025-03-31"])
+    only_op = pd.DataFrame({cols[0]: [100.0, 10.0], cols[1]: [90.0, 9.0]}, index=["Operating Revenue", "Net Income"])
+    assert equity.with_total_revenue(only_op).loc["Total Revenue"].tolist() == [100.0, 90.0]
+    both = pd.DataFrame({cols[0]: [120.0, 100.0], cols[1]: [float("nan"), 90.0]},
+                        index=["Total Revenue", "Operating Revenue"])
+    assert equity.with_total_revenue(both).loc["Total Revenue"].tolist() == [120.0, 90.0]   # keeps real totals
