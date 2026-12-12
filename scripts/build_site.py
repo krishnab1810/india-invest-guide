@@ -39,7 +39,7 @@ NAV = [("index.html", "Home"), ("funds.html", "Mutual funds"), ("stocks.html", "
 
 from indiainvest.web import commodities_bonds, detail, ipo, legal, search_index
 from indiainvest.web.site import SITE, analytics_snippet, brand_html, contact_html  # noqa: E402
-from indiainvest.web.charts import line_chart, weekly  # noqa: E402
+from indiainvest.web.charts import line_chart, scatter_chart, weekly  # noqa: E402
 from indiainvest.web.fmt import (  # noqa: E402
     crore, esc, indian, isnan, lakh, nice_date, num, pct, pts, signed_class, td, td_pct)
 
@@ -262,6 +262,16 @@ def funds_page(ctx) -> str:
                          + group_notes.get(group, ""))
         tabs.append(f'<li><button type="button" role="tab" data-value="{esc(c.lower())}" '
                     f'data-note="{esc(note)}">{esc(c)}</button></li>')
+    cat_chart = ""
+    if len(cat) and {"median_volatility_3y", "median_cagr_3y"} <= set(cat.columns):
+        cls = {"Equity": "s1", "Hybrid": "s2", "Debt": "s4"}
+        cat_chart = scatter_chart(
+            [{"name": c, "x": r["median_volatility_3y"], "y": r["median_cagr_3y"],
+              "cls": cls.get(r.get("asset_group"), "s3"), "show": True} for c, r in cat.iterrows()],
+            label="Fund categories: typical three-year return against typical volatility",
+            x_label="Volatility (how much the NAV swings)", y_label="Return, 3 years a year",
+            note="Each dot is a category's median fund. Purple: equity. Yellow: hybrid. Green: debt. "
+                 "Higher returns have come with bigger swings; past results, not a forecast.")
     rows = []
     for _, r in f.iterrows():
         rank = r["category_rank"]
@@ -279,6 +289,7 @@ def funds_page(ctx) -> str:
     return f"""<h1>Mutual funds</h1>
 <p class="lede">Direct-plan, growth-option equity, debt and hybrid funds, measured the same way so they can be
 compared fairly. Pick a category, then sort any column.</p>
+<details class="chart-toggle"><summary>Return and risk of every category</summary>{cat_chart}</details>
 <ul class="tabs" role="tablist" aria-label="Fund category" data-controls="cat-filter" data-note="cat-note">{''.join(tabs)}</ul>
 <input type="hidden" id="cat-filter" data-filter-for="funds" data-field="cat">
 <p id="cat-note" class="muted"></p>
@@ -295,6 +306,37 @@ compared fairly. Pick a category, then sort any column.</p>
 Sharpe, Sortino, worst fall and consistency. Funds with under 3 years of history are not scored.
 Not shown yet: expense ratio and holdings. <a href="learn.html">What these numbers mean</a>.</p>
 {disclaimer_box()}"""
+
+
+def sector_overview(df: pd.DataFrame) -> str:
+    """Median return, risk and valuation per sector, as a chart and a table."""
+    if "sector" not in df or df["sector"].dropna().empty:
+        return ""
+    g = df.dropna(subset=["sector"]).groupby("sector").agg(
+        n=("symbol", "count"), r1=("cagr_1y", "median"), r3=("cagr_3y", "median"), vol=("volatility_3y", "median"),
+        dd=("max_drawdown_5y", "median"), pe=("pe", "median"), roe=("roe", "median")).sort_values("r3", ascending=False)
+    g = g[g["n"] >= 3]
+    if g.empty:
+        return ""
+    chart = scatter_chart([{"name": s, "x": r.vol, "y": r.r3, "show": True, "r": 4 + min(r.n, 80) ** 0.5}
+                           for s, r in g.iterrows()],
+                          label="Sectors: typical three-year return against typical volatility",
+                          x_label="Volatility (how much prices swing)", y_label="Return, 3 years a year",
+                          note="Each dot is a sector: the median company's yearly return over three years and "
+                               "its volatility. Bigger dots have more companies. Up and to the left is a "
+                               "smoother ride for the return; this describes the past, not the future.")
+    rows = "".join(
+        f"<tr><td class='text'><button type='button' class='linkish' data-set-filter='stocks' data-field='sector' "
+        f"data-value='{esc(s.lower())}'>{esc(s)}</button></td><td>{int(r.n)}</td>"
+        f"{td_pct(r.r1)}{td_pct(r.r3)}{td_pct(r.vol, False)}{td_pct(r.dd, False, 0)}"
+        f"<td>{num(r.pe, 1)}</td>{td_pct(r.roe, False)}</tr>" for s, r in g.iterrows())
+    return f"""<h2>Sectors at a glance</h2>
+{chart}
+<div class="scroll"><table class="sortable compact" id="sectors"><thead><tr><th class="text">Sector</th><th>Companies</th>
+<th>1 year</th><th>3 years a year</th><th>Volatility</th><th>Worst fall</th><th>P/E</th><th>ROE</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="small muted">Medians of the tracked companies in each sector. Pick a sector to filter the full list below.</p>
+<h2 id="all-stocks">All stocks</h2>"""
 
 
 def stocks_page(ctx) -> str:
@@ -326,6 +368,7 @@ def stocks_page(ctx) -> str:
     return f"""<h1>Stocks</h1>
 <p class="lede">About 500 of India’s largest listed companies (the Nifty 500): past returns, how rough the ride was, and how their price compares
 with sector peers. "Cheaper than peers" describes the price; it is not a reason to buy.</p>
+{sector_overview(df)}
 <div class="table-tools"><label>Sector<select data-filter-for="stocks" data-field="sector">
 <option value="">All sectors</option>{opts}</select></label>
 <label>Search<input type="search" data-filter-for="stocks" placeholder="e.g. bank, TCS"></label>
@@ -337,7 +380,7 @@ with sector peers. "Cheaper than peers" describes the price; it is not a reason 
 <th title="Price to earnings">P/E</th><th>Sector P/E</th><th class="text">P/E vs peers</th>
 <th title="Return on equity">ROE</th><th>Debt / equity</th>
 </tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="small muted">Prices are dividend-adjusted closing prices. Peer comparisons use only the Nifty 50
+<p class="small muted">Prices are dividend-adjusted closing prices. Peer comparisons use the Nifty 500
 members of each sector. Debt/equity is not meaningful for banks. <a href="learn.html">What these numbers mean</a>.</p>
 {disclaimer_box()}"""
 
@@ -640,6 +683,27 @@ def load_nav(base: Path, code: int) -> pd.Series | None:
     return s if not s.empty else None
 
 
+def similar_companies(universe: pd.DataFrame, sym: str, n: int = 8) -> tuple[pd.DataFrame, str]:
+    """Up to n of the largest companies in the same industry (or sector, if the industry is small),
+    always including the company itself."""
+    if universe.empty or sym not in set(universe["symbol"]):
+        return pd.DataFrame(), ""
+    me = universe[universe["symbol"] == sym].iloc[0]
+    for col in ("industry", "sector"):
+        key = me.get(col)
+        if isinstance(key, str):
+            same = universe[universe[col] == key]
+            if len(same) >= 3 or col == "sector":
+                break
+    else:
+        return pd.DataFrame(), ""
+    same = same.sort_values("market_cap", ascending=False, na_position="last")
+    top = same.head(n)
+    if sym not in set(top["symbol"]):
+        top = pd.concat([same.head(n - 1), same[same["symbol"] == sym]])
+    return top, key
+
+
 def build_details(ctx: dict, updated: str) -> int:
     raw = ctx["raw"]
     base, prices = raw["base"], raw["prices"]
@@ -647,6 +711,8 @@ def build_details(ctx: dict, updated: str) -> int:
     # Stocks
     (OUT / "stocks").mkdir(exist_ok=True)
     fu = ctx["fund_ratios"].set_index("symbol") if not ctx["fund_ratios"].empty else pd.DataFrame()
+    universe = ctx["stocks"].merge(ctx["fund_ratios"], on="symbol", how="left") \
+        if not ctx["fund_ratios"].empty else pd.DataFrame()
     nifty = ctx["indices"].set_index("index").loc["Nifty 50"] if not ctx["indices"].empty and \
         "Nifty 50" in set(ctx["indices"]["index"]) else None
     for _, s in ctx["stocks"].iterrows():
@@ -655,7 +721,9 @@ def build_details(ctx: dict, updated: str) -> int:
             continue          # e.g. a new listing with no trading history yet
         f = fu.loc[sym] if sym in fu.index else None
         name = f.get("company") if f is not None and isinstance(f.get("company"), str) else sym
-        body = detail.stock_page(sym, s, f, prices, raw["statements"], nifty)
+        peers, group = similar_companies(universe, sym)
+        body = detail.stock_page(sym, s, f, prices, raw["statements"], nifty, peers=peers,
+                                 has_page=ctx["stock_pages"], peer_group=group)
         (OUT / "stocks" / f"{sym}.html").write_text(
             page("stocks.html", f"{name} ({sym})", body, updated, depth=1, path=f"stocks/{sym}.html",
                  description=f"{name}: share price history, returns, valuation versus sector peers, revenue and profit."),

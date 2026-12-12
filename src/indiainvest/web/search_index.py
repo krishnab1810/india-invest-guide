@@ -87,7 +87,9 @@ def build_index(ctx: dict) -> list[list[str]]:
 
 
 def sitemap(urls: list[str]) -> str:
-    rows = "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls)
+    # Percent-encode each path ("stocks/M&M.html" -> "stocks/M%26M.html") so the XML stays valid.
+    from urllib.parse import quote
+    rows = "".join(f"<url><loc>{SITE_URL}{quote(u, safe='/#')}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>')
 

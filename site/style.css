@@ -281,3 +281,24 @@ td.wrapcell { white-space: normal; min-width: 12rem; max-width: 20rem; color: va
 /* Tables of words, not numbers: left-aligned, wrapping text */
 table.textual th, table.textual td { text-align: left; white-space: normal; vertical-align: top; min-width: 8rem; }
 table.textual td:first-child { font-weight: 600; min-width: 9rem; }
+
+/* --- richer pages: scatter charts, 52-week range, peers --- */
+.chart .dot { fill-opacity: 0.78; stroke: #fff; stroke-width: 1; }
+.chart a .dot:hover { fill-opacity: 1; }
+.chart .dotlabel { fill: var(--ink); font-size: 11.5px; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.chart .axislabel { fill: var(--ink-soft); font-size: 12px; }
+.range52 { display: flex; align-items: center; gap: 1rem; max-width: 36rem; margin: 0.75rem 0 0.5rem; font-size: 0.88rem; color: var(--ink-soft); }
+.range52 strong { color: var(--ink); font-weight: 600; }
+.range52 .hi { text-align: right; }
+.range52 .track { position: relative; flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e3def2, var(--lavender)); }
+.range52 .mark { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--marigold); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ink-soft); transform: translate(-50%, -50%); }
+table.peers tr.me td { background: #f1eef9; font-weight: 600; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--lavender); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; text-align: left; }
+.linkish:hover { color: var(--lavender-deep); }
+details.chart-toggle { margin: 0.5rem 0 1rem; }
+details.chart-toggle summary { cursor: pointer; color: var(--lavender); font-weight: 600; }
+@media (max-width: 640px) {
+  .chart.scatter { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chart.scatter svg { min-width: 640px; }
+  .chart.scatter figcaption { position: sticky; left: 0; }
+}
